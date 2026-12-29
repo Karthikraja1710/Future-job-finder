@@ -1,0 +1,514 @@
+{
+  "ieee_job_rec": [
+    {
+      "title": "Job Recommendation System using Machine Learning",
+      "authors": [
+        "Sakshi Gadegaonkar",
+        "Darsh Lakhwani",
+        "Sahil Marwaha",
+        "Prof. Abhijeet Salunke"
+      ],
+      "year": 2023,
+      "venue": "2023 Third International Conference on Artificial Intelligence and Smart Energy (ICAIS)",
+      "publisher": "IEEE",
+      "doi": "https://doi.org/10.1109/icais56108.2023.10073757",
+      "cited_by_count": 19,
+      "landing_url": "https://doi.org/10.1109/icais56108.2023.10073757",
+      "abstract": "",
+      "type": "proceedings-article"
+    },
+    {
+      "title": "Resume Parser and Job Recommendation System using Machine Learning",
+      "authors": [
+        "Ashish Virendra Chandak",
+        "Hardik Pandey",
+        "Gourav Rushiya",
+        "Harsh Sharma"
+      ],
+      "year": 2024,
+      "venue": "2024 International Conference on Emerging Systems and Intelligent Computing (ESIC)",
+      "publisher": "IEEE",
+      "doi": "https://doi.org/10.1109/esic60604.2024.10481635",
+      "cited_by_count": 22,
+      "landing_url": "https://doi.org/10.1109/esic60604.2024.10481635",
+      "abstract": "",
+      "type": "proceedings-article"
+    },
+    {
+      "title": "ResML: An Improved Resume Screening and Job Recommendation System Leveraging Machine Learning",
+      "authors": [
+        "John Shiny J",
+        "Sujitha B",
+        "Mithra N"
+      ],
+      "year": 2025,
+      "venue": "2025 2nd Asia Pacific Conference on Innovation in Technology (APCIT)",
+      "publisher": "IEEE",
+      "doi": "https://doi.org/10.1109/apcit65661.2025.11411662",
+      "cited_by_count": 0,
+      "landing_url": "https://doi.org/10.1109/apcit65661.2025.11411662",
+      "abstract": "",
+      "type": "proceedings-article"
+    },
+    {
+      "title": "Job Recommendation System, Machine Learning, Regression, Classification, Natural Language Processing",
+      "authors": [
+        "Kevin Appadoo",
+        "Muhammad Bilaal Soonnoo",
+        "Zahra Mungloo-Dilmohamud"
+      ],
+      "year": 2020,
+      "venue": "2020 IEEE Asia-Pacific Conference on Computer Science and Data Engineering (CSDE)",
+      "publisher": "IEEE",
+      "doi": "https://doi.org/10.1109/csde50874.2020.9411584",
+      "cited_by_count": 29,
+      "landing_url": "https://doi.org/10.1109/csde50874.2020.9411584",
+      "abstract": "",
+      "type": "proceedings-article"
+    },
+    {
+      "title": "Machine Learning based Ideal Job Role Fit and Career Recommendation System",
+      "authors": [
+        "Sunil Kumar Aithal S",
+        "Santhosh S",
+        "Ashwin Shenoy M",
+        "Sandeep Kumar S"
+      ],
+      "year": 2023,
+      "venue": "2023 7th International Conference on Computing Methodologies and Communication (ICCMC)",
+      "publisher": "IEEE",
+      "doi": "https://doi.org/10.1109/iccmc56507.2023.10084315",
+      "cited_by_count": 23,
+      "landing_url": "https://doi.org/10.1109/iccmc56507.2023.10084315",
+      "abstract": "",
+      "type": "proceedings-article"
+    },
+    {
+      "title": "G-Learn A Graph Machine Learning Content Recommendation System for Virtual Learning Environments",
+      "authors": [
+        "Hugo Damasceno",
+        "Leonardo Rocha",
+        "Antonio Serra"
+      ],
+      "year": 2023,
+      "venue": "",
+      "publisher": "IEEE",
+      "doi": "https://doi.org/10.36227/techrxiv.24239008.v1",
+      "cited_by_count": 0,
+      "landing_url": "https://doi.org/10.36227/techrxiv.24239008.v1",
+      "abstract": "Recommender Systems are information systems that provide personalized suggestions or recommendations to users based on their preferences, interaction history, and behavior patterns. An important use of recommender systems is in Virtual Learning Environments (VLEs), i.e. remote learning platforms where students can access educational materials, activities, assessments, etc., where they offer significant benefits to both students and instructors. Such benefits include personalized learning, increased engagement and effectiveness of both teaching and learning tasks. Challenges for the use of recommendation systems in VLEs include the cold start problem, data sparsity, and limited coverage. To deal with these challenges, we propose G-Learn, a recommendation system for contents in VLEs that can operate in both supervised and unsupervised modes. The recommendations are based on graph machine learning techniques combined with keyword mining and similarity, allowing the system to recommend educational materials that are adapted to the performance of each student detected when the student solves questions on the platform. We show the effectiveness of G-learn in a realistic scenario, using data from the VLE Homero, a computer science platform supported by the federal government of Brazil. We compare different settings for the keyword mining and machine learning techniques. Real data from students is used to validate the recommendation graphs, where G-learn obtained an average f1-score of 0.64 in the unsupervised mode and 0.95 in the supervised one.",
+      "type": "posted-content"
+    },
+    {
+      "title": "G-Learn A Graph Machine Learning Content Recommendation System for Virtual Learning Environments",
+      "authors": [
+        "Hugo Damasceno",
+        "Leonardo Rocha",
+        "Antonio Serra"
+      ],
+      "year": 2023,
+      "venue": "",
+      "publisher": "IEEE",
+      "doi": "https://doi.org/10.36227/techrxiv.24239008",
+      "cited_by_count": 0,
+      "landing_url": "https://doi.org/10.36227/techrxiv.24239008",
+      "abstract": "&lt;p&gt;Recommender Systems are information systems that provide personalized suggestions or recommendations to users based on their preferences, interaction history, and behavior patterns. An important use of recommender systems is in Virtual Learning Environments (VLEs), i.e. remote learning platforms where students can access educational materials, activities, assessments, etc., where they offer significant benefits to both students and instructors. Such benefits include personalized learning, increased engagement and effectiveness of both teaching and learning tasks. &lt;/p&gt; &lt;p&gt;Challenges for the use of recommendation systems in VLEs include the cold start problem, data sparsity, and limited coverage.&lt;/p&gt; &lt;p&gt;To deal with these challenges, we propose G-Learn, a recommendation system for contents in VLEs that can operate in both supervised and unsupervised modes. The recommendations are based on graph machine learning techniques combined with keyword mining and similarity, allowing the system to recommend educational materials that are adapted to the performance of each student detected when the student solves questions on the platform. &lt;/p&gt; &lt;p&gt;We show the effectiveness of G-learn in a realistic scenario, using data from the VLE Homero, a computer science platform supported by the federal government of Brazil. We compare different settings for the keyword mining and machine learning techniques. Real data from students is used to validate the recommendation graphs, where G-learn obtained an average f1-score of 0.64 in the unsupervised mode and 0.95 in the supervised one.&lt;/p&gt;",
+      "type": "posted-content"
+    },
+    {
+      "title": "Method for Job Recommendation based on Machine Learning and Deep Learning Model",
+      "authors": [
+        "Deepak Singh",
+        "Nagendra Patel",
+        "Upendra Singh"
+      ],
+      "year": 2023,
+      "venue": "2023 2nd International Conference on Automation, Computing and Renewable Systems (ICACRS)",
+      "publisher": "IEEE",
+      "doi": "https://doi.org/10.1109/icacrs58579.2023.10405321",
+      "cited_by_count": 5,
+      "landing_url": "https://doi.org/10.1109/icacrs58579.2023.10405321",
+      "abstract": "",
+      "type": "proceedings-article"
+    }
+  ],
+  "ieee_career": [
+    {
+      "title": "Cross-Domain Career Recommendation using Multi-Modal Deep Learning with Bert-based NLP",
+      "authors": [
+        "U G Nirranjana",
+        "K Satheesh",
+        "A Vasanth Dhayanithimaran"
+      ],
+      "year": 2026,
+      "venue": "2026 1st International Electronics &amp;amp; Packaging Technologies Conference: Bridging Skills &amp;amp; Innovation for India’s Industry (EPT India)",
+      "publisher": "IEEE",
+      "doi": "https://doi.org/10.1109/epdmc67535.2026.11496519",
+      "cited_by_count": 0,
+      "landing_url": "https://doi.org/10.1109/epdmc67535.2026.11496519",
+      "abstract": "",
+      "type": "proceedings-article"
+    },
+    {
+      "title": "An NLP-Based Framework for Applicant Tracking System Compatible Resume Analysis and Career Recommendation",
+      "authors": [
+        "Subhadeep Porey",
+        "Atin Das",
+        "Jayanti Gayen",
+        "Sachin Kumar Rai",
+        "Anirban Bhar",
+        "Suchismita Maiti"
+      ],
+      "year": 2026,
+      "venue": "2026 International Conference on Computing, Intelligence, and Applications (CIACON)",
+      "publisher": "IEEE",
+      "doi": "https://doi.org/10.1109/ciacon70148.2026.11689608",
+      "cited_by_count": 0,
+      "landing_url": "https://doi.org/10.1109/ciacon70148.2026.11689608",
+      "abstract": "",
+      "type": "proceedings-article"
+    },
+    {
+      "title": "Career Compass: An AI-Powered Career Guidance System Based on Interests, Skills, and Soft-Skill Profiling",
+      "authors": [
+        "Arnav Pimple",
+        "Janhavi Dhamal"
+      ],
+      "year": 2025,
+      "venue": "",
+      "publisher": "IEEE",
+      "doi": "https://doi.org/10.36227/techrxiv.175561696.68108675/v1",
+      "cited_by_count": 0,
+      "landing_url": "https://doi.org/10.36227/techrxiv.175561696.68108675/v1",
+      "abstract": "Navigating the increasingly complex and diverse job market presents a significant challenge for students and recent graduates. Traditional career counseling methods often lack the objective, data-driven insights necessary to provide truly personalized guidance. This paper introduces Career Compass, an intelligent career guidance system designed to address this gap. The system leverages a machine learning model to provide students with tailored career recommendations based on a holistic profile that encompasses not only their academic performance and technical skills but also their personal interests and, crucially, a structured soft-skill assessment. By analyzing these multifaceted inputs, Career Compass aims to align a student's inherent strengths and inclinations with suitable career paths, thereby fostering greater professional satisfaction and success. This work details the system's architecture, the methodology behind its predictive model, its implementation using a modern web stack, and an evaluation of its performance and usability. The results demonstrate that incorporating soft-skill profiling significantly enhances the personalization and perceived value of AI-driven career guidance.",
+      "type": "posted-content"
+    },
+    {
+      "title": "AI-Powered Personalized Career and Skill Recommendation Framework with NLP Integration",
+      "authors": [
+        "S Sakthi Vinayagam",
+        "S Sandhya",
+        "D Dhivyabharathi",
+        "K Archana",
+        "S Hariprasath",
+        "S Monika"
+      ],
+      "year": 2026,
+      "venue": "2026 International Conference on Machine Learning and Autonomous Systems (ICMLAS)",
+      "publisher": "IEEE",
+      "doi": "https://doi.org/10.1109/icmlas67792.2026.11483999",
+      "cited_by_count": 0,
+      "landing_url": "https://doi.org/10.1109/icmlas67792.2026.11483999",
+      "abstract": "",
+      "type": "proceedings-article"
+    },
+    {
+      "title": "Movie Recommendation System Using NLP Tools",
+      "authors": [
+        "Nimish Kapoor",
+        "Saurav Vishal",
+        "Krishnaveni K. S."
+      ],
+      "year": 2020,
+      "venue": "2020 5th International Conference on Communication and Electronics Systems (ICCES)",
+      "publisher": "IEEE",
+      "doi": "https://doi.org/10.1109/icces48766.2020.9137993",
+      "cited_by_count": 23,
+      "landing_url": "https://doi.org/10.1109/icces48766.2020.9137993",
+      "abstract": "",
+      "type": "proceedings-article"
+    },
+    {
+      "title": "Optimizing Career Pathways: A Deep Learning-Based Life Skills and Recommendation Framework",
+      "authors": [
+        "S Rantheep Raja",
+        "M Priya"
+      ],
+      "year": 2025,
+      "venue": "2025 5th International Conference on Intelligent Technologies (CONIT)",
+      "publisher": "IEEE",
+      "doi": "https://doi.org/10.1109/conit65521.2025.11167545",
+      "cited_by_count": 6,
+      "landing_url": "https://doi.org/10.1109/conit65521.2025.11167545",
+      "abstract": "",
+      "type": "proceedings-article"
+    },
+    {
+      "title": "Disease-Specific Hospital Recommendation System Using Patient Feedback and NLP",
+      "authors": [
+        "Vinitha Itham",
+        "Ramesh Mande",
+        "K.P.S.J. Prathyusha"
+      ],
+      "year": 2025,
+      "venue": "2025 14th International Conference on System Modeling &amp;amp; Advancement in Research Trends (SMART)",
+      "publisher": "IEEE",
+      "doi": "https://doi.org/10.1109/smart66937.2025.11389728",
+      "cited_by_count": 1,
+      "landing_url": "https://doi.org/10.1109/smart66937.2025.11389728",
+      "abstract": "",
+      "type": "proceedings-article"
+    },
+    {
+      "title": "An NLP-Based Error Diagnosis System for Enhancing English Language Learners’ Writing Skills",
+      "authors": [
+        "Xin Huang"
+      ],
+      "year": 2025,
+      "venue": "2025 2nd International Conference on Intelligent Computing and Robotics (ICICR)",
+      "publisher": "IEEE",
+      "doi": "https://doi.org/10.1109/icicr65456.2025.00164",
+      "cited_by_count": 0,
+      "landing_url": "https://doi.org/10.1109/icicr65456.2025.00164",
+      "abstract": "",
+      "type": "proceedings-article"
+    }
+  ],
+  "ieee_unemp": [
+    {
+      "title": "A Comparison of ARIMA, LSTM, XGBOOST and Hybrid in Stock Price Prediction",
+      "authors": [
+        "Zixin Tong",
+        "Haoru Li",
+        "Ying Zhang"
+      ],
+      "year": 2023,
+      "venue": "2023 5th International Conference on Applied Machine Learning (ICAML)",
+      "publisher": "IEEE",
+      "doi": "https://doi.org/10.1109/icaml60083.2023.00015",
+      "cited_by_count": 8,
+      "landing_url": "https://doi.org/10.1109/icaml60083.2023.00015",
+      "abstract": "",
+      "type": "proceedings-article"
+    },
+    {
+      "title": "Prediction of Liver Cirrhosis Disease by using XGBOOST Majority Voting Technique in Machine Learning",
+      "authors": [
+        "Ms. K. Saranya",
+        "Dr. N. Pandeeswari"
+      ],
+      "year": 2025,
+      "venue": "2025 International Conference on Machine Learning and Autonomous Systems (ICMLAS)",
+      "publisher": "IEEE",
+      "doi": "https://doi.org/10.1109/icmlas64557.2025.10968673",
+      "cited_by_count": 4,
+      "landing_url": "https://doi.org/10.1109/icmlas64557.2025.10968673",
+      "abstract": "",
+      "type": "proceedings-article"
+    },
+    {
+      "title": "A Default Prediction Method using XGBoost and LightGBM",
+      "authors": [
+        "Yuntao Zheng"
+      ],
+      "year": 2022,
+      "venue": "2022 International Conference on Image Processing, Computer Vision and Machine Learning (ICICML)",
+      "publisher": "IEEE",
+      "doi": "https://doi.org/10.1109/icicml57342.2022.10009823",
+      "cited_by_count": 6,
+      "landing_url": "https://doi.org/10.1109/icicml57342.2022.10009823",
+      "abstract": "",
+      "type": "proceedings-article"
+    },
+    {
+      "title": "Machine Learning-Driven Economic Modeling for Enhanced Unemployment Rate Prediction and Analysis",
+      "authors": [
+        "Rakhi Arora",
+        "Nitin Dixit",
+        "Muskan Sihare",
+        "Shreshtha Kinger",
+        "Sneha Shivhare",
+        "Komal Kulshreshtha"
+      ],
+      "year": 2024,
+      "venue": "2024 IEEE 16th International Conference on Computational Intelligence and Communication Networks (CICN)",
+      "publisher": "IEEE",
+      "doi": "https://doi.org/10.1109/cicn63059.2024.10847383",
+      "cited_by_count": 0,
+      "landing_url": "https://doi.org/10.1109/cicn63059.2024.10847383",
+      "abstract": "",
+      "type": "proceedings-article"
+    },
+    {
+      "title": "Bug Severity Prediction System Using XGBoost Framework",
+      "authors": [
+        "Vedang Mondreti",
+        "C.J. Satish"
+      ],
+      "year": 2020,
+      "venue": "2020 IEEE International Conference on Machine Learning and Applied Network Technologies (ICMLANT)",
+      "publisher": "IEEE",
+      "doi": "https://doi.org/10.1109/icmlant50963.2020.9355968",
+      "cited_by_count": 1,
+      "landing_url": "https://doi.org/10.1109/icmlant50963.2020.9355968",
+      "abstract": "",
+      "type": "proceedings-article"
+    },
+    {
+      "title": "Generalizable Machine Learning for Corporate Bankruptcy Prediction: An XGBoost-Based Framework",
+      "authors": [
+        "Graziano Duca",
+        "Andrea Bucci",
+        "Riccardo Rosati",
+        "Luca Romeo"
+      ],
+      "year": 2026,
+      "venue": "2026 IEEE Conference on Artificial Intelligence (CAI)",
+      "publisher": "IEEE",
+      "doi": "https://doi.org/10.1109/cai68641.2026.11536627",
+      "cited_by_count": 0,
+      "landing_url": "https://doi.org/10.1109/cai68641.2026.11536627",
+      "abstract": "",
+      "type": "proceedings-article"
+    },
+    {
+      "title": "Hybrid XGBoost based Machine Learning Framework for Prediction of Battery Health Indicators",
+      "authors": [
+        "Archana Umrao",
+        "Mahendra Kumar"
+      ],
+      "year": 2026,
+      "venue": "2026 IEEE International Conference on AI Engineering and Innovations (AIEI)",
+      "publisher": "IEEE",
+      "doi": "https://doi.org/10.1109/aiei69164.2026.11498045",
+      "cited_by_count": 0,
+      "landing_url": "https://doi.org/10.1109/aiei69164.2026.11498045",
+      "abstract": "",
+      "type": "proceedings-article"
+    },
+    {
+      "title": "Enhanced Stroke Risk Prediction with XGBoost Classifier: A Machine Learning Approach",
+      "authors": [
+        "Aditya Kumar",
+        "Leema Nelson",
+        "Deepak Arumugam"
+      ],
+      "year": 2025,
+      "venue": "2025 International Conference on Ambient Intelligence in Health Care (ICAIHC)",
+      "publisher": "IEEE",
+      "doi": "https://doi.org/10.1109/icaihc64101.2025.10957114",
+      "cited_by_count": 0,
+      "landing_url": "https://doi.org/10.1109/icaihc64101.2025.10957114",
+      "abstract": "",
+      "type": "proceedings-article"
+    }
+  ],
+  "ieee_market": [
+    {
+      "title": "Research on Big Data Processing Based on Machine Learning in Market Trend Prediction Model",
+      "authors": [
+        "Tao Teng"
+      ],
+      "year": 2025,
+      "venue": "2025 IEEE International Conference on Electronics, Energy Systems and Power Engineering (EESPE)",
+      "publisher": "IEEE",
+      "doi": "https://doi.org/10.1109/eespe63401.2025.10986814",
+      "cited_by_count": 0,
+      "landing_url": "https://doi.org/10.1109/eespe63401.2025.10986814",
+      "abstract": "",
+      "type": "proceedings-article"
+    },
+    {
+      "title": "SEMP-TA: A Novel Stock Market Prediction Approach Based on Stacking Ensemble Machine Learning for Effective Trend Analysis",
+      "authors": [
+        "Chanda Raj Kumar",
+        "S. Manikandan"
+      ],
+      "year": 2025,
+      "venue": "IEEE Access",
+      "publisher": "IEEE",
+      "doi": "https://doi.org/10.1109/access.2025.3586233",
+      "cited_by_count": 8,
+      "landing_url": "https://doi.org/10.1109/access.2025.3586233",
+      "abstract": "",
+      "type": "journal-article"
+    },
+    {
+      "title": "No Free Money Theorem for Machine Learning Application in Stock Market Prediction",
+      "authors": [
+        "C.R.S. Kumar"
+      ],
+      "year": 2024,
+      "venue": "",
+      "publisher": "IEEE",
+      "doi": "https://doi.org/10.36227/techrxiv.173030500.04426825/v1",
+      "cited_by_count": 0,
+      "landing_url": "https://doi.org/10.36227/techrxiv.173030500.04426825/v1",
+      "abstract": "The \"No Free Lunch\" (NFL) theorem in machine learning asserts that there is no universal algorithm or model that excels across all possible problem instances. In the context of machine learning applications for stock market prediction, this theorem implies that no single predictive model can consistently outperform others under all market conditions. The NFL theorem, introduced by David Wolpert in 1996, emphasizes the importance of considering the specific characteristics of the problem domain. In this paper, we extend the NFL Theorem as \"No Free Money(NFM) Theorem for Machine learning applications in stock market predictions. The data gathered from Machine Learning competition for stock market prediction are utilized for providing experimental evidence for NFM theorem. For stock market prediction, the NFM theorem underscores the need for tailored approaches, acknowledging that the effectiveness of machine learning models is contingent on factors such as market dynamics, economic conditions, and the quality of historical data. It cautions against assuming a one-size-fits-all solution and highlights the challenge of developing models that generalize well to diverse and evolving market scenarios. The theorem prompts practitioners to approach stock market prediction with a realistic understanding of the limitations inherent in algorithmic approaches, encouraging careful consideration of the data, features, and context relevant to each specific application.",
+      "type": "posted-content"
+    },
+    {
+      "title": "Dynamic and Personalized Career Path Prediction using Machine Learning and Job Market Insights",
+      "authors": [
+        "Naresh Bairi",
+        "G N R Prasad"
+      ],
+      "year": 2026,
+      "venue": "2026 International Conference on Intelligent and Sustainable AI Systems (ICOSAAS)",
+      "publisher": "IEEE",
+      "doi": "https://doi.org/10.1109/icosaas68663.2026.11649326",
+      "cited_by_count": 0,
+      "landing_url": "https://doi.org/10.1109/icosaas68663.2026.11649326",
+      "abstract": "",
+      "type": "proceedings-article"
+    },
+    {
+      "title": "Analysing the Trend of Stock Marketand Evaluate the performance of Market Prediction using Machine Learning Approach",
+      "authors": [
+        "L Mathanprasad",
+        "M Gunasekaran"
+      ],
+      "year": 2022,
+      "venue": "2022 International Conference on Advances in Computing, Communication and Applied Informatics (ACCAI)",
+      "publisher": "IEEE",
+      "doi": "https://doi.org/10.1109/accai53970.2022.9752616",
+      "cited_by_count": 25,
+      "landing_url": "https://doi.org/10.1109/accai53970.2022.9752616",
+      "abstract": "",
+      "type": "proceedings-article"
+    },
+    {
+      "title": "Labor Market Prediction Using Machine Learning Methods: A Systematic Literature Review",
+      "authors": [
+        "Fawzah Alharbi",
+        "Adel Ismail Al-Alawi"
+      ],
+      "year": 2024,
+      "venue": "2024 ASU International Conference in Emerging Technologies for Sustainability and Intelligent Systems (ICETSIS)",
+      "publisher": "IEEE",
+      "doi": "https://doi.org/10.1109/icetsis61505.2024.10459632",
+      "cited_by_count": 6,
+      "landing_url": "https://doi.org/10.1109/icetsis61505.2024.10459632",
+      "abstract": "",
+      "type": "proceedings-article"
+    },
+    {
+      "title": "Apply Machine Learning Technology to Enterprise Market Segmentation and Consumer Behavior Prediction",
+      "authors": [
+        "Yanfang Zheng"
+      ],
+      "year": 2024,
+      "venue": "2024 6th International Conference on Applied Machine Learning (ICAML)",
+      "publisher": "IEEE",
+      "doi": "https://doi.org/10.1109/icaml64299.2024.00068",
+      "cited_by_count": 0,
+      "landing_url": "https://doi.org/10.1109/icaml64299.2024.00068",
+      "abstract": "",
+      "type": "proceedings-article"
+    },
+    {
+      "title": "Deep Learning for Sector-Specific Labor Market Forecasting: Integrating Job Postings and Macroeconomic Indicators",
+      "authors": [
+        "Haojun Ding"
+      ],
+      "year": 2025,
+      "venue": "IEEE Access",
+      "publisher": "IEEE",
+      "doi": "https://doi.org/10.1109/access.2025.3590788",
+      "cited_by_count": 1,
+      "landing_url": "https://doi.org/10.1109/access.2025.3590788",
+      "abstract": "",
+      "type": "journal-article"
+    }
+  ]
+}

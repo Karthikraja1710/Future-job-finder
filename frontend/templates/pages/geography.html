@@ -1,0 +1,159 @@
+{% extends "layouts/base.html" %}
+{% block content %}
+<div class="space-y-6">
+  <!-- Comparability Notice -->
+  <div id="geo-warnings" class="surface-card p-4 border-l-4 text-xs" style="border-left-color: var(--amber); color: var(--text-secondary);">
+    Loading cross-country comparability warnings...
+  </div>
+
+  <!-- Choropleth Map + Comparison Selector -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+    <div class="surface-card p-5">
+      <h2 class="font-bold text-base mb-1">Global Labour Benchmark Map (Unemployment Rate %)</h2>
+      <p id="geo-map-subtitle" class="text-xs mb-2" style="color: var(--text-muted);">Country-level harmonized ILO estimates from World Bank Open Data API v2.</p>
+      <div id="geo-map-chart" style="height: 330px;"></div>
+    </div>
+
+    <div class="surface-card p-5">
+      <div class="flex items-center justify-between gap-2 mb-2">
+        <div>
+          <h2 class="font-bold text-base">India vs International Trends</h2>
+          <p class="text-xs" style="color: var(--text-muted);">Historical annual comparison (same indicator definition).</p>
+        </div>
+        <select id="geo-metric" class="input-field text-xs">
+          <option value="unemployment_rate">Unemployment Rate (%)</option>
+          <option value="youth_unemployment_rate">Youth Unemployment (%)</option>
+          <option value="employment_to_population_ratio">Employment-to-Pop Ratio (%)</option>
+          <option value="employment_share_services">Services Share (%)</option>
+          <option value="employment_share_industry">Industry Share (%)</option>
+          <option value="employment_share_agriculture">Agriculture Share (%)</option>
+        </select>
+      </div>
+      <div id="geo-compare-chart" style="height: 315px;"></div>
+    </div>
+  </div>
+
+  <!-- Regional Hub Drilldown (India States & Countries) -->
+  <div class="surface-card p-5 space-y-4">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div>
+        <h2 class="font-bold text-base">Regional Occupation & Industry Concentration</h2>
+        <p class="text-xs" style="color: var(--text-muted);">Inspect India state-level hubs or benchmark countries supported by dataset granularity.</p>
+      </div>
+      <select id="geo-loc-select" class="input-field text-sm"></select>
+    </div>
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+      <div id="geo-occ-bar" style="height: 280px;"></div>
+      <div id="geo-ind-bar" style="height: 280px;"></div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+async function loadComparison() {
+  const metric = document.getElementById("geo-metric").value;
+  const cmp = await AppUI.apiGet(`/api/v1/locations/compare?codes=IND,USA,GBR,CAN,DEU,AUS,JPN,BRA,SGP,FRA&measurement_type=${metric}`);
+  document.getElementById("geo-warnings").innerHTML = (cmp.warnings || []).map(w => `<div>• ${AppUI.escapeHtml(w)}</div>`).join("");
+
+  const palette = ["#4f46e5", "#10b981", "#f59e0b", "#ef4444", "#06b6d4", "#8b5cf6", "#ec4899", "#0ea5e9", "#84cc16", "#f97316"];
+  const traces = [];
+  (cmp.series || []).forEach((s, idx) => {
+    const color = palette[idx % palette.length];
+    const realPts = s.points.filter(p => !p.is_synthetic);
+    const estPts = s.points.filter(p => p.is_synthetic);
+    if (realPts.length) {
+      traces.push({
+        x: realPts.map(p => p.date),
+        y: realPts.map(p => p.value),
+        mode: "lines+markers",
+        name: `${s.name} (Real)`,
+        line: { color, width: s.code === "IND" ? 3 : 2 },
+        marker: { size: 4 },
+      });
+    }
+    if (estPts.length) {
+      const bridgeX = realPts.length ? [realPts[realPts.length - 1].date, ...estPts.map(p => p.date)] : estPts.map(p => p.date);
+      const bridgeY = realPts.length ? [realPts[realPts.length - 1].value, ...estPts.map(p => p.value)] : estPts.map(p => p.value);
+      traces.push({
+        x: bridgeX,
+        y: bridgeY,
+        mode: "lines+markers",
+        name: `${s.name} (Est. 2026)`,
+        showlegend: false,
+        line: { color, width: s.code === "IND" ? 2.5 : 1.8, dash: "dot" },
+        marker: { size: 7, symbol: "diamond", color },
+        hovertemplate: `${s.name}: %{y:.2f} (Forecast/Estimated)<extra></extra>`,
+      });
+    }
+  });
+  Plotly.newPlot("geo-compare-chart", traces, AppUI.plotlyLayout({
+    yaxis: { title: cmp.series?.[0]?.measurement_unit || "%" },
+  }), { responsive: true, displayModeBar: false });
+}
+
+async function loadLocationDetail(locId) {
+  const data = await AppUI.apiGet(`/api/v1/locations/${locId}/employment`);
+  const occs = (data.top_occupations || []).slice().reverse();
+  const inds = (data.industry_concentration || []).slice().reverse();
+
+  if (occs.length) {
+    Plotly.newPlot("geo-occ-bar", [{
+      type: "bar", orientation: "h", x: occs.map(o => o.total_postings), y: occs.map(o => o.occupation), marker: { color: "#4f46e5" },
+    }], AppUI.plotlyLayout({ title: { text: "Top Occupations (Postings)", font: { size: 13 } }, margin: { l: 170, r: 16, t: 36, b: 36 }, showlegend: false }), { responsive: true, displayModeBar: false });
+  } else {
+    document.getElementById("geo-occ-bar").innerHTML = `<div class="p-6 text-xs" style="color:var(--text-muted)">No occupation-level posting data at this geographic granularity.</div>`;
+  }
+
+  if (inds.length) {
+    Plotly.newPlot("geo-ind-bar", [{
+      type: "bar", orientation: "h", x: inds.map(i => i.total_postings), y: inds.map(i => i.industry), marker: { color: "#10b981" },
+    }], AppUI.plotlyLayout({ title: { text: "Industry Concentration", font: { size: 13 } }, margin: { l: 175, r: 16, t: 36, b: 36 }, showlegend: false }), { responsive: true, displayModeBar: false });
+  } else {
+    document.getElementById("geo-ind-bar").innerHTML = `<div class="p-6 text-xs" style="color:var(--text-muted)">No industry posting concentration data at this granularity.</div>`;
+  }
+}
+
+async function initGeo() {
+  const locs = await AppUI.apiGet("/api/v1/locations");
+  const countries = locs.items.filter(l => l.level === "country" && l.latest_unemployment_rate !== null);
+  if (countries.length) {
+    const realYears = countries.map(c => c.latest_real_unemployment_period?.slice(0, 4)).filter(Boolean).sort();
+    const estYears = countries.filter(c => c.unemployment_is_synthetic).map(c => c.latest_unemployment_period?.slice(0, 4)).filter(Boolean).sort();
+    const latestReal = realYears.length ? realYears[realYears.length - 1] : null;
+    const latestEst = estYears.length ? estYears[estYears.length - 1] : null;
+    document.getElementById("geo-map-subtitle").textContent = latestEst
+      ? `Actual World Bank data through ${latestReal || "—"}; ${latestEst} values are clearly tagged Forecast/Estimated.`
+      : `Country-level harmonized ILO estimates from World Bank Open Data API v2 (latest published year available: ${latestReal || "—"}).`;
+    Plotly.newPlot("geo-map-chart", [{
+      type: "choropleth",
+      locationmode: "ISO-3",
+      locations: countries.map(c => c.code),
+      z: countries.map(c => c.latest_unemployment_rate),
+      text: countries.map(c => `${c.name}: ${c.latest_unemployment_rate}% (${c.latest_unemployment_period?.slice(0, 4)} · ${c.unemployment_status})`),
+      colorscale: "Blues",
+      colorbar: { title: "UR %" },
+    }], AppUI.plotlyLayout({
+      margin: { l: 0, r: 0, t: 10, b: 10 },
+      geo: { bgcolor: "rgba(0,0,0,0)", showframe: false, projection: { type: "natural earth" } },
+    }), { responsive: true, displayModeBar: false });
+  } else {
+    document.getElementById("geo-map-chart").innerHTML = `<div class="p-8 text-sm" style="color:var(--text-muted)">Import World Bank API data to display country unemployment benchmarks.</div>`;
+  }
+
+  const sel = document.getElementById("geo-loc-select");
+  const postingLocs = locs.items.filter(l => l.has_posting_data);
+  sel.innerHTML = (postingLocs.length ? postingLocs : locs.items)
+    .map(l => `<option value="${l.id}" ${l.code === "IND-KA" ? "selected" : ""}>${AppUI.escapeHtml(l.name)} (${l.level})</option>`)
+    .join("");
+  sel.addEventListener("change", () => loadLocationDetail(sel.value));
+  document.getElementById("geo-metric").addEventListener("change", loadComparison);
+
+  await loadComparison();
+  if (sel.value) await loadLocationDetail(sel.value);
+}
+
+initGeo();
+</script>
+{% endblock %}

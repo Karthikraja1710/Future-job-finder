@@ -1,0 +1,419 @@
+{
+  "job_rec": [
+    {
+      "title": "JobFormer: Skill-Aware Job Recommendation with Semantic-Enhanced Transformer",
+      "authors": [
+        "Zhihao Guan",
+        "Jia-Qi Yang",
+        "Yang Yang",
+        "Hengshu Zhu",
+        "Wenjie Li",
+        "Hui Xiong"
+      ],
+      "year": 2024,
+      "venue": "arXiv preprint",
+      "doi": "",
+      "landing_url": "http://arxiv.org/abs/2404.04313v1",
+      "pdf_url": "http://arxiv.org/pdf/2404.04313v1.pdf",
+      "abstract": "Job recommendation aims to provide potential talents with suitable job descriptions (JDs) consistent with their career trajectory, which plays an essential role in proactive talent recruitment. In real-world management scenarios, the available JD-user records always consist of JDs, user profiles, and click data, in which the user profiles are typically summarized as the user's skill distribution for privacy reasons. Although existing sophisticated recommendation methods can be directly employed, effective recommendation still has challenges considering the information deficit of JD itself and the natural heterogeneous gap between JD and user profile. To address these challenges, we proposed a novel skill-aware recommendation model based on the designed semantic-enhanced transformer to parse JDs and complete personalized job recommendation. Specifically, we first model the relative items of each JD and then adopt an encoder with the local-global attention mechanism to better mine the intra-job and inter-job dependencies from JD tuples. Moreover, we adopt a two-stage learning strategy for skill-aware recommendation, in which we utilize the skill distribution to guide JD representation learning in the recall stage, and then combine the user profiles for final prediction in the ranking stage. Consequently, we can embed rich contextual semantic representations for learning JDs, while skill-aware recommendation provides effective JD-user joint representation for click-through rate (CTR) prediction. To validate the superior performance of our method for job recommendation, we present a thorough empirical analysis of large-scale real-world and public datasets to demonstrate its effectiveness and interpretability.",
+      "is_oa": true
+    },
+    {
+      "title": "Template-based Recruitment Email Generation For Job Recommendation",
+      "authors": [
+        "Qiuchi Li",
+        "Christina Lioma"
+      ],
+      "year": 2022,
+      "venue": "arXiv preprint",
+      "doi": "",
+      "landing_url": "http://arxiv.org/abs/2212.02885v1",
+      "pdf_url": "http://arxiv.org/pdf/2212.02885v1.pdf",
+      "abstract": "Text generation has long been a popular research topic in NLP. However, the task of generating recruitment emails from recruiters to candidates in the job recommendation scenario has received little attention by the research community. This work aims at defining the topic of automatic email generation for job recommendation, identifying the challenges, and providing a baseline template-based solution for Danish jobs. Evaluation by human experts shows that our method is effective. We wrap up by discussing the future research directions for better solving this task.",
+      "is_oa": true
+    },
+    {
+      "title": "Job Recommendation through Progression of Job Selection",
+      "authors": [
+        "Amber Nigam",
+        "Aakash Roy",
+        "Arpan Saxena",
+        "Hartaran Singh"
+      ],
+      "year": 2019,
+      "venue": "arXiv preprint",
+      "doi": "",
+      "landing_url": "http://arxiv.org/abs/1905.13136v2",
+      "pdf_url": "http://arxiv.org/pdf/1905.13136v2.pdf",
+      "abstract": "Job recommendation has traditionally been treated as a filter-based match or as a recommendation based on the features of jobs and candidates as discrete entities. In this paper, we introduce a methodology where we leverage the progression of job selection by candidates using machine learning. Additionally, our recommendation is composed of several other sub-recommendations that contribute to at least one of a) making recommendations serendipitous for the end user b) overcoming cold-start for both candidates and jobs. One of the unique selling propositions of our methodology is the way we have used skills as embedded features and derived latent competencies from them, thereby attempting to expand the skills of candidates and jobs to achieve more coverage in the skill domain. We have deployed our model in a real-world job recommender system and have achieved the best click-through rate through a blended approach of machine-learned recommendations and other sub-recommendations. For recommending jobs through machine learning that forms a significant part of our recommendation, we achieve the best results through Bi-LSTM with attention.",
+      "is_oa": true
+    },
+    {
+      "title": "Tripartite Vector Representations for Better Job Recommendation",
+      "authors": [
+        "Mengshu Liu",
+        "Jingya Wang",
+        "Kareem Abdelfatah",
+        "Mohammed Korayem"
+      ],
+      "year": 2019,
+      "venue": "arXiv preprint",
+      "doi": "",
+      "landing_url": "http://arxiv.org/abs/1907.12379v1",
+      "pdf_url": "http://arxiv.org/pdf/1907.12379v1.pdf",
+      "abstract": "Job recommendation is a crucial part of the online job recruitment business. To match the right person with the right job, a good representation of job postings is required. Such representations should ideally recommend jobs with fitting titles, aligned skill set, and reasonable commute. To address these aspects, we utilize three information graphs ( job-job, skill-skill, job-skill) from historical job data to learn a joint representation for both job titles and skills in a shared latent space. This allows us to gain a representation of job postings/ resume using both elements, which subsequently can be combined with location. In this paper, we first present how the presentation of each component is obtained, and then we discuss how these different representations are combined together into one single space to acquire the final representation. The results of comparing the proposed methodology against different base-line methods show significant improvement in terms of relevancy.",
+      "is_oa": true
+    },
+    {
+      "title": "DISCO: A Hierarchical Disentangled Cognitive Diagnosis Framework for Interpretable Job Recommendation",
+      "authors": [
+        "Xiaoshan Yu",
+        "Chuan Qin",
+        "Qi Zhang",
+        "Chen Zhu",
+        "Haiping Ma",
+        "Xingyi Zhang",
+        "Hengshu Zhu"
+      ],
+      "year": 2024,
+      "venue": "arXiv preprint",
+      "doi": "",
+      "landing_url": "http://arxiv.org/abs/2410.07671v2",
+      "pdf_url": "http://arxiv.org/pdf/2410.07671v2.pdf",
+      "abstract": "The rapid development of online recruitment platforms has created unprecedented opportunities for job seekers while concurrently posing the significant challenge of quickly and accurately pinpointing positions that align with their skills and preferences. Job recommendation systems have significantly alleviated the extensive search burden for job seekers by optimizing user engagement metrics, such as clicks and applications, thus achieving notable success. In recent years, a substantial amount of research has been devoted to developing effective job recommendation models, primarily focusing on text-matching based and behavior modeling based methods. While these approaches have realized impressive outcomes, it is imperative to note that research on the explainability of recruitment recommendations remains profoundly unexplored. To this end, in this paper, we propose DISCO, a hierarchical Disentanglement based Cognitive diagnosis framework, aimed at flexibly accommodating the underlying representation learning model for effective and interpretable job recommendations. Specifically, we first design a hierarchical representation disentangling module to explicitly mine the hierarchical skill-related factors implied in hidden representations of job seekers and jobs. Subsequently, we propose level-aware association modeling to enhance information communication and robust representation learning both inter- and intra-level, which consists of the interlevel knowledge influence module and the level-wise contrastive learning. Finally, we devise an interaction diagnosis module incorporating a neural diagnosis function for effectively modeling the multi-level recruitment interaction process between job seekers and jobs, which introduces the cognitive measurement theory.",
+      "is_oa": true
+    },
+    {
+      "title": "Enhancing Job Recommendation through LLM-based Generative Adversarial Networks",
+      "authors": [
+        "Yingpeng Du",
+        "Di Luo",
+        "Rui Yan",
+        "Hongzhi Liu",
+        "Yang Song",
+        "Hengshu Zhu",
+        "Jie Zhang"
+      ],
+      "year": 2023,
+      "venue": "arXiv preprint",
+      "doi": "",
+      "landing_url": "http://arxiv.org/abs/2307.10747v1",
+      "pdf_url": "http://arxiv.org/pdf/2307.10747v1.pdf",
+      "abstract": "Recommending suitable jobs to users is a critical task in online recruitment platforms, as it can enhance users' satisfaction and the platforms' profitability. While existing job recommendation methods encounter challenges such as the low quality of users' resumes, which hampers their accuracy and practical effectiveness. With the rapid development of large language models (LLMs), utilizing the rich external knowledge encapsulated within them, as well as their powerful capabilities of text processing and reasoning, is a promising way to complete users' resumes for more accurate recommendations. However, directly leveraging LLMs to enhance recommendation results is not a one-size-fits-all solution, as LLMs may suffer from fabricated generation and few-shot problems, which degrade the quality of resume completion. In this paper, we propose a novel LLM-based approach for job recommendation. To alleviate the limitation of fabricated generation for LLMs, we extract accurate and valuable information beyond users' self-description, which helps the LLMs better profile users for resume completion. Specifically, we not only extract users' explicit properties (e.g., skills, interests) from their self-description but also infer users' implicit characteristics from their behaviors for more accurate and meaningful resume completion. Nevertheless, some users still suffer from few-shot problems, which arise due to scarce interaction records, leading to limited guidance for the models in generating high-quality resumes. To address this issue, we propose aligning unpaired low-quality with high-quality generated resumes by Generative Adversarial Networks (GANs), which can refine the resume representations for better recommendation results. Extensive experiments on three large real-world recruitment datasets demonstrate the effectiveness of our proposed method.",
+      "is_oa": true
+    },
+    {
+      "title": "CareerBERT: Matching Resumes to ESCO Jobs in a Shared Embedding Space for Generic Job Recommendations",
+      "authors": [
+        "Julian Rosenberger",
+        "Lukas Wolfrum",
+        "Sven Weinzierl",
+        "Mathias Kraus",
+        "Patrick Zschech"
+      ],
+      "year": 2025,
+      "venue": "arXiv preprint",
+      "doi": "",
+      "landing_url": "http://arxiv.org/abs/2503.02056v1",
+      "pdf_url": "http://arxiv.org/pdf/2503.02056v1.pdf",
+      "abstract": "The rapidly evolving labor market, driven by technological advancements and economic shifts, presents significant challenges for traditional job matching and consultation services. In response, we introduce an advanced support tool for career counselors and job seekers based on CareerBERT, a novel approach that leverages the power of unstructured textual data sources, such as resumes, to provide more accurate and comprehensive job recommendations. In contrast to previous approaches that primarily focus on job recommendations based on a fixed set of concrete job advertisements, our approach involves the creation of a corpus that combines data from the European Skills, Competences, and Occupations (ESCO) taxonomy and EURopean Employment Services (EURES) job advertisements, ensuring an up-to-date and well-defined representation of general job titles in the labor market. Our two-step evaluation approach, consisting of an application-grounded evaluation using EURES job advertisements and a human-grounded evaluation using real-world resumes and Human Resources (HR) expert feedback, provides a comprehensive assessment of CareerBERT's performance. Our experimental results demonstrate that CareerBERT outperforms both traditional and state-of-the-art embedding approaches while showing robust effectiveness in human expert evaluations. These results confirm the effectiveness of CareerBERT in supporting career consultants by generating relevant job recommendations based on resumes, ultimately enhancing the efficiency of job consultations and expanding the perspectives of job seekers. This research contributes to the field of NLP and job recommendation systems, offering valuable insights for both researchers and practitioners in the domain of career consulting and job matching.",
+      "is_oa": true
+    },
+    {
+      "title": "Help Me Find a Job: A Graph-based Approach for Job Recommendation at Scale",
+      "authors": [
+        "Walid Shalaby",
+        "BahaaEddin AlAila",
+        "Mohammed Korayem",
+        "Layla Pournajaf",
+        "Khalifeh AlJadda",
+        "Shannon Quinn",
+        "Wlodek Zadrozny"
+      ],
+      "year": 2018,
+      "venue": "arXiv preprint",
+      "doi": "",
+      "landing_url": "http://arxiv.org/abs/1801.00377v1",
+      "pdf_url": "http://arxiv.org/pdf/1801.00377v1.pdf",
+      "abstract": "Online job boards are one of the central components of modern recruitment industry. With millions of candidates browsing through job postings everyday, the need for accurate, effective, meaningful, and transparent job recommendations is apparent more than ever. While recommendation systems are successfully advancing in variety of online domains by creating social and commercial value, the job recommendation domain is less explored. Existing systems are mostly focused on content analysis of resumes and job descriptions, relying heavily on the accuracy and coverage of the semantic analysis and modeling of the content in which case, they end up usually suffering from rigidity and the lack of implicit semantic relations that are uncovered from users' behavior and could be captured by Collaborative Filtering (CF) methods. Few works which utilize CF do not address the scalability challenges of real-world systems and the problem of cold-start. In this paper, we propose a scalable item-based recommendation system for online job recommendations. Our approach overcomes the major challenges of sparsity and scalability by leveraging a directed graph of jobs connected by multi-edges representing various behavioral and contextual similarity signals. The short lived nature of the items (jobs) in the system and the rapid rate in which new users and jobs enter the system make the cold-start a serious problem hindering CF methods. We address this problem by harnessing the power of deep learning in addition to user behavior to serve hybrid recommendations. Our technique has been leveraged by CareerBuilder.com which is one of the largest job boards in the world to generate high-quality recommendations for millions of users.",
+      "is_oa": true
+    }
+  ],
+  "skill_ext": [
+    {
+      "title": "Deep Learning-based Computational Job Market Analysis: A Survey on Skill Extraction and Classification from Job Postings",
+      "authors": [
+        "Elena Senger",
+        "Mike Zhang",
+        "Rob van der Goot",
+        "Barbara Plank"
+      ],
+      "year": 2024,
+      "venue": "arXiv preprint",
+      "doi": "",
+      "landing_url": "http://arxiv.org/abs/2402.05617v1",
+      "pdf_url": "http://arxiv.org/pdf/2402.05617v1.pdf",
+      "abstract": "Recent years have brought significant advances to Natural Language Processing (NLP), which enabled fast progress in the field of computational job market analysis. Core tasks in this application domain are skill extraction and classification from job postings. Because of its quick growth and its interdisciplinary nature, there is no exhaustive assessment of this emerging field. This survey aims to fill this gap by providing a comprehensive overview of deep learning methodologies, datasets, and terminologies specific to NLP-driven skill extraction and classification. Our comprehensive cataloging of publicly available datasets addresses the lack of consolidated information on dataset creation and characteristics. Finally, the focus on terminology addresses the current lack of consistent definitions for important concepts, such as hard and soft skills, and terms relating to skill extraction and classification.",
+      "is_oa": true
+    },
+    {
+      "title": "Skill Extraction from Job Postings using Weak Supervision",
+      "authors": [
+        "Mike Zhang",
+        "Kristian Nørgaard Jensen",
+        "Rob van der Goot",
+        "Barbara Plank"
+      ],
+      "year": 2022,
+      "venue": "arXiv preprint",
+      "doi": "",
+      "landing_url": "http://arxiv.org/abs/2209.08071v1",
+      "pdf_url": "http://arxiv.org/pdf/2209.08071v1.pdf",
+      "abstract": "Aggregated data obtained from job postings provide powerful insights into labor market demands, and emerging skills, and aid job matching. However, most extraction approaches are supervised and thus need costly and time-consuming annotation. To overcome this, we propose Skill Extraction with Weak Supervision. We leverage the European Skills, Competences, Qualifications and Occupations taxonomy to find similar skills in job ads via latent representations. The method shows a strong positive signal, outperforming baselines based on token-level and syntactic patterns.",
+      "is_oa": true
+    },
+    {
+      "title": "Salience and Market-aware Skill Extraction for Job Targeting",
+      "authors": [
+        "Baoxu Shi",
+        "Jaewon Yang",
+        "Feng Guo",
+        "Qi He"
+      ],
+      "year": 2020,
+      "venue": "arXiv preprint",
+      "doi": "",
+      "landing_url": "http://arxiv.org/abs/2005.13094v1",
+      "pdf_url": "http://arxiv.org/pdf/2005.13094v1.pdf",
+      "abstract": "At LinkedIn, we want to create economic opportunity for everyone in the global workforce. To make this happen, LinkedIn offers a reactive Job Search system, and a proactive Jobs You May Be Interested In (JYMBII) system to match the best candidates with their dream jobs. One of the most challenging tasks for developing these systems is to properly extract important skill entities from job postings and then target members with matched attributes. In this work, we show that the commonly used text-based \\emph{salience and market-agnostic} skill extraction approach is sub-optimal because it only considers skill mention and ignores the salient level of a skill and its market dynamics, i.e., the market supply and demand influence on the importance of skills. To address the above drawbacks, we present \\model, our deployed \\emph{salience and market-aware} skill extraction system. The proposed \\model ~shows promising results in improving the online performance of job recommendation (JYMBII) ($+1.92\\%$ job apply) and skill suggestions for job posters ($-37\\%$ suggestion rejection rate). Lastly, we present case studies to show interesting insights that contrast traditional skill recognition method and the proposed \\model~from occupation, industry, country, and individual skill levels. Based on the above promising results, we deployed the \\model ~online to extract job targeting skills for all $20$M job postings served at LinkedIn.",
+      "is_oa": true
+    },
+    {
+      "title": "Rethinking Skill Extraction in the Job Market Domain using Large Language Models",
+      "authors": [
+        "Khanh Cao Nguyen",
+        "Mike Zhang",
+        "Syrielle Montariol",
+        "Antoine Bosselut"
+      ],
+      "year": 2024,
+      "venue": "arXiv preprint",
+      "doi": "",
+      "landing_url": "http://arxiv.org/abs/2402.03832v1",
+      "pdf_url": "http://arxiv.org/pdf/2402.03832v1.pdf",
+      "abstract": "Skill Extraction involves identifying skills and qualifications mentioned in documents such as job postings and resumes. The task is commonly tackled by training supervised models using a sequence labeling approach with BIO tags. However, the reliance on manually annotated data limits the generalizability of such approaches. Moreover, the common BIO setting limits the ability of the models to capture complex skill patterns and handle ambiguous mentions. In this paper, we explore the use of in-context learning to overcome these challenges, on a benchmark of 6 uniformized skill extraction datasets. Our approach leverages the few-shot learning capabilities of large language models (LLMs) to identify and extract skills from sentences. We show that LLMs, despite not being on par with traditional supervised models in terms of performance, can better handle syntactically complex skill mentions in skill extraction tasks.",
+      "is_oa": true
+    },
+    {
+      "title": "Job Skill Extraction via LLM-Centric Multi-Module Framework",
+      "authors": [
+        "Guojing Li",
+        "Zichuan Fu",
+        "Junyi Li",
+        "Faxue Liu",
+        "Wenxia Zhou",
+        "Yejing Wang",
+        "Jingtong Gao",
+        "Maolin Wang",
+        "Rungen Liu",
+        "Wenlin Zhang",
+        "Xiangyu Zhao"
+      ],
+      "year": 2026,
+      "venue": "arXiv preprint",
+      "doi": "",
+      "landing_url": "http://arxiv.org/abs/2604.21525v1",
+      "pdf_url": "http://arxiv.org/pdf/2604.21525v1.pdf",
+      "abstract": "Span-level skill extraction from job advertisements underpins candidate-job matching and labor-market analytics, yet generative large language models (LLMs) often yield malformed spans, boundary drift, and hallucinations, especially with long-tail terms and cross-domain shift. We present SRICL, an LLM-centric framework that combines semantic retrieval (SR), in-context learning (ICL), and supervised fine-tuning (SFT) with a deterministic verifier. SR pulls in-domain annotated sentences and definitions from ESCO to form format-constrained prompts that stabilize boundaries and handle coordination. SFT aligns output behavior, while the verifier enforces pairing, non-overlap, and BIO legality with minimal retries. On six public span-labeled corpora of job-ad sentences across sectors and languages, SRICL achieves substantial STRICT-F1 improvements over GPT-3.5 prompting baselines and sharply reduces invalid tags and hallucinated spans, enabling dependable sentence-level deployment in low-resource, multi-domain settings.",
+      "is_oa": true
+    },
+    {
+      "title": "Comparative Analysis of Encoder-Based NER and Large Language Models for Skill Extraction from Russian Job Vacancies",
+      "authors": [
+        "Nikita Matkin",
+        "Aleksei Smirnov",
+        "Mikhail Usanin",
+        "Egor Ivanov",
+        "Kirill Sobyanin",
+        "Sofiia Paklina",
+        "Petr Parshakov"
+      ],
+      "year": 2024,
+      "venue": "arXiv preprint",
+      "doi": "",
+      "landing_url": "http://arxiv.org/abs/2407.19816v2",
+      "pdf_url": "http://arxiv.org/pdf/2407.19816v2.pdf",
+      "abstract": "The labor market is undergoing rapid changes, with increasing demands on job seekers and a surge in job openings. Identifying essential skills and competencies from job descriptions is challenging due to varying employer requirements and the omission of key skills. This study addresses these challenges by comparing traditional Named Entity Recognition (NER) methods based on encoders with Large Language Models (LLMs) for extracting skills from Russian job vacancies. Using a labeled dataset of 4,000 job vacancies for training and 1,472 for testing, the performance of both approaches is evaluated. Results indicate that traditional NER models, especially DeepPavlov RuBERT NER tuned, outperform LLMs across various metrics including accuracy, precision, recall, and inference time. The findings suggest that traditional NER models provide more effective and efficient solutions for skill extraction, enhancing job requirement clarity and aiding job seekers in aligning their qualifications with employer expectations. This research contributes to the field of natural language processing (NLP) and its application in the labor market, particularly in non-English contexts.",
+      "is_oa": true
+    },
+    {
+      "title": "From Skill Extraction to Multistakeholder Recommendation: A Two-Stage Framework for Bias Governance in Skills-Based Job Matching",
+      "authors": [
+        "Andrea Forster",
+        "Gregor Autischer",
+        "Dominik Kowald",
+        "Simone Kopeinik"
+      ],
+      "year": 2026,
+      "venue": "arXiv preprint",
+      "doi": "",
+      "landing_url": "http://arxiv.org/abs/2607.15707v1",
+      "pdf_url": "http://arxiv.org/pdf/2607.15707v1.pdf",
+      "abstract": "AI-based labor-market systems or platforms can affect access to job opportunities prior to organizational candidate rankings or hiring decisions. Such applications warrant caution, as biases in skill extraction, profile formation, and candidate-job matching may contribute to unfair treatment of candidates. In this paper, we propose a two-stage framework for detecting and governing bias in skills-based job matching. Stage 1, skill extraction and profile formation, addresses how candidates provide skills and preferences to the system, how the system extracts and structures this information, and the bias risks this entails, with a focus on chatbot-based elicitation. Stage 2, multistakeholder candidate-job recommendation, would embed this information in a recommender system in which candidate, company, and regulatory objectives are represented by separate agents, each producing an independent candidate-job ranking; these rankings would be combined through social choice-based aggregation into a single, auditable recommendation. The two stages are connected by a shared distinction between hard constraints, which require correction before processing continues, and soft constraints, which are logged to inform later decisions. Following an AI Act-aligned assessment methodology (based on the Fraunhofer AI Assessment Catalog), we propose using distributional auditing and counterfactual testing to produce a Stage 1 bias inventory sorted into hard and soft constraints, with the latter informing fairness thresholds for Stage 2. The same logic would apply to Stage 2: fairness metrics crossing predefined thresholds would trigger an adapted recommendation process, while smaller deviations would be logged as bias reports and persistent fairness states.",
+      "is_oa": true
+    },
+    {
+      "title": "Leveraging LLMs For Turkish Skill Extraction",
+      "authors": [
+        "Ezgi Arslan İltüzer",
+        "Özgür Anıl Özlü",
+        "Vahid Farajijobehdar",
+        "Gülşen Eryiğit"
+      ],
+      "year": 2026,
+      "venue": "arXiv preprint",
+      "doi": "",
+      "landing_url": "http://arxiv.org/abs/2601.22885v1",
+      "pdf_url": "http://arxiv.org/pdf/2601.22885v1.pdf",
+      "abstract": "Skill extraction is a critical component of modern recruitment systems, enabling efficient job matching, personalized recommendations, and labor market analysis. Despite Türkiye's significant role in the global workforce, Turkish, a morphologically complex language, lacks both a skill taxonomy and a dedicated skill extraction dataset, resulting in underexplored research in skill extraction for Turkish. This article seeks the answers to three research questions: 1) How can skill extraction be effectively performed for this language, in light of its low resource nature? 2)~What is the most promising model? 3) What is the impact of different Large Language Models (LLMs) and prompting strategies on skill extraction (i.e., dynamic vs. static few-shot samples, varying context information, and encouraging causal reasoning)? The article introduces the first Turkish skill extraction dataset and performance evaluations of automated skill extraction using LLMs. The manually annotated dataset contains 4,819 labeled skill spans from 327 job postings across different occupation areas. The use of LLM outperforms supervised sequence labeling when used in an end-to-end pipeline, aligning extracted spans with standardized skills in the ESCO taxonomy more effectively. The best-performing configuration, utilizing Claude Sonnet 3.7 with dynamic few-shot prompting for skill identification, embedding-based retrieval, and LLM-based reranking for skill linking, achieves an end-to-end performance of 0.56, positioning Turkish alongside similar studies in other languages, which are few in the literature. Our findings suggest that LLMs can improve skill extraction performance in low-resource settings, and we hope that our work will accelerate similar research on skill extraction for underrepresented languages.",
+      "is_oa": true
+    }
+  ],
+  "resume": [],
+  "unemp": [
+    {
+      "title": "Conceptualizing predictive conceptual model for unemployment rates in the implementation of Industry 4.0: Exploring machine learning techniques",
+      "authors": [
+        "Joshua Ebere Chukwuere"
+      ],
+      "year": 2024,
+      "venue": "arXiv preprint",
+      "doi": "",
+      "landing_url": "http://arxiv.org/abs/2403.13536v1",
+      "pdf_url": "http://arxiv.org/pdf/2403.13536v1.pdf",
+      "abstract": "Although there are obstacles related to obtaining data, ensuring model precision, and upholding ethical standards, the advantages of utilizing machine learning to generate predictive models for unemployment rates in developing nations amid the implementation of Industry 4.0 (I4.0) are noteworthy. This research delves into the concept of utilizing machine learning techniques through a predictive conceptual model to understand and address factors that contribute to unemployment rates in developing nations during the implementation of I4.0. A thorough examination of the literature was carried out through a literature review to determine the economic and social factors that have an impact on the unemployment rates in developing nations. The examination of the literature uncovered that considerable influence on unemployment rates in developing nations is attributed to elements such as economic growth, inflation, population increase, education levels, and technological progress. A predictive conceptual model was developed that indicates factors that contribute to unemployment in developing nations can be addressed by using techniques of machine learning like regression analysis and neural networks when adopting I4.0. The study's findings demonstrated the effectiveness of the proposed predictive conceptual model in accurately understanding and addressing unemployment rate factors within developing nations when deploying I4.0. The model serves a dual purpose of predicting future unemployment rates and tracking the advancement of reducing unemployment rates in emerging economies. By persistently conducting research and improvements, decision-makers and enterprises can employ these patterns to arrive at more knowledgeable judgments that can advance the growth of the economy, generation of employment, and alleviation of poverty specifically in emerging nations.",
+      "is_oa": true
+    },
+    {
+      "title": "4Cast Lab: Open-Source App for Machine Learning and Statistical Analysis",
+      "authors": [
+        "Periklis Gogas"
+      ],
+      "year": 2026,
+      "venue": "Forecasting 2026, 8(6), 115",
+      "doi": "https://doi.org/10.3390/forecast8060115",
+      "landing_url": "http://arxiv.org/abs/2610.16800v2",
+      "pdf_url": "http://arxiv.org/pdf/2610.16800v2.pdf",
+      "abstract": "Forecasting with machine learning often goes wrong due to the protocol and not the algorithms for reasons including leakage, model selection on the test sample, no naive benchmark, and no allowance for the number of models tried. 4Cast Lab is a free, open-source, single-file application that makes a benchmark-first protocol the default: time-ordered splits; selection by cross-validation inside the training period; one use of the Test Set; a naive benchmark with Diebold-Mariano and Clark-West tests; and the Holm, Reality Check, SPA and Model Confidence Set procedures. We document the protocol, the leakage controls and the fixed rules of the AutoML verdict, and report three kinds of evidence. A four-stage benchmark against certified values and reference software shows agreement to at least six significant digits and pre-specified equivalence tests for the random learners. A simulation run through the application shows that, for random-walk targets, common reporting rules declare a false success in 21 to 95% of cases and the benchmark-first verdict in 0 to 1%, at a measured cost in power. On 59 M4 monthly series and the US unemployment rate, the application matches MLForecast for like learners and approaches StatsForecast once the target is differenced.",
+      "is_oa": true
+    },
+    {
+      "title": "Reconstructing commuters network using machine learning and urban indicators",
+      "authors": [
+        "Gabriel Spadon",
+        "Andre C. P. L. F. de Carvalho",
+        "Jose F. Rodrigues-Jr",
+        "Luiz G. A. Alves"
+      ],
+      "year": 2019,
+      "venue": "Scientific Reports 9, Article number: 11801 (2019)",
+      "doi": "https://doi.org/10.1038/s41598-019-48295-x",
+      "landing_url": "http://arxiv.org/abs/1908.03512v1",
+      "pdf_url": "http://arxiv.org/pdf/1908.03512v1.pdf",
+      "abstract": "Human mobility has a significant impact on several layers of society, from infrastructural planning and economics to the spread of diseases and crime. Representing the system as a complex network, in which nodes are assigned to regions (e.g., a city) and links indicate the flow of people between two of them, physics-inspired models have been proposed to quantify the number of people migrating from one city to the other. Despite the advances made by these models, our ability to predict the number of commuters and reconstruct mobility networks remains limited. Here, we propose an alternative approach using machine learning and 22 urban indicators to predict the flow of people and reconstruct the intercity commuters network. Our results reveal that predictions based on machine learning algorithms and urban indicators can reconstruct the commuters network with 90.4% of accuracy and describe 77.6% of the variance observed in the flow of people between cities. We also identify essential features to recover the network structure and the urban indicators mostly related to commuting patterns. As previously reported, distance plays a significant role in commuting, but other indicators, such as Gross Domestic Product (GDP) and unemployment rate, are also driven-forces for people to commute. We believe that our results shed new lights on the modeling of migration and reinforce the role of urban indicators on commuting patterns. Also, because link-prediction and network reconstruction are still open challenges in network science, our results have implications in other areas, like economics, social sciences, and biology, where node attributes can give us information about the existence of links connecting entities in the network.",
+      "is_oa": true
+    },
+    {
+      "title": "Retail Demand Forecasting: A Comparative Study for Multivariate Time Series",
+      "authors": [
+        "Md Sabbirul Haque",
+        "Md Shahedul Amin",
+        "Jonayet Miah"
+      ],
+      "year": 2023,
+      "venue": "arXiv preprint",
+      "doi": "",
+      "landing_url": "http://arxiv.org/abs/2308.11939v1",
+      "pdf_url": "http://arxiv.org/pdf/2308.11939v1.pdf",
+      "abstract": "Accurate demand forecasting in the retail industry is a critical determinant of financial performance and supply chain efficiency. As global markets become increasingly interconnected, businesses are turning towards advanced prediction models to gain a competitive edge. However, existing literature mostly focuses on historical sales data and ignores the vital influence of macroeconomic conditions on consumer spending behavior. In this study, we bridge this gap by enriching time series data of customer demand with macroeconomic variables, such as the Consumer Price Index (CPI), Index of Consumer Sentiment (ICS), and unemployment rates. Leveraging this comprehensive dataset, we develop and compare various regression and machine learning models to predict retail demand accurately.",
+      "is_oa": true
+    },
+    {
+      "title": "Explainable Pooled Hybrid Forecasting of Unemployment with Shapley Attributions and Phase-Plane Cycles",
+      "authors": [
+        "Diego Alejandro Manrique-Cabezas",
+        "Guberney Muñetón-Santa",
+        "Andrés Marino Álvarez-Meza"
+      ],
+      "year": 2026,
+      "venue": "arXiv preprint",
+      "doi": "",
+      "landing_url": "http://arxiv.org/abs/2612.42420v1",
+      "pdf_url": "http://arxiv.org/pdf/2612.42420v1.pdf",
+      "abstract": "Unemployment rates underpin policymakers' decisions. Yet short seasonal series hinder joint accuracy and explanation. We introduce a pooled seasonal autoregressive-neural hybrid (PSANH) forecaster that learns each economy's seasonality for accurate, explainable forecasts. Its four components are: (i) data-driven starting levels for seasonality; (ii) a pooled hybrid forecaster; (iii) post-hoc lenses: Shapley shares per input group and Hamiltonian (rotation and damping) planes of observed cycles; and (iv) conformal intervals from past group errors. Changes in 28 economies' unemployment (ILOSTAT, Eurostat) were scored against seven statistical, machine-learning and neural baselines, with interval coverage and a map (local biplot) of forecast explanations. On 2023-2025, its four-quarter path error (0.399 percentage points) was lowest, though inseparable from a seasonal autoregressive model's or boosting's; intervals beyond one quarter were too wide. Contributions plus a no-input forecast equal each forecast. PSANH offers competitive one-year paths and a decomposable forecast.",
+      "is_oa": true
+    },
+    {
+      "title": "On LASSO for High Dimensional Predictive Regression",
+      "authors": [
+        "Ziwei Mei",
+        "Zhentao Shi"
+      ],
+      "year": 2022,
+      "venue": "arXiv preprint",
+      "doi": "",
+      "landing_url": "http://arxiv.org/abs/2212.07052v2",
+      "pdf_url": "http://arxiv.org/pdf/2212.07052v2.pdf",
+      "abstract": "This paper examines LASSO, a widely-used $L_{1}$-penalized regression method, in high dimensional linear predictive regressions, particularly when the number of potential predictors exceeds the sample size and numerous unit root regressors are present. The consistency of LASSO is contingent upon two key components: the deviation bound of the cross product of the regressors and the error term, and the restricted eigenvalue of the Gram matrix. We present new probabilistic bounds for these components, suggesting that LASSO's rates of convergence are different from those typically observed in cross-sectional cases. When applied to a mixture of stationary, nonstationary, and cointegrated predictors, LASSO maintains its asymptotic guarantee if predictors are scale-standardized. Leveraging machine learning and macroeconomic domain expertise, LASSO demonstrates strong performance in forecasting the unemployment rate, as evidenced by its application to the FRED-MD database.",
+      "is_oa": true
+    },
+    {
+      "title": "Forecasting the Impact of Economic Indicators on Suicides in Japan: A Comparative Study of Pre-Pandemic, COVID-19, and Post-Pandemic Periods",
+      "authors": [
+        "Cathy W. S. Chen",
+        "Betty X. Y. Chu",
+        "Xiaoling Dou"
+      ],
+      "year": 2026,
+      "venue": "arXiv preprint",
+      "doi": "",
+      "landing_url": "http://arxiv.org/abs/2612.19614v2",
+      "pdf_url": "http://arxiv.org/pdf/2612.19614v2.pdf",
+      "abstract": "This study explores the relationship between monthly suicide deaths in Japan and key economic and social factors, focusing on three exogenous variables: the unemployment rate, Consumer Price Index (CPI), and Consumer Confidence Index (CCI). To address the COVID-19 pandemic's impact, we divide the study into three phases: a pre-pandemic in-sample period, a pandemic period, and a post-pandemic period, with the latter two serving as out-of-sample periods. We use Bayesian structural time series (BSTS) models to capture structural changes and time-varying effects. We evaluate eight forecasting models: three BSTS-based models (standard BSTS, BSTS-AR with an autoregressive component, and BSTS-ARX with three exogenous variables), the autoregressive integrated moving average (ARIMA) model and its extension with exogenous variables (ARIMAX), a transfer function model that addresses the impact of the Great East Japan Earthquake, and two machine learning methods, random forest and support vector regression. We assess forecast accuracy using root mean squared error (RMSE), mean absolute scaled error (MASE), and mean absolute percentage error (MAPE). The BSTS-ARX model consistently outperforms the other models across all periods, demonstrating superior predictive accuracy based on these criteria.",
+      "is_oa": true
+    },
+    {
+      "title": "Forecast reconciliation with non-linear constraints",
+      "authors": [
+        "Daniele Girolimetto",
+        "Anastasios Panagiotelis",
+        "Tommaso Di Fonzo",
+        "Han Li"
+      ],
+      "year": 2025,
+      "venue": "arXiv preprint",
+      "doi": "",
+      "landing_url": "http://arxiv.org/abs/2510.21249v1",
+      "pdf_url": "http://arxiv.org/pdf/2510.21249v1.pdf",
+      "abstract": "Methods for forecasting time series adhering to linear constraints have seen notable development in recent years, especially with the advent of forecast reconciliation. This paper extends forecast reconciliation to the open question of non-linearly constrained time series. Non-linear constraints can emerge with variables that are formed as ratios such as mortality rates and unemployment rates. On the methodological side, Non-linearly Constrained Reconciliation (NLCR) is proposed. This algorithm adjusts forecasts that fail to meet non-linear constraints, in a way that ensures the new forecasts meet the constraints. The NLCR method is a projection onto a non-linear surface, formulated as a constrained optimisation problem. On the theoretical side, optimisation methods are again used, this time to derive sufficient conditions for when the NLCR methodology is guaranteed to improve forecast accuracy. Finally on the empirical side, NLCR is applied to two datasets from demography and economics and shown to significantly improve forecast accuracy relative to relevant benchmarks.",
+      "is_oa": true
+    }
+  ],
+  "career": [
+    {
+      "title": "An Integrated System for Real-Time Student Assessment and Career Guidance Using Neural Networks in Computing Disciplines",
+      "authors": [
+        "Sakir Hossain Faruque",
+        "Md. Jubair Hossain",
+        "Sharun Akter Khushbu"
+      ],
+      "year": 2026,
+      "venue": "arXiv preprint",
+      "doi": "",
+      "landing_url": "http://arxiv.org/abs/2606.15831v1",
+      "pdf_url": "http://arxiv.org/pdf/2606.15831v1.pdf",
+      "abstract": "Many undergraduate students in Computer Science (CS) and Software Engineering (SWE) struggle to identify suitable career paths, particularly when their academic performance, abilities, and interests do not fully align. To address this issue, this study proposes an AI-driven Student Assessment and Career Prediction System that integrates a Career Guidance Expert (CGE) system with a Web-Based Student Assessment (WBSA) platform. Within the integrated framework, CGE enhances personalized career recommendations using AI while also assisting students after graduation in identifying suitable jobs, research domains, and higher study opportunities aligned with their skills and interests. The WBSA platform further strengthens interaction between students and faculty through assessments, personalized tasks, mentorship activities, and a secure real-time chat application. The CGE system employs a Multilayer Perceptron (MLP) model trained on real-world academic and extracurricular data collected using the snowball sampling method from the students of universities, achieving a validation accuracy of 94.71% in predicting personalized career paths. A pre-survey was conducted across universities to evaluate the proposed model before deployment. The WBSA system was developed as a modern web application using technologies such as Node.js, Next.js, and PostgreSQL to ensure scalability, responsiveness, and secure data management. The overall system is supported by a secure cloud-based infrastructure, the platform provides reliable performance while assisting graduates to select suitable career path in IT sector. In addition, a post-survey involving both students and faculty was conducted to gather feedback and further improve the overall effectiveness and usability of the system.",
+      "is_oa": true
+    }
+  ]
+}

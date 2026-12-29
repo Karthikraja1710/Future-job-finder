@@ -1,0 +1,1456 @@
+{
+  "oa_job_rec": [
+    {
+      "id": "https://openalex.org/W3154564281",
+      "title": "Cost-Effective and Interpretable Job Skill Recommendation with Deep Reinforcement Learning",
+      "authors": [
+        "Ying Sun",
+        "Fuzhen Zhuang",
+        "Hengshu Zhu",
+        "Qing He",
+        "Hui Xiong"
+      ],
+      "year": 2021,
+      "venue": "International World Wide Web Conference (WWW)",
+      "publisher": "Association for Computing Machinery",
+      "doi": "https://doi.org/10.1145/3442381.3449985",
+      "cited_by_count": 42,
+      "is_oa": true,
+      "oa_status": "hybrid",
+      "oa_pdf_url": "https://dl.acm.org/doi/pdf/10.1145/3442381.3449985",
+      "landing_url": "https://doi.org/10.1145/3442381.3449985",
+      "abstract": "Nowadays, as organizations operate in very fast-paced and competitive environments, workforce has to be agile and adaptable to regularly learning new job skills. However, it is nontrivial for talents to know which skills to develop at each working stage. To this end, in this paper, we aim to develop a cost-effective recommendation system based on deep reinforcement learning, which can provide personalized and interpretable job skill recommendation for each talent. Specifically, we first design an environment to estimate the utilities of skill learning by mining the massive job advertisement data, which includes a skill-matching-based salary estimator and a frequent itemset-based learning difficulty estimator. Based on the environment, we design a Skill Recommendation Deep Q-Network (SRDQN) with multi-task structure to estimate the long-term skill learning utilities. In particular, SRDQN recommends job skills in a personalized and cost-effective manner; that is, the talents will only learn the recommended necessary skills for achieving their career goals. Finally, extensive experiments on a real-world dataset clearly validate the effectiveness and interpretability of our approach."
+    },
+    {
+      "id": "https://openalex.org/W7162198476",
+      "title": "Design and Development of a Skill Gap Analyzer for Job Recommendation Using Deep Learning",
+      "authors": [
+        "Aqeeb Mohammed Ismail Khan"
+      ],
+      "year": 2026,
+      "venue": "International Journal for Research in Applied Science and Engineering Technology",
+      "publisher": "International Journal for Research in Applied Science and Engineering Technology (IJRASET)",
+      "doi": "https://doi.org/10.22214/ijraset.2026.82813",
+      "cited_by_count": 1,
+      "is_oa": true,
+      "oa_status": "diamond",
+      "oa_pdf_url": "https://doi.org/10.22214/ijraset.2026.82813",
+      "landing_url": "https://doi.org/10.22214/ijraset.2026.82813",
+      "abstract": "The high pace of technological advancement and changes in the industry demand has created a massive discrepancy between the skills available to job seekers and those required by the employers. The traditional job portals mainly use the matching based on keywords and as such, the matching process fails to reflect on the contextual meaning and semantic relationship between the resume and job description. To overcome this, the design and development of a Skill Gap Analyzer based on Deep Learning to perform intelligent job recommendation will be presented in this paper. The suggested system employs the latest methods of the Natural Language Processing (NLP) to automatically derive structured skills out of resumes and job descriptions. Transformer-based embeddings are used to draw semantic similarity and a hybrid similarity framework increases the matching accuracy. The system recognizes the lack of competencies and provides individual employment suggestions and suitable learning recommendations to enhance employability. Standard performance measures such as Precision, Recall, F1 score, Mean Average Precision (MAP) and Normalized Discounted Cumulative Gain (NDCG) were used as the performance measures to evaluate the experimental results. Findings reveal that the performance based on classification and ranking has greatly improved when compared to traditional methods of using keywords. On the whole, the suggested framework can be useful in closing the gap between education and employment through offering precise, context-sensitive, and individualized career guidance solutions."
+    },
+    {
+      "id": "https://openalex.org/W7215547256",
+      "title": "Deep Learning Architectures for Context-Aware Resume Parsing and Skill-Centric Job Recommendation Systems",
+      "authors": [
+        "Pratibodh - Journal Editor",
+        "Piyush Parashar",
+        "Samyak Jain"
+      ],
+      "year": 2026,
+      "venue": "PRATIBODH",
+      "publisher": "",
+      "doi": "",
+      "cited_by_count": 0,
+      "is_oa": true,
+      "oa_status": "diamond",
+      "oa_pdf_url": "https://pratibodh.org/index.php/pratibodh/article/download/485/476",
+      "landing_url": "https://pratibodh.org/index.php/pratibodh/article/view/485",
+      "abstract": "The global recruitment landscape is currently undergoing a radical transformation driven by the proliferation of artificialintelligence (AI) and natural language processing (NLP) technologies. Traditional hiring processes, characterized bymanual screening and keyword-dependent matching, are increasingly unable to manage the overwhelming volume ofapplications generated in the modern digital economy. This research paper presents a comprehensive analysis of anintegrated AI-driven framework designed to automate resume parsing and provide personalized job recommendationsbased on multifaceted candidate skill sets. The system leverages state-of-the-art transformer-based models, specificallyBidirectional Encoder Representations from Transformers (BERT) and its variants, to perform contextual informationextraction and semantic vectorization. By utilizing a hybrid recommendation engine that combines content-basedfiltering with collaborative filtering using neural embeddings, the system achieves significant improvements in matchingaccuracy and recruitment efficiency."
+    },
+    {
+      "id": "https://openalex.org/W7202174296",
+      "title": "A Multi-Objective Deep Reinforcement Learning Framework for Personalized Job Recommendation",
+      "authors": [
+        "Jiayuan Peng",
+        "Zhengxiang Liu"
+      ],
+      "year": 2026,
+      "venue": "IEICE Transactions on Fundamentals of Electronics, Communications and Computer Sciences",
+      "publisher": "Institute of Electronics, Information and Communication Engineers",
+      "doi": "https://doi.org/10.1587/transfun.2026eap1108",
+      "cited_by_count": 0,
+      "is_oa": true,
+      "oa_status": "bronze",
+      "oa_pdf_url": "https://www.jstage.jst.go.jp/article/transfun/advpub/0/advpub_2026EAP1108/_pdf",
+      "landing_url": "https://doi.org/10.1587/transfun.2026eap1108",
+      "abstract": "Modern job recommendation systems are expected to provide not only accurate job matching but also long-term career development support under dynamically changing labor market conditions. However, many existing approaches mainly focus on short-term recommendation accuracy while insufficiently considering multiple conflicting objectives, recommendation diversity, and evolving user preferences. To address these limitations, this paper proposes a personalized job recommendation framework based on Multi-Objective Deep Reinforcement Learning (MODRL). The recommendation process is formulated as a Markov Decision Process (MDP), where user skill profiles, job requirements, and historical interaction information are jointly modeled as environment states. The proposed framework simultaneously optimizes three objectives: match quality, recommendation diversity, and career advancement potential. A multi-objective reward mechanism is designed to balance skill-based matching accuracy, reduction of redundant recommendations, and long-term skill development opportunities. Experiments were conducted on a job recommendation dataset containing more than 100,000 user-job interaction records and over 500 job postings across 10 technical skill domains. The proposed MODRL model was compared with several baseline methods, including Content-Based Filtering, Collaborative Filtering, Matrix Factorization, Deep Neural Networks, and single-objective Deep Q-Networks. Experimental results demonstrate that the proposed approach achieves superior recommendation performance with an F1-score of 0.994 and an AUC of 0.999. Compared with single-objective reinforcement learning, the proposed multi-objective framework improves the F1-score by 9.98%. Feature importance analysis further indicates that Match_Score is the most influential factor in recommendation decisions. In addition, the experimental results reveal a clear decision boundary around Match_Score = 0.80, which provides useful guidance for practical deployment in intelligent job recommendation systems."
+    },
+    {
+      "id": "https://openalex.org/W4388002446",
+      "title": "Job Recommendation System Using Deep Reinforcement Learning (DRL)",
+      "authors": [
+        "Srinivasa Rao Mandalapu",
+        "B. Narayanan",
+        "Sudhakar Putheti"
+      ],
+      "year": 2023,
+      "venue": "International Journal on Recent and Innovation Trends in Computing and Communication",
+      "publisher": "",
+      "doi": "https://doi.org/10.17762/ijritcc.v11i10s.7701",
+      "cited_by_count": 7,
+      "is_oa": true,
+      "oa_status": "diamond",
+      "oa_pdf_url": "https://ijritcc.org/index.php/ijritcc/article/download/7701/6366",
+      "landing_url": "https://doi.org/10.17762/ijritcc.v11i10s.7701",
+      "abstract": "The rapid growth of online job portals and the increasing volume of job listings have made it challenging for job seekers to efficiently navigate through the vast number of available opportunities. Job recommendation systems play a crucial role in assisting users in finding relevant job opportunities based on their skills, preferences, and past experiences. This research paper proposes a job recommendation system that leverages deep learning techniques to enhance the accuracy and effectiveness of job recommendations. The system utilizes advanced algorithms to analyses user profiles, job descriptions, and historical data to generate personalized job recommendations. Experimental evaluations demonstrate the superiority of the proposed system compared to traditional recommendation methods, thereby improving the job search process for both job seekers and employers. This paper provides Job recommendation system using Deep Reinforcement Learning (DRL)."
+    },
+    {
+      "id": "https://openalex.org/W3036129238",
+      "title": "Deep Job Understanding at LinkedIn",
+      "authors": [
+        "Shan Li",
+        "Baoxu Shi",
+        "Jaewon Yang",
+        "Ji Yan",
+        "Shuai Wang",
+        "Fei Chen",
+        "Qi He"
+      ],
+      "year": 2020,
+      "venue": "International ACM SIGIR Conference on Research and Development in Information Retrieval (SIGIR)",
+      "publisher": "Association for Computing Machinery",
+      "doi": "https://doi.org/10.1145/3397271.3401403",
+      "cited_by_count": 63,
+      "is_oa": true,
+      "oa_status": "green",
+      "oa_pdf_url": "https://arxiv.org/pdf/2006.12425",
+      "landing_url": "https://doi.org/10.1145/3397271.3401403",
+      "abstract": "As the world's largest professional network, LinkedIn wants to create economic opportunity for everyone in the global workforce. One of its most critical missions is matching jobs with processionals. Improving job targeting accuracy and hire efficiency align with LinkedIn's Member First Motto. To achieve those goals, we need to understand unstructured job postings with noisy information. We applied deep transfer learning to create domain-specific job understanding models. After this, jobs are represented by professional entities, including titles, skills, companies, and assessment questions. To continuously improve LinkedIn's job understanding ability, we designed an expert feedback loop where we integrated job understanding models into LinkedIn's products to collect job posters' feedback. In this demonstration, we present LinkedIn's job posting flow and demonstrate how the integrated deep job understanding work improves job posters' satisfaction and provides significant metric lifts in LinkedIn's job recommendation system."
+    },
+    {
+      "id": "https://openalex.org/W3188518830",
+      "title": "Enhanced DSSM (deep semantic structure modelling) technique for job recommendation",
+      "authors": [
+        "Ravita Mishra",
+        "Sheetal Rathi"
+      ],
+      "year": 2021,
+      "venue": "Journal of King Saud University - Computer and Information Sciences",
+      "publisher": "Springer Science+Business Media",
+      "doi": "https://doi.org/10.1016/j.jksuci.2021.07.018",
+      "cited_by_count": 58,
+      "is_oa": true,
+      "oa_status": "hybrid",
+      "oa_pdf_url": "https://www.sciencedirect.com/science/article/pii/S1319157821001853/pdf",
+      "landing_url": "https://doi.org/10.1016/j.jksuci.2021.07.018",
+      "abstract": "Now a day’s recommendation system take care of the issue of the massive amount of information overload problem and it provides the services to the candidates to concentrate on relevant information on job domain only. The job recommender system plays an important role in the recruitment process of fresher as well as experienced today. Existing job recommender system mainly focuses on content-based filtering to extricate profile content and on collaborative filtering to capture the behaviour of the user in the form of rating. Dynamic nature of job market leads cold start and scalability issues. This problem can be addressed by item-based collaborative filtering with a machine learning technique, it learns job embedding vector and finds similar jobs content-wise. Existing model in job recommender domain uses the confining model to address the cold start and scalability issue and provide better recommendation, but they fail to accept the complex relationships between job description and candidate profile. In this paper, we are proposing a Deep Semantic Structure Algorithm that overcome the issue of the existing system. Deep semantic structure modelling (DSSM) system uses the semantic representation of sparse data and it represent the job description and skill entities in character trigram format which increases the efficacy of the system. We are comparing the results to three variation of DSSM model with two different dataset (Naukari.com and CareerBuilder. com) and it gives satisfactory results. Experimental results shows that the DSSM Embedding model and its other variants are provides promising results in solving cold start problem in comparison with several variants of embedding model. We used Xavier initializer to initialise the model parameter and Adam optimizer to optimize the system performance."
+    },
+    {
+      "id": "https://openalex.org/W7155173945",
+      "title": "“Job Prediction and Learning Recommendation System Using Machine Learning”.",
+      "authors": [],
+      "year": 2026,
+      "venue": "International Research Journal of Modernization in Engineering Technology and Science",
+      "publisher": "",
+      "doi": "https://doi.org/10.56726/irjmets80686",
+      "cited_by_count": 0,
+      "is_oa": true,
+      "oa_status": "hybrid",
+      "oa_pdf_url": "https://doi.org/10.56726/irjmets80686",
+      "landing_url": "https://doi.org/10.56726/irjmets80686",
+      "abstract": "This paper presents a Job Prediction and Learning Recommendation System designed to guide students and job seekers toward suitable career paths based on their existing skills, educational background, and career interests. The primary purpose of this study is to bridge the gap between candidate capabilities and industry requirements using machine learning techniques. The system predicts appropriate job roles using classification algorithms such as Decision Tree and Logistic Regression. It further analyzes missing skills and suggests personalized learning recommendations using a content-based filtering approach. The dataset used includes job roles, skill sets, and user profiles, which were preprocessed to remove inconsistencies and optimize model performance. The system achieved a prediction accuracy of 87.5% with the Decision Tree algorithm, making it effective in identifying relevant jobs. Additionally, the course recommendations were aligned with skill gaps identified from user input. The system is implemented using Python libraries such as pandas, scikit-learn, and Streamlit for an interactive user interface. The results confirm that the system can provide meaningful career guidance and upskilling recommendations. This model can be further enhanced by integrating resume parsing, real-time job listings, and deep learning models to increase prediction accuracy and scalability."
+    },
+    {
+      "id": "https://openalex.org/W4364379010",
+      "title": "Leveraging deep learning and big data to enhance computing curriculum for industry-relevant skills: A Norwegian case study",
+      "authors": [
+        "Muhammad Umair Hassan",
+        "Saleh Abdel-Afou Alaliyat",
+        "Raheem Sarwar",
+        "Raheel Nawaz",
+        "Ibrahim A. Hameed"
+      ],
+      "year": 2023,
+      "venue": "Heliyon",
+      "publisher": "Elsevier BV",
+      "doi": "https://doi.org/10.1016/j.heliyon.2023.e15407",
+      "cited_by_count": 48,
+      "is_oa": true,
+      "oa_status": "gold",
+      "oa_pdf_url": "https://www.cell.com/article/S2405844023026142/pdf",
+      "landing_url": "https://doi.org/10.1016/j.heliyon.2023.e15407",
+      "abstract": "Computer science graduates face a massive gap between industry-relevant skills and those learned at school. Industry practitioners often counter a huge challenge when moving from academics to industry, requiring a completely different set of skills and knowledge. It is essential to fill the gap between the industry's required skills and those taught at varsities. In this study, we leverage deep learning and big data to propose a framework that maps the required skills with those acquired by computing graduates. Based on the mapping, we recommend enhancing the computing curriculum to match the industry-relevant skills. Our proposed framework consists of four layers: data, embedding, mapping, and a curriculum enhancement layer. Based on the recommendations from the mapping module, we made revisions and modifications to the computing curricula. Finally, we perform a case study of the Norwegian IT jobs market, where we make recommendations for data science and software engineering-related jobs. We argue that by using our proposed methodology and analysis, a significant enhancement in the computing curriculum is possible to help increase employability, student satisfaction, and smart decision-making."
+    },
+    {
+      "id": "https://openalex.org/W4409868650",
+      "title": "Research on Personalized Employment Recommendation System for Higher Vocational Students Based on Deep Learning Algorithms",
+      "authors": [
+        "Yiqian Wang"
+      ],
+      "year": 2024,
+      "venue": "International Conference on Big Data, Artificial Intelligence and Risk Management (ICBAR)",
+      "publisher": "",
+      "doi": "https://doi.org/10.1145/3718751.3718828",
+      "cited_by_count": 5,
+      "is_oa": true,
+      "oa_status": "bronze",
+      "oa_pdf_url": "https://dl.acm.org/doi/pdf/10.1145/3718751.3718828",
+      "landing_url": "https://doi.org/10.1145/3718751.3718828",
+      "abstract": "This paper introduces a hybrid job recommendation algorithm for vocational students, combining collaborative filtering and knowledge graph techniques. It employs deep learning to analyze student resumes and job descriptions, constructing models for student-job matching and semantic relationships between jobs, skills, and companies. The fusion of results from these models yields personalized, diverse job recommendations. Tested on large datasets, this algorithm shows improved accuracy, diversity, and satisfaction over existing methods, promising advancements in vocational employment solutions. Future work will focus on expanding data dimensions and enhancing algorithm performance."
+    },
+    {
+      "id": "https://openalex.org/W4407246036",
+      "title": "A novel approach for job matching and skill recommendation using transformers and the O*NET database",
+      "authors": [
+        "Rubén Alonso",
+        "Danilo Dessì",
+        "Antonello Meloni",
+        "Diego Reforgiato Recupero"
+      ],
+      "year": 2025,
+      "venue": "Big Data Research",
+      "publisher": "Elsevier BV",
+      "doi": "https://doi.org/10.1016/j.bdr.2025.100509",
+      "cited_by_count": 42,
+      "is_oa": true,
+      "oa_status": "hybrid",
+      "oa_pdf_url": "https://www.sciencedirect.com/science/article/pii/S2214579625000048/pdf",
+      "landing_url": "https://doi.org/10.1016/j.bdr.2025.100509",
+      "abstract": "Today we have tons of information posted on the web every day regarding job supply and demand which has heavily affected the job market. The online enrolling process has thus become efficient for applicants as it allows them to present their resumes using the Internet and, as such, simultaneously to numerous organizations. Online systems such as Monster.com, OfferZen, and LinkedIn contain millions of job offers and resumes of potential candidates leaving to companies with the hard task to face an enormous amount of data to manage to select the most suitable applicant. The task of assessing the resumes of candidates and providing automatic recommendations on which one suits a particular position best has, therefore, become essential to speed up the hiring process. Similarly, it is important to help applicants to quickly find a job appropriate to their skills and provide recommendations about what they need to master to become eligible for certain jobs. Our approach lies in this context and proposes a new method to identify skills from candidates' resumes and match resumes with job descriptions. We employed the O*NET database entities related to different skills and abilities required by different jobs; moreover, we leveraged deep learning technologies to compute the semantic similarity between O*NET entities and part of text extracted from candidates' resumes. The ultimate goal is to identify the most suitable job for a certain resume according to the information there contained. We have defined two scenarios: i) given a resume, identify the top O*NET occupations with the highest match with the resume, ii) given a candidate's resume and a set of job descriptions, identify which one of the input jobs is the most suitable for the candidate. The evaluation that has been carried out indicates that the proposed approach outperforms the baselines in the two scenarios. Finally, we provide a use case for candidates where it is possible to recommend courses with the goal to fill certain skills and make them qualified for a certain job."
+    },
+    {
+      "id": "https://openalex.org/W4285719710",
+      "title": "Conversational Recommendations for Job Recruiters",
+      "authors": [
+        "François Mentec",
+        "Zoltán Miklós",
+        "Sébastien Hervieu",
+        "Roger, Thierry"
+      ],
+      "year": 2021,
+      "venue": "CEUR Workshop Proceedings",
+      "publisher": "German Informatics Society",
+      "doi": "",
+      "cited_by_count": 10,
+      "is_oa": true,
+      "oa_status": "diamond",
+      "oa_pdf_url": "https://ceur-ws.org/Vol-2960/paper17.pdf",
+      "landing_url": "https://ceur-ws.org/Vol-2960/paper17.pdf",
+      "abstract": "Recruitment is a long, complex, and crucial process for every company. Matching candidates to job offers is time-consuming and requires a broad knowledge of the different domains, in particular the relevant skills and qualifications and their relationships. By comparing the required skills with candidates' profiles, recruiters can identify potential collaborators for a given position. To support recruiters' work, we propose recommendation techniques that help the identification of suitable candidates. While job offers contain required skills for a position, the recruiter's preferences are not explicit: for example, some skills might be more important than others etc. These preferences are very hard to elicit, and they even might depend on the particular job offer. We propose conversational recommendation techniques that can support recruiters' work and recommend candidates to a given job offer, based on relevant skills, that can provide an explanation for the recommendation, so that the recruiter has specific information as to why a candidate is recommended. Interaction with the system that can reveal more details about preferences is possible. In this way, a new set of recommendations can be obtaines or he can reinitialize the recommendation procedure, if preferred. Our system is evaluated using a real Resume/Job Offer dataset from a company database. Performance of generated recommendations is compared to a reference Deep-Learning based matching system trained on the same dataset."
+    },
+    {
+      "id": "https://openalex.org/W7204018688",
+      "title": "Career Reactant: Transforming Job Search with AI-Enhanced Recommendation Algorithms",
+      "authors": [
+        "Srikanth Vunnam"
+      ],
+      "year": 2025,
+      "venue": "NORMA",
+      "publisher": "National College of Ireland",
+      "doi": "",
+      "cited_by_count": 0,
+      "is_oa": true,
+      "oa_status": "green",
+      "oa_pdf_url": "https://norma.ncirl.ie/9564/2/srikanthvunnamconfigurationmanual.pdf",
+      "landing_url": "https://norma.ncirl.ie/9564/1/srikanthvunnam.pdf",
+      "abstract": "This paper introduces a detailed description of Career Reactant, an AI-controlled hybrid job recommendation platform that promotes greater individuality, transparency, and ethical conformance in online job matching. Conventional systems can perform based on an anti-keyword tree and do not make use of user context, hence giving irrelevant or biased suggestions. To overcome these drawbacks, the paper will combine content-based filtering, collaborative filtering, and deep learning with PyTorch, and NLP will be applied and used to suggest skills. Experiments were conducted over publicly-available datasets and model performance was captured by technical measures like the F1-score and the AUC-ROC and also through user-centred measures like the click-through rate. Ethics was also incorporated into the product in terms of data privacy, data bias, fairness-aware design and adherence to GDPR. The learning system was implemented on an interactive Gradio interface where real-time feedback and immediate adjustment of the model was possible. The results substantiate the conclusion that Career Reactant enhances the relevance and transparency of recommendation, providing a scalable (and user-specific) method of addressing the new terrain of digital employment."
+    },
+    {
+      "id": "https://openalex.org/W4411062108",
+      "title": "Career Compass: Navigating to the Right Job with Machine Learning Precision",
+      "authors": [
+        "Hari Chandana"
+      ],
+      "year": 2025,
+      "venue": "INTERANTIONAL JOURNAL OF SCIENTIFIC RESEARCH IN ENGINEERING AND MANAGEMENT",
+      "publisher": "Edtech Publishers (OPC) Private Limited",
+      "doi": "https://doi.org/10.55041/ijsrem49618",
+      "cited_by_count": 0,
+      "is_oa": true,
+      "oa_status": "hybrid",
+      "oa_pdf_url": "https://ijsrem.com/download/career-compass-navigating-to-the-right-job-with-machine-learning-precision/?wpdmdl=54779&refresh=684296fdf16901749194493",
+      "landing_url": "https://doi.org/10.55041/ijsrem49618",
+      "abstract": "Job recommendation systems are critical tools in bridging the gap between job seekers and employers by automatically suggesting suitable opportunities. This paper explores a resume- and skill-based job recommendation system using a hybrid approach combining machine learning, deep learning, and NLP techniques. The proposed system parses user resumes to extract structured skill sets and work experience using NLP. Then, it applies transformer-based models like BERT for contextual embedding of resume and job descriptions to calculate similarity scores. Additionally, knowledge graphs are employed to improve the semantic understanding of skills and job roles. Through an extensive literature review and methodology analysis, this paper highlights state-of-the-art techniques, implementation frameworks, and evaluation metrics for developing a robust job recommender system. The results demonstrate that deep learning and contextual embeddings outperform traditional keyword-based methods in precision and personalization, offering a promising direction for intelligent recruitment platforms. Key Words: Job Recommendation, Resume Parsing, BERT, Knowledge Graphs, Machine Learning, NLP, Transformer Models"
+    },
+    {
+      "id": "https://openalex.org/W7217843436",
+      "title": "JOB RECOMMENDATION SYSTEM USING AI & ML",
+      "authors": [
+        "CHELLU MAHANTHI JAGADISH",
+        "BHAVANA PAD",
+        "GUNANA RAMA CHANDRA RAO",
+        "AVANAPU GANESH",
+        "Gandi Satyanarayana"
+      ],
+      "year": 2026,
+      "venue": "American Journal of AI Cyber Computing Management",
+      "publisher": "",
+      "doi": "",
+      "cited_by_count": 0,
+      "is_oa": true,
+      "oa_status": "hybrid",
+      "oa_pdf_url": "https://ajaccm.com/journal/index.php/ajaccm/article/download/355/331",
+      "landing_url": "https://ajaccm.com/journal/index.php/ajaccm/article/view/355",
+      "abstract": "The fast growth of digital recruitment platforms is changing the way we hire. These online tools make it easier for companies to connect with job seekers, streamlining the process and giving everyone involved new chances. made it hard to handle a lot of resumes. Manually screening candidates takes a lot of time and is easy to make mistakes. This study introduces an intelligent Job Description Matcher system that use Natural Language Processing and Deep Learning to automate recruitment procedures. Using PyPDF2, docx2txt, and Tesseract OCR, the system can read resumes in a number of formats, such as PDF, DOCX, and scanned documents. Named Entity Recognition models pull out structured information like skills, education, and work history. A hybrid similarity method that uses TF-IDF, Cosine Similarity, Jaccard Similarity, and BERT-based Sentence Transformers to look at both lexical and semantic factors to see how well an applicant fits a job. The system has a job recommendation module and a way to rank candidates. The platform was built with Flask and MongoDB and is better at matching candidates than traditional keyword-based systems. It also makes sure that candidate selection is fair and can grow with the needs of the business."
+    }
+  ],
+  "oa_skill_nlp": [
+    {
+      "id": "https://openalex.org/W7224831789",
+      "title": "Automatic Skill Extraction across Job Postings, Course Learning Outcomes, and Skills Framework for the Information Age for Pre-Competency Mapping Process",
+      "authors": [
+        "Badrus Zaman",
+        "Windarto Windarto",
+        "Rimuljo Hendradi"
+      ],
+      "year": 2026,
+      "venue": "Journal of Information Systems Engineering and Business Intelligence",
+      "publisher": "Airlangga University",
+      "doi": "https://doi.org/10.20473/jisebi.12.3.744-759",
+      "cited_by_count": 0,
+      "is_oa": true,
+      "oa_status": "diamond",
+      "oa_pdf_url": "https://e-journal.unair.ac.id/JISEBI/article/download/96136/41720",
+      "landing_url": "https://doi.org/10.20473/jisebi.12.3.744-759",
+      "abstract": "Background: The increasing demand for Information Technology (IT) professionals is often not aligned with the unstructured representation of competencies across various document sources, including industry documents such as job postings and educational documents such as Course Learning Outcomes (CLOs) and the Skills Framework for the Information Age (SFIA). Differences in linguistic characteristics among these sources create challenges for automatic skill extraction. Objective: This study aims to compare the performance of four Natural Language Processing (NLP)-based skill extraction methods, namely skill-specific NER (SkillNER), Rapid Automatic Keyword Extraction (RAKE), Yet Another Keyword Extractor (YAKE!), and KeyBERT, across three domains namely job postings, CLOs, and SFIA Framework. Methods: This study used 60 documents consisting of 20 job postings, 20 CLOs, and 20 SFIA Framework. The methods used consist of ground truth annotation using Cohen's Kappa, document extraction, skill extraction and evaluation using precision, recall, and F1-score. Results: SkillNER consistently outperformed all comparison methods across all data sources, achieving F1-Scores of 0.613 for job postings, 0.896 for SFIA, and 0.818 for CLOs. RAKE and YAKE! produced F1-Scores ranging from 0.101 to 0.263, while KeyBERT demonstrated the lowest performance. Conclusion: NER-based approaches trained on skill taxonomies are more effective than general keyword extraction methods. Future studies should integrate query expansion mechanisms, apply transformer model fine-tuning on skill-domain datasets, and expand data coverage to improve result generalizability. Keywords: Course Learning Outcomes, SkillNER, Job Posting, Skill Extraction, Skill Framework for the Information Age"
+    },
+    {
+      "id": "https://openalex.org/W4401973691",
+      "title": "From Data to Insight: Transforming Online Job Postings into Labor-Market Intelligence",
+      "authors": [
+        "Giannis E. Tzimas",
+        "Nikos Zotos",
+        "Evangelos Mourelatos",
+        "Konstantinos C. Giotopoulos",
+        "P Zervas"
+      ],
+      "year": 2024,
+      "venue": "Information",
+      "publisher": "Multidisciplinary Digital Publishing Institute",
+      "doi": "https://doi.org/10.3390/info15080496",
+      "cited_by_count": 55,
+      "is_oa": true,
+      "oa_status": "gold",
+      "oa_pdf_url": "https://www.mdpi.com/2078-2489/15/8/496/pdf?version=1724126451",
+      "landing_url": "https://doi.org/10.3390/info15080496",
+      "abstract": "In the continuously changing labor market, understanding the dynamics of online job postings is crucial for economic and workforce development. With the increasing reliance on Online Job Portals, analyzing online job postings has become an essential tool for capturing real-time labor-market trends. This paper presents a comprehensive methodology for processing online job postings to generate labor-market intelligence. The proposed methodology encompasses data source selection, data extraction, cleansing, normalization, and deduplication procedures. The final step involves information extraction based on employer industry, occupation, workplace, skills, and required experience. We address the key challenges that emerge at each step and discuss how they can be resolved. Our methodology is applied to two use cases: the first focuses on the analysis of the Greek labor market in the tourism industry during the COVID-19 pandemic, revealing shifts in job demands, skill requirements, and employment types. In the second use case, a data-driven ontology is employed to extract skills from job postings using machine learning. The findings highlight that the proposed methodology, utilizing NLP and machine-learning techniques instead of LLMs, can be applied to different labor market-analysis use cases and offer valuable insights for businesses, job seekers, and policymakers."
+    },
+    {
+      "id": "https://openalex.org/W4225106321",
+      "title": "SkillSpan: Hard and Soft Skill Extraction from English Job Postings",
+      "authors": [
+        "Mike Zhang",
+        "Kristian Nørgaard Jensen",
+        "Sif Dam Sonniks",
+        "Barbara Plank"
+      ],
+      "year": 2022,
+      "venue": "Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (NAACL-HLT)",
+      "publisher": "",
+      "doi": "https://doi.org/10.18653/v1/2022.naacl-main.366",
+      "cited_by_count": 174,
+      "is_oa": true,
+      "oa_status": "diamond",
+      "oa_pdf_url": "https://doi.org/10.18653/v1/2022.naacl-main.366",
+      "landing_url": "https://doi.org/10.18653/v1/2022.naacl-main.366",
+      "abstract": "Skill Extraction (SE) is an important and widely-studied task useful to gain insights into labor market dynamics. However, there is a lacuna of datasets and annotation guidelines; available datasets are few and contain crowd-sourced labels on the span-level or labels from a predefined skill inventory. To address this gap, we introduce SKILLSPAN, a novel SE dataset consisting of 14.5K sentences and over 12.5K annotated spans. We release its respective guidelines created over three different sources annotated for hard and soft skills by domain experts. We introduce a BERT baseline (Devlin et al., 2019). To improve upon this baseline, we experiment with language models that are optimized for long spans (Joshi et al., 2020; Beltagy et al., 2020), continuous pre-training on the job posting domain (Han and Eisenstein, 2019; Gururangan et al., 2020), and multi-task learning (Caruana, 1997). Our results show that the domain-adapted models significantly outperform their non-adapted counterparts, and single-task outperforms multi-task learning."
+    },
+    {
+      "id": "https://openalex.org/W4296412265",
+      "title": "Skill Extraction from Job Postings using Weak Supervision",
+      "authors": [
+        "Mike Zhang",
+        "Kristian Nørgaard Jensen",
+        "Rob van der Goot",
+        "Barbara Plank"
+      ],
+      "year": 2022,
+      "venue": "CEUR Workshop Proceedings",
+      "publisher": "German Informatics Society",
+      "doi": "https://doi.org/10.48550/arxiv.2209.08071",
+      "cited_by_count": 50,
+      "is_oa": true,
+      "oa_status": "diamond",
+      "oa_pdf_url": "https://ceur-ws.org/Vol-3218/RecSysHR2022-paper_10.pdf",
+      "landing_url": "https://ceur-ws.org/Vol-3218/RecSysHR2022-paper_10.pdf",
+      "abstract": "Aggregated data obtained from job postings provide powerful insights into labor market demands, and emerging skills, and aid job matching. However, most extraction approaches are supervised and thus need costly and time-consuming annotation. To overcome this, we propose Skill Extraction with Weak Supervision. We leverage the European Skills, Competences, Qualifications and Occupations taxonomy to find similar skills in job ads via latent representations. The method shows a strong positive signal, outperforming baselines based on token-level and syntactic patterns."
+    },
+    {
+      "id": "https://openalex.org/W4410357442",
+      "title": "SkiLLMo: Normalized ESCO Skill Extraction through Transformer Models",
+      "authors": [
+        "Lorenzo Malandri",
+        "Fabio Mercorio",
+        "Antonio Serino"
+      ],
+      "year": 2025,
+      "venue": "ACM Symposium on Applied Computing",
+      "publisher": "Association for Computing Machinery",
+      "doi": "https://doi.org/10.1145/3672608.3707960",
+      "cited_by_count": 22,
+      "is_oa": true,
+      "oa_status": "hybrid",
+      "oa_pdf_url": "https://dl.acm.org/doi/pdf/10.1145/3672608.3707960",
+      "landing_url": "https://doi.org/10.1145/3672608.3707960",
+      "abstract": "In recent years, natural language processing (NLP) technologies have made a significant contribution in addressing a number of labour market tasks. One of the most interesting challenges is the automatic extraction of competences from unstructured texts. This paper presents a pipeline for efficiently extracting and standardizing skills from job advertisements using NLP techniques. The proposed methodology leverages open-source Transformer and Large Language Models to extract skills and map them to the European labour market taxonomy, ESCO. To address the computational challenges of processing lengthy job advertisements, a BERT model was fine-tuned to identify text segments likely containing skills. This filtering step reduces noise and ensures that only relevant content is processed further. The filtered text is then passed to an LLM, which extracts implicit and explicit hard and soft skills through prompt engineering. The extracted skills are subsequently matched with entries in a vector store containing the ESCO taxonomy to achieve standardization. Evaluation by domain experts shows that the pipeline achieves a precision of 91% for skill extraction, 80% for skill standardization and a combined overall precision of 79%. These results demonstrate the effectiveness of the proposed approach in facilitating structured and standardized skill extraction from job postings."
+    },
+    {
+      "id": "https://openalex.org/W7106325778",
+      "title": "CV Summary and Professional Recommendations Using RAG and NLP",
+      "authors": [
+        "Utsha Sarker",
+        "Archy Biswas",
+        "Saurabh",
+        "Lalit Vaishnav",
+        "Myla Vizwal Rathod"
+      ],
+      "year": 2025,
+      "venue": "International Journal of Engineering and Management Research",
+      "publisher": "",
+      "doi": "https://doi.org/10.5281/zenodo.17645955",
+      "cited_by_count": 1,
+      "is_oa": true,
+      "oa_status": "diamond",
+      "oa_pdf_url": "https://zenodo.org/records/17645956/files/IJEMR2025150519.pdf",
+      "landing_url": "https://doi.org/10.5281/zenodo.17645955",
+      "abstract": "Job searching can be a very tedious affair as one has to tailor-make resumes to fit every job posting. This article provides an AI driven approach that will cut down the fuss of making resumes, choosing keywords, and matching them precisely with job postings through ARG and NLP. In simpler terms, the system merges a transformer-based LLM with semantic search and vector embeddings to quickly identify the roles, qualifications, experience, and skills the user highlights in their extracts. Keyword extraction also aligns with job market trends to increase application success rates. The job matching module uses FAISS- based semantic search, ranking opportunities by relevance and skill match. Mass-scale experimentation with different sets of resume and job posting data confirms the effectiveness of the system with an astonishing 92% accuracy in job matching and skill extraction. By bridging the gap between recruiters and job candidates, the process streamlines candidate profiling, making the hiring process more accurate, precise, and data-driven."
+    },
+    {
+      "id": "https://openalex.org/W4304088525",
+      "title": "SkillSpan: Hard and Soft Skill Extraction from English Job Postings",
+      "authors": [
+        "Mike Zhang",
+        "Kristian Nørgaard Jensen",
+        "Sif Dam Sonniks",
+        "Barbara Plank"
+      ],
+      "year": 2022,
+      "venue": "IT University Of Copenhagen (IT University of Copenhagen)",
+      "publisher": "IT University of Copenhagen",
+      "doi": "https://doi.org/10.48550/arxiv.2204.12811",
+      "cited_by_count": 32,
+      "is_oa": true,
+      "oa_status": "green",
+      "oa_pdf_url": "https://aclanthology.org/2022.naacl-main.366.pdf",
+      "landing_url": "https://pure.itu.dk/portal/da/publications/4d269477-b9cb-46cd-8e06-896bff23e62c",
+      "abstract": "Skill Extraction (SE) is an important and widely-studied task useful to gain insights into labor market dynamics. However, there is a lacuna of datasets and annotation guidelines; available datasets are few and contain crowd-sourced labels on the span-level or labels from a predefined skill inventory. To address this gap, we introduce SKILLSPAN, a novel SE dataset consisting of 14.5K sentences and over 12.5K annotated spans. We release its respective guidelines created over three different sources annotated for hard and soft skills by domain experts. We introduce a BERT baseline (Devlin et al., 2019). To improve upon this baseline, we experiment with language models that are optimized for long spans (Joshi et al., 2020; Beltagy et al., 2020), continuous pre-training on the job posting domain (Han and Eisenstein, 2019; Gururangan et al., 2020), and multi-task learning (Caruana, 1997). Our results show that the domain-adapted models significantly outperform their non-adapted counterparts, and single-task outperforms multi-task learning."
+    },
+    {
+      "id": "https://openalex.org/W3203545879",
+      "title": "Occupational skills extraction with FinBERT",
+      "authors": [
+        "Mariia Chernova"
+      ],
+      "year": 2020,
+      "venue": "Theseus (Ammattikorkeakoulujen)",
+      "publisher": "",
+      "doi": "",
+      "cited_by_count": 16,
+      "is_oa": true,
+      "oa_status": "green",
+      "oa_pdf_url": "https://www.theseus.fi/bitstream/10024/348657/2/Mariia_Chernova_Master_Thesis_full.pdf",
+      "landing_url": "https://www.theseus.fi/handle/11111/284070",
+      "abstract": "Job search market is highly competitive even in a small country such as Finland. Oikotie Työpaikat is a platform, where recruiters post jobs, candidates search and apply for open positions. In order to stay among the leaders in this race, Oikotie Työpaikat desires to put personalization features on the next level. Therefore, it was important for the platform to obtain a tool that allows to extract skills from job postings. In order to build in the future applications for better user experience. The main objective of this master thesis was to develop framework that extracts skills from unstructured text such as job description. In the initial phase, the study explored the variety of currently used skills extraction systems and compared the possible options for implementing the framework. The next was to investigate different NLP techniques that take into account the context of words. These techniques include Self-Attention mechanism, RNN, LSTM, Transformer and BERT algorithms. Since the extraction system must be able to process words in Finnish, it was decided to leverage Google's open-source BERT model for the Finnish language (FinBERT) developed by Turku University. This version of BERT outperformed a previous multilingual model in a wide range of tasks, especially in classification problems. One of this task is NER, which can be easily applied to extract entities such as skills from unstructured texts, and it is utilized in this study. The implementation process started with data cleaning and pre-processing an input for BERT model. The dataset provided by Oikotie Työpaikat contained about 300 000 job advertisements. 100 JDs were randomly selected from the pre-processed data. This dataset was labeled utilizing the web-based tool for NLP text annotation called TagTog. The architecture of the developed model contains the main block based on FinBERT and the additional layer was chosen as a simple Dense layer with a softmax activation function. This Dense layer was fine-tuned for the NER task. The developed model was trained and validated. The model performance was evaluating using confusion matrix and its based different evaluation metrics such as accuracy, precision, recall, and F1-score. The developed skill extraction framework achieves noticeable results. Extracted skill phrases included soft skills, hard skill and different qualification certificates. Moreover, the developed framework has a potential to become a basis for various user and business applications, examples of which are also presented in this master thesis."
+    },
+    {
+      "id": "https://openalex.org/W7161154329",
+      "title": "Job Recommendation System Using Machine Learning and NLP",
+      "authors": [
+        "Nayan Sahebrao Khatale",
+        "Jayashri Khairnar",
+        "Rohini Vijay Daund"
+      ],
+      "year": 2026,
+      "venue": "International Research Journal of Innovations in Engineering and Technology",
+      "publisher": "",
+      "doi": "https://doi.org/10.47001/irjiet/2026.105017",
+      "cited_by_count": 0,
+      "is_oa": true,
+      "oa_status": "hybrid",
+      "oa_pdf_url": "https://irjiet.com/common_src/article_file/IRJIET1050171778296669.pdf",
+      "landing_url": "https://doi.org/10.47001/irjiet/2026.105017",
+      "abstract": "In the era of digital employment, job portals generate massive volumes of unstructured textual data that make it increasingly difficult for candidates to discover roles that truly align with their skills and career goals. Traditional keyword-based and job-title-matching systems fail to capture the semantic depth of candidate profiles, resulting in poor recommendation quality and inefficiency for both candidates and recruiters. This research proposes an enhanced Machine Learning and Natural Language Processing (NLP) based Job Recommendation System that accurately extracts technical skills from candidate résumés and job descriptions, encodes them into structured feature vectors, and computes personalised similarity scores to generate ranked, relevant job recommendations. The system incorporates a multi-stage NLP pipeline — comprising text extraction, tokenisation, stop-word removal, Named Entity Recognition (NER)-assisted skill extraction, TF-IDF vectorisation, and cosine-similarity scoring — to produce high-accuracy, semantically grounded recommendations. As a novel contribution, a Hybrid Recommendation Module is introduced that combines content-based skill matching with collaborative-filtering signals, significantly improving personalisation. Experimental evaluation on four candidate résumés against a Kaggle job-description dataset of 50 postings achieves a Precision of 0.86, Recall of 0.86, F1-Score of 0.86, and overall Accuracy of 80%, outperforming both baseline keyword-matching and pure TF-IDF cosine-similarity approaches."
+    },
+    {
+      "id": "https://openalex.org/W7247726058",
+      "title": "A Data-driven Analytical Framework for Aligning Higher-education Curricula with Labour-market Demand through NLP-based Skill-gap Analysis",
+      "authors": [
+        "Gaukhar Seitkaliyeva",
+        "Aizhan Nazyrova",
+        "Assel Omarbekova",
+        "Gulmira Bekmanova",
+        "Zhanar Lamasheva",
+        "Aislu B. Kassekeyeva"
+      ],
+      "year": 2026,
+      "venue": "Journal of Advances in Information Technology",
+      "publisher": "Engineering and Technology Publishing",
+      "doi": "https://doi.org/10.12720/jait.17.12.2316-2337",
+      "cited_by_count": 0,
+      "is_oa": true,
+      "oa_status": "gold",
+      "oa_pdf_url": "https://www.jait.us/articles/2026/JAIT-V17N12-2316.pdf",
+      "landing_url": "https://doi.org/10.12720/jait.17.12.2316-2337",
+      "abstract": "Digitalisation has widened the gap between what universities teach and what employers require, yet quantitative tools for aligning curricula with a changing labour market remain scarce. This study develops and evaluates, as a proof of concept, a data-driven framework integrating labour-market analytics, Natural Language Processing (NLP)-based skill extraction, competency mapping against international standards, and a vector-space skill-gap model. Skills were automatically extracted from 873 IT and digital job postings published on the HeadHunter platform (hh.ru) between 25 June and 24 July 2023, normalised through synonym merging, and mapped to competencies grounded in the DigComp and ESCO frameworks. Employer requirements were compared with university programme learning outcomes using a deterministic matching procedure, with misalignment quantified as a normalised gap G = D − C and an aggregate alignment index. The analysis identifies substantial under-representation of programming skills, required in 84% of postings but declared in 38% of programme learning outcomes (G = +0.45), while curricular representation exceeds measured demand for artificial-intelligence tools (G = −0.14) and data analysis (G = −0.15). The bounded alignment index is Aᵇ = 0.44. The framework translates these gaps into credit-level curriculum recommendations, illustrated through a case study of an artificial-intelligence degree programme. Further validation using independent curricula, longitudinal labour-market data, and graduate-employment outcomes is required."
+    },
+    {
+      "id": "https://openalex.org/W7242656748",
+      "title": "Developing a Framework to Identify Professional Skills Required for Banking Sector Employee in UK using Natural Language Processing (NLP) Techniques",
+      "authors": [
+        "Gayanika Anthony"
+      ],
+      "year": 2024,
+      "venue": "University of Salford Institutional Repository (University of Salford)",
+      "publisher": "University of Salford",
+      "doi": "",
+      "cited_by_count": 0,
+      "is_oa": true,
+      "oa_status": "green",
+      "oa_pdf_url": "https://salford-repository.worktribe.com/file/2572735/1/Published%20Version",
+      "landing_url": "https://salford-repository.worktribe.com/output/2572735",
+      "abstract": "The banking sector is changing dramatically, and new studies reveal that many financial institutions are having challenges keeping up with technology advancements and an acute shortage of skilled workers. The banking industry is changing into a dynamic field where success requires a wide range of talents. For the industry to properly analyses, match, and develop personnel, a strong skill identification process is needed. The objective of this research is to establish a framework for determining the competencies needed by banking industry experts through data extraction from job postings on UK websites. Data is extracted from job vacancy websites leveraging web-based annotation tools and Natural Language Processing (NLP) techniques. This study starts by conducting a thorough examination of the literature to investigate the theoretical underpinnings of NLP techniques, its applications in talent management and human resources within the banking industry, and its potential for skill identification. Next, textual data from job ads is processed using NLP techniques to extract and categorize talents unique to these categories. Advanced algorithms and approaches are used in the NLP-based development process to automatically extract skills from unstructured textual material, guaranteeing that the skills gathered are accurate and most relevant to the needs of the banking industry. To make sure the NLP techniques-driven skill identification is accurate and up to date, the extracted skills are verified by expert feedback. In the final phase, machine learning models are employed to predict the skills required for banking sector employees. This study delves into various machine learning techniques, which are implemented within the framework. By preprocessing and training on skills extracted from job advertisements, these models undergo evaluation to assess their effectiveness in skill prediction. The results offer a detailed analysis of each model's performance, with metrics such as recall, precision, and F1-score being used for assessment. This comprehensive examination underscores the potential of machine learning in skill identification and highlights its relevance in the banking sector. Key Words: Machine Learning, Banking Sector, Employability, Data Mining, NLP, Semantic analysis, Skill assessment, Skill Recognition, Talent management"
+    },
+    {
+      "id": "https://openalex.org/W4388970020",
+      "title": "Resume Matching Framework via Ranking and Sorting Using NLP and Deep Learning",
+      "authors": [],
+      "year": 2023,
+      "venue": "International Research Journal of Modernization in Engineering Technology and Science",
+      "publisher": "",
+      "doi": "https://doi.org/10.56726/irjmets46307",
+      "cited_by_count": 0,
+      "is_oa": true,
+      "oa_status": "hybrid",
+      "oa_pdf_url": "http://dx.doi.org/10.56726/irjmets46307",
+      "landing_url": "http://doi.org/10.56726/irjmets46307",
+      "abstract": "In today's competitive job market, both job seekers and employers face the challenge of efficiently matching skills, qualifications, and job requirements. To address this issue, we propose a Resume Matching Framework that leverages Natural Language Processing (NLP) and Deep Learning techniques to rank and sort resumes based on their relevance to job postings. The framework begins by preprocessing both resumes and job postings, extracting key information, and transforming the text data into structured representations. We employ state-of-the-art NLP models, such as BERT and GPT-3, to capture the semantic meaning of the text, enabling a deeper understanding of job descriptions and candidate resumes. The core of the framework is a deep learning model designed for ranking and sorting. We train this model on a dataset consisting of labeled resume-job posting pairs, where each pair is assigned a relevance score. Our framework incorporates several innovative components, including Feature Extraction, Contextual Understanding, Ranking and Sorting, Scalability, and Customization. The proposed Resume Matching Framework offers significant advantages for both job seekers and employers. Job seekers can benefit from a more efficient job search process, as their resumes are more likely to be matched with relevant job opportunities. Employers can streamline the hiring process by quickly identifying the most suitable candidates for their job postings. We evaluate the framework's performance on a diverse dataset and demonstrate its effectiveness in improving the job-matching process."
+    },
+    {
+      "id": "https://openalex.org/W4414363121",
+      "title": "Digital Workforce Matching: A Machine Learning Approach for Skill-Based Job Classification and Recommendation",
+      "authors": [
+        "Paweena Chaiaroon",
+        "Nuttachot Promrit",
+        "Karanya Sitdhisanguan",
+        "Sajjaporn Waijanya",
+        "Natratanon Kanraweekultana"
+      ],
+      "year": 2025,
+      "venue": "Journal of Current Science and Technology",
+      "publisher": "Rangsit University",
+      "doi": "https://doi.org/10.59796/jcst.v15n4.2025.137",
+      "cited_by_count": 2,
+      "is_oa": true,
+      "oa_status": "diamond",
+      "oa_pdf_url": "https://ph04.tci-thaijo.org/index.php/JCST/article/download/9319/1370",
+      "landing_url": "https://doi.org/10.59796/jcst.v15n4.2025.137",
+      "abstract": "This research presents an integrated machine learning approach for optimizing digital workforce matching in Thailand's evolving digital economy. The study develops a novel job recommendation system combining Natural Language Processing (NLP) with Random Forest classification to analyze job market data from Thailand's leading recruitment platforms. Using FastText for initial job classification and a Random Forest model for skill-based matching, the system achieves 75% accuracy in job recommendations across 20 digital job categories. The methodology incorporates automated skill extraction, cross-validated model comparison, and a user-friendly web interface for practical applications. Our findings reveal distinct skill clusters and job-skill relationships in Thailand's digital sector, with the Random Forest model outperforming traditional Decision Tree approaches by 4% in accuracy metrics. The system demonstrates robust performance in real-world testing, achieving 86.67% accuracy in matching previously unseen job postings. This research contributes to both theoretical understanding of skill-based job matching and practical workforce development, offering insights for curriculum development and career planning for workforce development stakeholders in Thailand's digital sector."
+    },
+    {
+      "id": "https://openalex.org/W4377042012",
+      "title": "Enhancing Skills Demand Understanding through Job Ad Segmentation Using NLP and Clustering Techniques",
+      "authors": [
+        "Mantas Lukauskas",
+        "Viktorija Šarkauskaitė",
+        "Vaida Pilinkienė",
+        "Alina Stundžienė",
+        "Andrius Grybauskas",
+        "Jurgita Bruneckienė"
+      ],
+      "year": 2023,
+      "venue": "Applied Sciences",
+      "publisher": "Multidisciplinary Digital Publishing Institute",
+      "doi": "https://doi.org/10.3390/app13106119",
+      "cited_by_count": 54,
+      "is_oa": true,
+      "oa_status": "gold",
+      "oa_pdf_url": "https://www.mdpi.com/2076-3417/13/10/6119/pdf?version=1684311321",
+      "landing_url": "https://doi.org/10.3390/app13106119",
+      "abstract": "The labor market has been significantly impacted by the rapidly evolving global landscape, characterized by increased competition, globalization, demographic shifts, and digitization, leading to a demand for new skills and professions. The rapid pace of technological advancements, economic transformations, and changes in workplace practices necessitate that employees continuously adapt to new skill requirements. A quick assessment of these changes enables the identification of skill profiles and the activities of economic fields. This paper aims to utilize natural language processing technologies and data clustering methods to analyze the skill needs of Lithuanian employees, perform a cluster analysis of these skills, and create automated job profiles. The hypothesis that applying natural language processing and clustering in job profile analyzes can allow the real-time assessment of job skill demand changes was investigated. Over five hundred thousand job postings were analyzed to build job/position profiles for further decision-making. In the first stage, data were extracted from the job requirements of entire job advertisement texts. The regex procedure was found to have demonstrated the best results. Data vectorization for initial feature extraction was performed using BERT structure transformers (sentence transformers). Five dimensionality reduction methods were compared, with the UMAP technique producing the best results. The HDBSCAN method proved to be the most effective for clustering, though RCBMIDE also demonstrated a robust performance. Finally, job profile descriptions were generated using generative artificial intelligence based on the compiled job profile skills. Upon expert assessment of the created job profiles and their descriptions, it was concluded that the automated job advertisement analysis algorithm had shown successful results and could therefore be applied in practice."
+    },
+    {
+      "id": "https://openalex.org/W7163827787",
+      "title": "AI Resume Analyzer: An NLP-Driven Full-Stack Platform for Intelligent Resume Screening and Candidate-Job Matching",
+      "authors": [
+        "Suhanee Sahoo",
+        "Tanmayee Satapathy",
+        "Asst. Prof. Priyadarsini Sahoo"
+      ],
+      "year": 2026,
+      "venue": "International Journal of AI EBioMedicine Innovations",
+      "publisher": "",
+      "doi": "https://doi.org/10.64751/q4tysh77",
+      "cited_by_count": 0,
+      "is_oa": true,
+      "oa_status": "hybrid",
+      "oa_pdf_url": "https://zesterapublications.com/journals/index.php/ijaei/article/download/621/587",
+      "landing_url": "https://doi.org/10.64751/q4tysh77",
+      "abstract": "In today’s highly competitive job market, recruiters face an overwhelming volume of resumes that must be screened efficiently, while job seekers struggle to determine whether their resumes are tailored to specific job descriptions. This mismatch between candidate profiles and job requirements leads to inefficiencies on both sides of the hiring process. To address this challenge, the AI Resume Analyzer is proposed as a complete, web-based full-stack solution that intelligently analyses resumes against job descriptions using Natural Language Processing (NLP) techniques. The system provides candidates with actionable feedback, skill gap identification, keyword optimisation suggestions, and an overall match score, while also offering a dedicated recruiter panel for managing job postings and viewing ranked candidates, along with a super admin dashboard for overseeing the entire platform. The frontend is built using ReactJS with Vite for a fast and responsive interface, styled with Tailwind CSS, and uses React Router DOM for navigation among candidate, recruiter, and administrator screens, with Axios handling backend communication. The system implements JWT-based authentication with BCrypt password hashing to secure access across all user roles. Resume files are uploaded and stored using Multer and Cloudinary, ensuring reliable file delivery. The AI analysis engine uses pdf-parse for text extraction, TF-IDF vectorisation, and cosine similarity algorithms to compute a resume-to-job-description match score, providing candidates with precise, data-driven feedback. The platform adopts a three-tier MERN-stack architecture (MongoDB, Express.js, React, Node.js) and demonstrates how full-stack web technologies and NLP can be combined to produce an efficient, fair, and transparent recruitment tool."
+    }
+  ],
+  "oa_unemp": [
+    {
+      "id": "https://openalex.org/W7171440168",
+      "title": "Forecasting unemployment in Somalia using machine learning models",
+      "authors": [
+        "Amir Mohamud Mohamed",
+        "Abdullahi Dahir Ibrahim"
+      ],
+      "year": 2026,
+      "venue": "Discover Sustainability",
+      "publisher": "Springer Nature",
+      "doi": "https://doi.org/10.1007/s43621-026-04175-9",
+      "cited_by_count": 1,
+      "is_oa": true,
+      "oa_status": "gold",
+      "oa_pdf_url": "https://doi.org/10.1007/s43621-026-04175-9",
+      "landing_url": "https://doi.org/10.1007/s43621-026-04175-9",
+      "abstract": "Unemployment remains a significant socioeconomic challenge in Somalia, underscoring the need for reliable forecasting tools to inform labor market planning and policy development. This study evaluates the performance of three machine learning models, such as Random Forest, XGBoost, Support Vector Regression (SVR), and a traditional ARIMA benchmark model, in forecasting Somalia’s unemployment rate using macroeconomic, investment, trade, and sectoral data over the period 1991–2021. Model performance is assessed using Mean Squared Error (MSE), Root Mean Squared Error (RMSE), Mean Absolute Error (MAE), and the coefficient of determination (R²). The results show that the Random Forest model outperforms the other competing machine learning algorithms, as well as the benchmark method of ARIMA, in this study, indicating that it provides the most accurate unemployment forecasts throughout the period of study, achieving the lowest forecasting errors (MSE = 0.003, RMSE = 0.058, MAE = 0.050) and the highest explanatory power (R² = 0.92). SVR demonstrates moderate performance with MSE = 0.007, RMSE = 0.086, MAE = 0.067, and R² = 0.82, while XGBoost records the weakest results MSE = 0.009, RMSE = 0.094, MAE = 0.085, R² = 0.78. In contrast, the forecasted performance of the ARIMA model is the lowest amongst all models, having the following metrics for MSE, RMSE, MAE, and R² respectively: 0.119, 0.345, 0.332, and 0.31. This means that 31% of the change in unemployment is explained by ARIMA, and it generates considerably higher forecasting errors compared to machine learning algorithms. To enhance interpretability, SHapley Additive exPlanations (SHAP) are applied, revealing that labor force participation, foreign direct investment, and inflation are the most influential determinants of unemployment in Somalia, all exhibiting a negative relationship with unemployment. Other variables, such as domestic investment and imports, show moderate effects, while exports, agriculture, GDP growth, and industry have relatively limited direct influence. Overall, the findings confirm the superiority of Random Forest models for unemployment forecasting in fragile economic environments and provide policy-relevant insights for addressing labor market challenges in Somalia."
+    },
+    {
+      "id": "https://openalex.org/W4401106158",
+      "title": "Forecasting of the Unemployment Rate in Turkey: Comparison of the Machine Learning Models",
+      "authors": [
+        "Mehmet Güler",
+        "Ayşıl Kabakçı",
+        "Ömer Koç",
+        "Ersin Eraslan",
+        "Kamil Hakan Derin",
+        "Mustafa Güler",
+        "Ramazan Ünlü",
+        "Yusuf Sait Türkan",
+        "Ersin Namlı"
+      ],
+      "year": 2024,
+      "venue": "Sustainability",
+      "publisher": "Multidisciplinary Digital Publishing Institute",
+      "doi": "https://doi.org/10.3390/su16156509",
+      "cited_by_count": 25,
+      "is_oa": true,
+      "oa_status": "gold",
+      "oa_pdf_url": "https://www.mdpi.com/2071-1050/16/15/6509/pdf?version=1722335277",
+      "landing_url": "https://doi.org/10.3390/su16156509",
+      "abstract": "Unemployment is the most important problem that countries need to solve in their economic development plans. The uncontrolled growth and unpredictability of unemployment are some of the biggest obstacles to economic development. Considering the benefits of technology to human life, the use of artificial intelligence is extremely important for a stable economic policy. This study aims to use machine learning methods to forecast unemployment rates in Turkey on a monthly basis. For this purpose, two different models are created. In the first model, monthly unemployment data obtained from TURKSTAT for the period between 2005 and 2023 are trained with Artificial Neural Networks (ANN) and Support Vector Machine (SVM) algorithms. The second model, which includes additional economic parameters such as inflation, exchange rate, and labor force data, is modeled with the XGBoost algorithm in addition to ANN and SVM models. The forecasting performance of both models is evaluated using various performance metrics such as Mean Absolute Error (MAE), Root Mean Square Error (RMSE), and Mean Absolute Percentage Error (MAPE). The findings of the study show how successful artificial intelligence methods are in forecasting economic developments and that these methods can be used in macroeconomic studies. They also highlight the effects of economic parameters such as exchange rates, inflation, and labor force on unemployment and reveal the potential of these methods to support economic decisions. As a result, this study shows that modeling and forecasting different parameter values during periods of economic uncertainty are possible with artificial intelligence technology."
+    },
+    {
+      "id": "https://openalex.org/W7219974660",
+      "title": "AI-Based Forecasting Models for Macroeconomic Indicators",
+      "authors": [
+        "Asif Mehmood",
+        "Nida Farooq"
+      ],
+      "year": 2025,
+      "venue": "Journal of Social Impact Studies",
+      "publisher": "",
+      "doi": "",
+      "cited_by_count": 0,
+      "is_oa": true,
+      "oa_status": "diamond",
+      "oa_pdf_url": "https://socialimpactstudies.com/index.php/journal/article/download/48/29",
+      "landing_url": "https://socialimpactstudies.com/index.php/journal/article/view/48",
+      "abstract": "This study explores the performance of AI-based forecasting models in order to predict key macroeconomic variables, including the GDP growth rate, inflation rate, unemployment rate, interest rates and exchange rates. The study compares the predicting accuracy of their models through a set of machine learning models, including ARIMA, XGBoost, LSTM, and hybrid models. The results show that XGBoost has a great predictive potential in macroeconomic forecasting since it keeps outperforming other models with the lowest error indicators. The hybrid model, which is a combination of XGBoost and ARIMA with significant improvement in GDP and inflation rate forecasts is more accurate. Moreover, because it is evidenced by the great performance of the hybrid model in the diverse times of the day and economic circumstances, the analysis of these models underlines the importance of model selection in correct forecasting. The study also compares the envisaged and actual numbers of each indicator to indicate the resilience of the models in predicting volatile economic status. The findings point to the predictive power of AI-driven methods and their utility to the economic researcher and policy makers."
+    },
+    {
+      "id": "https://openalex.org/W4416096033",
+      "title": "Econometric Modeling of Unemployment Rate in the United Kingdom: From Classical ARIMA to Exogenous and Machine Learning Approaches",
+      "authors": [
+        "Tran Tinh Minh Tu",
+        "Tran Van Hai Trieu"
+      ],
+      "year": 2025,
+      "venue": "Badania Operacyjne i Decyzje/Operations Research and Decisions",
+      "publisher": "Wrocław University of Science and Technology",
+      "doi": "https://doi.org/10.37190/ord/214108",
+      "cited_by_count": 0,
+      "is_oa": true,
+      "oa_status": "diamond",
+      "oa_pdf_url": "https://ord.pwr.edu.pl/assets/papers_archive/ord2026vol36no2_1.pdf",
+      "landing_url": "https://doi.org/10.37190/ord/214108",
+      "abstract": "Unemployment is a key macroeconomic indicator for the labour market's health. Economic shocks, political changes, and structural shifts in the UK have shaped its dynamics. Using 326 monthly observations from 1997–2024 (UK Office for National Statistics), this study forecasts unemployment via ARIMA(1,1,1), ARIMAX, Random Forest, and XGBoost. Especially, ARIMA works for short-term predictions but misses structural breaks and non-linearities. ARIMAX, with gross value added as an exogenous variable, offers slight gains yet suffers from heteroskedasticity. XGBoost delivers the best performance by capturing nonlinear relationships, but direct interpretability is limited. The structural stability test was inconclusive, constraining regime-switching or rolling forecasts. Future research should address these limitations and integrate SHAP-based interpretability with feature significance analysis to better understand model behaviour and the drivers of unemployment."
+    },
+    {
+      "id": "https://openalex.org/W4415029085",
+      "title": "Unemployment Dynamics Forecasting with Machine Learning Regression Models",
+      "authors": [
+        "Kyungsu Kim"
+      ],
+      "year": 2025,
+      "venue": "RePEc: Research Papers in Economics",
+      "publisher": "Federal Reserve Bank of St. Louis",
+      "doi": "https://doi.org/10.48550/arxiv.2505.01933",
+      "cited_by_count": 11,
+      "is_oa": true,
+      "oa_status": "green",
+      "oa_pdf_url": "https://arxiv.org/pdf/2505.01933",
+      "landing_url": "http://arxiv.org/pdf/2505.01933",
+      "abstract": "In this paper, I explored how a range of regression and machine learning techniques can be applied to monthly U.S. unemployment data to produce timely forecasts. I compared seven models: Linear Regression, SGDRegressor, Random Forest, XGBoost, CatBoost, Support Vector Regression, and an LSTM network, training each on a historical span of data and then evaluating on a later hold-out period. Input features include macro indicators (GDP growth, CPI), labor market measures (job openings, initial claims), financial variables (interest rates, equity indices), and consumer sentiment. I tuned model hyperparameters via cross-validation and assessed performance with standard error metrics and the ability to predict the correct unemployment direction. Across the board, tree-based ensembles (and CatBoost in particular) deliver noticeably better forecasts than simple linear approaches, while the LSTM captures underlying temporal patterns more effectively than other nonlinear methods. SVR and SGDRegressor yield modest gains over standard regression but don't match the consistency of the ensemble and deep-learning models. Interpretability tools ,feature importance rankings and SHAP values, point to job openings and consumer sentiment as the most influential predictors across all methods. By directly comparing linear, ensemble, and deep-learning approaches on the same dataset, our study shows how modern machine-learning techniques can enhance real-time unemployment forecasting, offering economists and policymakers richer insights into labor market trends. In the comparative evaluation of the models, I employed a dataset comprising thirty distinct features over the period from January 2020 through December 2024."
+    },
+    {
+      "id": "https://openalex.org/W7165148210",
+      "title": "Statistical Methods and Machine Learning Approaches for Unemployment Rate Forecasting: A Comparative Analysis",
+      "authors": [
+        "Parshakova Daria",
+        "Yin Gan"
+      ],
+      "year": 2026,
+      "venue": "International Journal of Science and Research (IJSR)",
+      "publisher": "",
+      "doi": "https://doi.org/10.21275/mr26612175850",
+      "cited_by_count": 0,
+      "is_oa": true,
+      "oa_status": "diamond",
+      "oa_pdf_url": "https://www.ijsr.net/archive/v15i6/MR26612175850.pdf",
+      "landing_url": "https://doi.org/10.21275/mr26612175850",
+      "abstract": "The study presents a comparative analysis of econometric and machine learning methods for forecasting unemployment rates across Russian regions. Traditional models including linear regression, ARIMA, and VAR are compared with decision trees, random forests, gradient boosting methods, and neural network architectures. Regional data covering 2000 to 2024 are employed with extensive preprocessing, feature selection, and walk forward validation. The results indicate that LightGBM achieves the best performance for annual forecasting with R2 = 0.785 and a 46.4% RMSE reduction relative to the linear baseline, while LSTM performs competitively for monthly forecasting. The findings demonstrate the importance of feature selection, accounting for vintage data, and incorporating regional heterogeneity in unemployment forecasting."
+    },
+    {
+      "id": "https://openalex.org/W7247619066",
+      "title": "A Study on the Mid- to Long-Term Demand Forecasting for Beauty Arts Major Students Using Advanced Machine Learning and Time Series Analysis",
+      "authors": [
+        "juyeon Kim",
+        "Hyejin Sung",
+        "Sejun Oh",
+        "Esther Choi"
+      ],
+      "year": 2025,
+      "venue": "Korean Comparative Government Review",
+      "publisher": "",
+      "doi": "https://doi.org/10.18397/kcgr.2025.29.4.131",
+      "cited_by_count": 0,
+      "is_oa": true,
+      "oa_status": "diamond",
+      "oa_pdf_url": "https://doi.org/10.18397/kcgr.2025.29.4.131",
+      "landing_url": "https://doi.org/10.18397/kcgr.2025.29.4.131",
+      "abstract": "(Purpose) The Purpose of this study is to develop a medium- to long-term forecasting model for beauty arts major student demand using advanced machine learning and time series analysis techniques, and to provide empirical evidence for policy responses to the declining school-age population crisis in Korean higher education. (Design/methodology/approach) This study employed multiple forecasting models including ARIMA, Prophet, LSTM, XGBoost, SVM, and Random Forest using 2010-2024 time series data from University Information, KEDI, and Statistics Korea. Independent variables included demographic factors (18-year-old population, school-age population), economic factors (youth unemployment rate, GDP per capita), educational factors (college enrollment rate), and industry factors (cosmetics export value, K-beauty search volume index). Hybrid models combining ARIMA with machine learning techniques were constructed, and performance was evaluated using MAE, RMSE, MAPE, and R² metrics with cross-validation and Diebold-Mariano tests. (Findings) The STL-ARIMA-XGBoost hybrid model demonstrated superior performance with MAPE 2.81%, RMSE 245.6 persons, and R² 0.974, showing 31.5% RMSE improvement over single models. SHAP analysis revealed that 18-year-old population (0.342) had the greatest impact, followed by school-age population (0.228) and cosmetics export value with 2-year lag (0.156). Forecasting results indicate that total freshmen enrollment will decrease from 6,030 persons in 2024 to 4,780 persons in 2030 (20.7% decrease) and 3,850 persons in 2035 (36.1% decrease) under the medium scenario. (Research implications or Originality) This study provides methodological advancement by systematically comparing multiple algorithms and developing hybrid models capturing both linear and nonlinear patterns. The findings empirically demonstrate the application of demographic transition theory and ensemble learning theory to educational demand forecasting. This study contributes by quantitatively identifying the 2-year lag effect of K-beauty industry growth on major selection and establishing a data-driven policy framework for managing declining student demand in beauty arts education."
+    },
+    {
+      "id": "https://openalex.org/W7125969614",
+      "title": "Exchange Rate Forecasting in Iran Using Data Fusion and a Comprehensive Machine Learning Model",
+      "authors": [
+        "Elmira Asle Roosta",
+        "Alireza Erfani",
+        "Abdolmohammad kashian"
+      ],
+      "year": 2025,
+      "venue": "پژوهشهای اقتصادی ایران",
+      "publisher": "",
+      "doi": "https://doi.org/10.22054/ijer.2025.82330.1315",
+      "cited_by_count": 0,
+      "is_oa": true,
+      "oa_status": "gold",
+      "oa_pdf_url": "https://ijer.atu.ac.ir/article_19700_9fa382e159884a63dc1a118b00bed446.pdf",
+      "landing_url": "https://doi.org/10.22054/ijer.2025.82330.1315",
+      "abstract": "The exchange rate is recognized as a key economic indicator influenced by multiple factors. Some of these factors manifest as measurable economic variables, while others are reflected in political and financial news. A central, unresolved question is whether it is possible to develop a comprehensive and scalable model for exchange rate modeling and forecasting that accounts for all relevant variables and factors. Using a data fusion approach, the present study proposed a comprehensive deep learning–based model supporting multiple data types. To train the model, exchange rate–related news was collected from ten major national and international sources covering the period from 2014 to 2023 (1393–1402 in the Iranian calendar). The data was then combined with exchange rate figures and other economic indicators. To identify the best model, eight machine learning models, two statistical models, and one large language model were trained and evaluated under both regression and classification settings. To mitigate bias and random effects, the study applied time series–aware cross-validation along with repeated training and testing using different random initializations. The results demonstrated that the proposed approach, which directly incorporates all influential factors, significantly outperforms existing methods. Introduction Exchange rate fluctuations represent one of the most complex challenges in modern economic analysis, shaped by a dynamic interplay of macroeconomic fundamentals, policy decisions, and informational signals disseminated through the media. Traditional econometric approaches often fail to capture these multidimensional interactions, as they rely primarily on quantitative variables and lagged historical data. As a result, they tend to overlook the qualitative influence of news, market sentiment, and expectations that often precede measurable economic changes. Recent advances in artificial intelligence and machine learning have introduced powerful tools for integrating diverse forms of data—both numerical and textual—into unified predictive systems. The present research tried to propose a comprehensive and extensible model for forecasting exchange rates in Iran, combining structured economic indicators with unstructured news data through a data fusion approach. Materials and MethodsThis study employed a quantitative and applied methodology based on supervised machine learning techniques. The dataset spans the period from April 2014 to March 2023 (1393–1402 in the Iranian calendar). Daily free-market exchange rates were obtained from three verified sources: the National Exchange website, the Gold and Currency Information Network, and the Bonbast platform. Additionally, key macroeconomic indicators—including GDP growth, inflation rate, unemployment rate, trade balance, public debt, foreign reserves, and oil prices—were collected from official statistical repositories. Then the study went on to incorporate qualitative dimensions. In this respect, news articles related to exchange rate dynamics were gathered from ten major national and international media outlets, including Donya-e-Eqtesad, San’at-Madan-Tijarat, Asia Daily, ISNA, Khabaronline, Tabnak, BBC Persian, and Voice of America Persian. Each news item was labeled according to the contemporaneous changes in exchange rates. Data preprocessing involved normalization, outlier removal, and interpolation of missing values for numerical data. Textual data underwent cleaning, tokenization, and embedding using the ParsBERT model (Farahani et al., 2021), which was fine-tuned on domain-specific economic texts to improve contextual representation. Following preprocessing, approximately 388,354 fused samples were constructed. Eight machine learning models (Random Forest, XGBoost, LightGBM, CNN-LSTM, GRU, Bi-GRU, LSTM, and Bi-LSTM), two statistical models (ARIMA and Prophet), and one large language model (GPT-4) were trained and compared under both regression and classification settings. Model evaluation was conducted through time-series–aware cross-validation and repeated random initialization to minimize bias. Performance metrics included Mean Absolute Error (MAE), Mean Squared Error (MSE), Accuracy, and F1-score. Results and DiscussionThe results revealed that models integrating textual and numerical data substantially outperform those trained solely on numerical inputs. Specifically, the inclusion of news embeddings reduced forecasting error by more than 5% across most deep learning architectures. Among the evaluated models, the fine-tuned GPT-4 achieved the highest overall accuracy and the lowest error metrics in both regression and classification tasks. However, considering constraints on interpretability and data security, the Bi-directional Gated Recurrent Unit (Bi-GRU) model was identified as the optimal choice for practical implementation. The Bi-GRU model exhibited strong learning capability in capturing temporal dependencies and contextual relationships between macroeconomic variables and market sentiment. In classification mode, it achieved an F1-score of 0.84 and an accuracy rate of 0.86 when textual data were incorporated. In contrast, traditional statistical models such as ARIMA and Prophet showed limited capacity to reflect short-term market shocks influenced by real-time news. The findings highlighted the importance of data fusion in financial forecasting. Textual news data provide early signals of market sentiment that often precede observable changes in economic variables. By integrating these heterogeneous data sources, the proposed model can offer a more dynamic and responsive forecasting framework, particularly suited to volatile markets such as Iran’s foreign exchange sector. Conclusion This study proposed a comprehensive machine learning–based model that successfully integrates textual and numerical data for exchange rate forecasting in Iran. The results confirmed that data fusion enhances predictive accuracy and robustness, outperforming both conventional econometric methods and single-modality deep learning models. Among the evaluated architectures, Bi-GRU offered the most practical balance between performance, interpretability, and computational efficiency. The findings underscored that incorporating news-driven sentiment and contextual information provides a timely advantage for policy formulation and risk management. Moreover, the modular structure of the proposed model allows for future extensions to other economic domains such as stock market analysis and inflation forecasting. Future studies are recommended to expand the dataset to include social media sentiment and to adopt explainable AI (XAI) techniques to improve interpretability and transparency."
+    },
+    {
+      "id": "https://openalex.org/W4312070098",
+      "title": "A Comparative Study On Forecasting Consumer Price Index Of India Amongst XGBoost, Theta, ARIMA, Prophet And LSTM Algorithms.",
+      "authors": [
+        "Akshita Asati"
+      ],
+      "year": 2022,
+      "venue": "OSF Preprints (OSF Preprints)",
+      "publisher": "Center for Open Science",
+      "doi": "https://doi.org/10.31219/osf.io/hyqsb",
+      "cited_by_count": 7,
+      "is_oa": true,
+      "oa_status": "green",
+      "oa_pdf_url": "https://osf.io/hyqsb/download",
+      "landing_url": "https://doi.org/10.31219/osf.io/hyqsb",
+      "abstract": "CPI often referred to as the Consumer Price Index is a crucial and thorough method employed to estimate price changes over a fixed time interval within a country which is representative of consumption expenditure in a country‘s economy. CPI being an economic indicator engenders therefore the popular metric called inflation of the country. Thus, if we can accurately forecast the CPI, the country‘s economy can be controlled well in time and appropriate decision-making can be enabled. Hence, for a decade CPI index forecasting, especially in a developing country like India, has been always a matter of interest and research topic for economists and policy of the government. To forecast CPI, humans (decision makers) required vast domain knowledge and experience. Moreover, traditional CPI forecasting involved a multitude of human interventions and discussions for the same. However, with the recent advancements in the domain of time series forecasting techniques encompassing dependable modern machine learning, statistical as well as deep learning models there exists a potential scope in leveraging modern technology to forecast CPI of India which can technically aid towards this important decision-making step in a diverse country like India. In this paper, a comparative study is carried out exploring MAD, RMSE, and MAPE as comparison criteria amongst Machine Learning (XGBoost), Statistical Learning (Theta, ARIMA, Prophet) and Deep Learning (LSTM) algorithms. Furthermore, from this comparative univariate time series forecasting study, it can be demonstrated that technological solutions in the domain of forecasting show promising results with reasonable forecast accuracy."
+    },
+    {
+      "id": "https://openalex.org/W4212791338",
+      "title": "Machine learning techniques and data for stock market forecasting: A literature review",
+      "authors": [
+        "Mahinda Mailagaha Kumbure",
+        "Christoph Lohrmann",
+        "Pasi Luukka",
+        "Jari Porras"
+      ],
+      "year": 2022,
+      "venue": "Expert Systems with Applications",
+      "publisher": "Elsevier BV",
+      "doi": "https://doi.org/10.1016/j.eswa.2022.116659",
+      "cited_by_count": 833,
+      "is_oa": true,
+      "oa_status": "hybrid",
+      "oa_pdf_url": "https://www.sciencedirect.com/science/article/pii/S0957417422001452/pdf",
+      "landing_url": "https://doi.org/10.1016/j.eswa.2022.116659",
+      "abstract": "In this literature review, we investigate machine learning techniques that are applied for stock market prediction. A focus area in this literature review is the stock markets investigated in the literature as well as the types of variables used as input in the machine learning techniques used for predicting these markets. We examined 138 journal articles published between 2000 and 2019. The main contributions of this review are: (1) an extensive examination of the data, in particular, the markets and stock indices covered in the predictions, as well as the 2173 unique variables used for stock market predictions, including technical indicators, macro-economic variables, and fundamental indicators, and (2) an in-depth review of the machine learning techniques and their variants deployed for the predictions. In addition, we provide a bibliometric analysis of these journal articles, highlighting the most influential works and articles."
+    },
+    {
+      "id": "https://openalex.org/W7164190949",
+      "title": "A machine learning enhanced time series model for Nigerian unemployment rate prediction",
+      "authors": [
+        "Babafemi Daniel Ogunbona",
+        "Folorunsho Balogun",
+        "Samuel Olu Olagunju"
+      ],
+      "year": 2026,
+      "venue": "Journal of Statistical Sciences and Computational Intelligence",
+      "publisher": "",
+      "doi": "https://doi.org/10.64497/jssci.79",
+      "cited_by_count": 0,
+      "is_oa": true,
+      "oa_status": "hybrid",
+      "oa_pdf_url": "https://jssci.org/index.php/pub/article/download/79/129",
+      "landing_url": "https://doi.org/10.64497/jssci.79",
+      "abstract": "Reliable unemployment rate forecasting is essential for effective economic planning and labor market interventions, particularly in developing economies like Nigeria. This study proposes a hybrid modeling approach that integrates the Autoregressive Integrated Moving Average (ARIMA) model and the Extreme Gradient Boosting (XGBoost) algorithm within a stacked ensemble framework. Annual unemployment data from 1972 to 2014 were used. Model performance was evaluated via Root Mean Squared Error (RMSE), Mean Absolute Error (MAE), Mean Absolute Percentage Error (MAPE), and coefficient of determination (R²). The results show that the hybrid ARIMA–XGBoost model significantly outperforms individual models, achieving RMSE = 1.1767, MAE = 0.9602, MAPE = 0.0567, and R² = 0.9648. The findings demonstrate the effectiveness of combining linear and nonlinear modeling approaches in data-constrained environments."
+    },
+    {
+      "id": "https://openalex.org/W4396591137",
+      "title": "Deep Learning Algorithm Forecasting the Unemployment Rates in the Central European Countries",
+      "authors": [
+        "Szilárd Madaras"
+      ],
+      "year": 2024,
+      "venue": "Economics and Business",
+      "publisher": "De Gruyter",
+      "doi": "https://doi.org/10.7250/eb-2024-0006",
+      "cited_by_count": 4,
+      "is_oa": true,
+      "oa_status": "diamond",
+      "oa_pdf_url": "https://eb-journals.rtu.lv/eb/article/download/eb-2024-0006/226",
+      "landing_url": "http://dx.doi.org/10.7250/eb-2024-0006",
+      "abstract": "The aim of this paper is to forecast the monthly unemployment rate’s time series using deep learning algorithms. Based on data from five Central European countries, we tested the forecasting performance of the ‘conventional’ Box–Jenkins methodology in comparison with three deep learning models: the CNN (Convolutional Neural Network), the MLP (Multilayer Perceptron) and the random forest algorithm. The MAPE, MAE, RRMSE, and MSE error tests were used for testing the forecasting results. In our results, the ARIMA model was outperformed by one of the deep learning algorithms in all cases. The medium-term predictions suggest that in the Central European area, unemployment will remain relatively high in the future."
+    },
+    {
+      "id": "https://openalex.org/W4416791993",
+      "title": "Forecasting the Unemployment Rate in Sri Lanka using Selected Macroeconomic Variables: A Comparative Study of Machine Learning/Deep Learning and Econometric Models",
+      "authors": [
+        "Sandali Shyamitha Gunawardhana"
+      ],
+      "year": 2023,
+      "venue": "Staff Studies",
+      "publisher": "",
+      "doi": "https://doi.org/10.4038/ss.v53i1.4735",
+      "cited_by_count": 1,
+      "is_oa": true,
+      "oa_status": "diamond",
+      "oa_pdf_url": "https://ss.sljol.info/articles/4735/files/6929aefd06af4.pdf",
+      "landing_url": "https://doi.org/10.4038/ss.v53i1.4735",
+      "abstract": "This study investigates the impact of key macroeconomic variables on Sri Lanka's unemployment rate and compares various forecasting models, namely, econometric, Machine Learning (ML), and Deep Learning (DL) to improve unemployment rate prediction accuracy. Using quarterly data from 1998 to 2024, including GDP growth, inflation, interest rates, exports, exchange rates, and tourist earnings, the research evaluates relationships between these indicators and unemployment rate. Traditional econometric analysis, specifically the Vector Error Correction Model (VECM), is employed to capture long term relationships, while ML models (Random Forest, Support Vector Regression, and Extreme Gradient Boosting) and DL models (Feedforward Neural Network) address non-linear and complex patterns in data. Forecast evaluation shows that Random Forest provides the highest accuracy, with a Mean Absolute Error (MAE) of 0.13, outperforming other models. The VECM, while effective in capturing long term trends, has limitations in short-term forecasting due to linear assumptions. This study discusses the potential of ML and DL models in economic forecasting, offering robust supportive techniques to improve traditional econometric methods. These insights can support policymakers in proactive labor market interventions. Accordingly, the findings from this study highlight the need for a hybrid approach that combines economic theory, as well as the adaptability of blending non-conventional and conventional modeling techniques for economic analysis."
+    },
+    {
+      "id": "https://openalex.org/W7171350646",
+      "title": "Forecasting and Explaining the Phillips Curve: A SHAP-Based Comparison of Machine Learning and Traditional Time-Series Models for Canadian Unemployment and Inflation",
+      "authors": [
+        "Louis Agyekum"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "publisher": "arXiv",
+      "doi": "https://doi.org/10.48550/arxiv.2607.22453",
+      "cited_by_count": 1,
+      "is_oa": true,
+      "oa_status": "green",
+      "oa_pdf_url": "https://arxiv.org/pdf/2607.22453",
+      "landing_url": "https://arxiv.org/abs/2607.22453",
+      "abstract": "This study evaluates the out-of-sample forecasting ability of six model types: ARIMA, VAR, Random Forest, XGBoost, LSTM, and GRU, for monthly Canadian inflation from January 2012 to April 2026 (n = 172). The evaluation employs expanding-window walk-forward validation across 1-, 3-, 6-, and 12-month horizons. Results reveal a horizon-dependent shift: ARIMA significantly outperforms all machine learning and deep learning models at the one-month horizon (Diebold-Mariano p < 0.05). However, Random Forest and XGBoost become notably superior at six and twelve months, reducing RMSE by approximately 30-75 percent compared to ARIMA and VAR. LSTM and GRU perform well only at the shortest horizon, likely due to overfitting given the limited data. Analyzing four macroeconomic sub-periods shows that no single model consistently dominates. SHAP analysis of the top-performing XGBoost model indicates that lagged inflation is more influential than unemployment, which only becomes significantly impactful during the pandemic tail. The findings clarify when machine learning methods can surpass traditional benchmarks."
+    },
+    {
+      "id": "https://openalex.org/W4409709861",
+      "title": "AI meets economics: Can deep learning surpass machine learning and traditional statistical models in inflation time series forecasting?",
+      "authors": [
+        "Ezekiel N. N. Nortey",
+        "Edmund Fosu Agyemang",
+        "Enoch Sakyi-Yeboah",
+        "Obu-Amoah Ampomah",
+        "Louis Agyekum"
+      ],
+      "year": 2025,
+      "venue": "Data Science in Finance and Economics",
+      "publisher": "American Institute of Mathematical Sciences",
+      "doi": "https://doi.org/10.3934/dsfe.2025007",
+      "cited_by_count": 27,
+      "is_oa": true,
+      "oa_status": "hybrid",
+      "oa_pdf_url": "https://www.aimspress.com/aimspress-data/dsfe/2025/2/PDF/DSFE-05-02-007.pdf",
+      "landing_url": "https://doi.org/10.3934/dsfe.2025007",
+      "abstract": "This study examined the forecasting ability of deep learning (DL) and machine learning (ML) models against benchmark traditional statistical models for the monthly inflation rates in the USA. The study compared various DL and ML models like transformers, linear regression, gradient boosting (GB), extreme gradient boosting (XGBoost), and adaptive boosting (AdaBoost) with traditional baseline time-series models like autoregressive integrated moving averages (ARIMA) and exponential smoothing (ETS) with Holt-Winters seasonal method utilizing data sourced from the Federal Reserve Bank of St. Louis. The study consistently showed that all DL and ML models outperformed the traditional approaches. In particular, the Transformer (RMSE = 0.0291, MAE = 0.0221) exhibited the lowest error rates, suggesting high forecasting accuracy for the monthly inflation data. In contrast, ARIMA (RMSE = 0.2038, MAE = 0.1895) and ETS (RMSE = 0.1619, MAE = 0.1455) models displayed higher error rates. Due to the ability of DL and ML models to process large volumes of data and identify underlying patterns, they are particularly effective for dynamic and evolving datasets. This study explored how novel DL modeling techniques could augment the accuracy and reliability of economic forecasting. The results indicate that policymakers and economists could leverage DL and ML models to gain deeper insights into inflation dynamics and implement more informed strategies to combat inflationary pressure. Hybrid methods should be further investigated in future studies to enhance economic forecasting accuracy."
+    }
+  ],
+  "oa_career": [
+    {
+      "id": "https://openalex.org/W7160145437",
+      "title": "Career Recommendation System with Skill Gap Analysis",
+      "authors": [
+        "R.A.MabelRose",
+        "LakshmiPriya G",
+        "HarshiniSwetha M P",
+        "DhanyaV"
+      ],
+      "year": 2026,
+      "venue": "International Research Journal on Advanced Engineering Hub (IRJAEH)",
+      "publisher": "",
+      "doi": "https://doi.org/10.47392/irjaeh.2026.0322",
+      "cited_by_count": 1,
+      "is_oa": true,
+      "oa_status": "diamond",
+      "oa_pdf_url": "https://irjaeh.com/index.php/journal/article/download/1585/1457",
+      "landing_url": "https://doi.org/10.47392/irjaeh.2026.0322",
+      "abstract": "Selecting an appropriate career path has become increasingly challenging due to rapid changes in industries and the limited availability of personalised career guidance. Many existing career guidance tools rely on static questionnaires or traditional face-to-face counselling, which often fail to adapt to individual preferences and the dynamic requirements of the modern job market. This study proposes an intelligent career recommendation system that uses machine learning and natural language processing techniques to provide personalised career suggestions. The system analyses various user attributes, including skills, interests, educational background, and professional experience, to identify suitable career opportunities. By examining patterns within large datasets and comparing user profiles with job requirements, the model generates recommendations that reflect current labor market trends. In addition to recommending relevant career paths, the system also identifies skill gaps and highlights areas where users can improve their competencies to achieve their career goals. The proposed approach aims to assist students and job seekers in making informed career decisions based on data-driven insights rather than assumptions. Experimental evaluation demonstrates that the system improves the relevance and accuracy of career recommendations while simplifying the decision-making process. Overall, the model provides a flexible and effective solution for modern career guidance in a rapidly evolving employment and scape."
+    },
+    {
+      "id": "https://openalex.org/W7153832110",
+      "title": "\"An XAI-Powered System for Career Path Recommendation and Skill Gap Analysis\"",
+      "authors": [
+        "Yasmine Mohammad",
+        "Tarek Barhoum"
+      ],
+      "year": 2026,
+      "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+      "publisher": "European Organization for Nuclear Research",
+      "doi": "https://doi.org/10.5281/zenodo.19544766",
+      "cited_by_count": 0,
+      "is_oa": true,
+      "oa_status": "green",
+      "oa_pdf_url": "https://zenodo.org/records/19544767/files/Yasmine_Mohammad_2026_XAI%20_Career%20Path%20Recommendation.pdf",
+      "landing_url": "https://doi.org/10.5281/zenodo.19544766",
+      "abstract": "This project introduces an intelligent decision-support system designed to bridge the gap between academic curricula and the evolving demands of the global labor market. Leveraging Explainable Artificial Intelligence (XAI) frameworks, specifically SHAP and LIME, the system provides transparent, data-driven career path recommendations. By analyzing skill gaps and mapping student profiles to industry requirements, the system ensures that graduates have a clear professional compass. The technical stack includes a Flutter-based front-end, FastAPI for the back-end, and a robust NLP-driven machine learning engine for multi-label classification. This work was conducted at Arab International University (AIU), Syria. The official website of the university is: https://www.aiu.edu.sy This work is licensed under CC BY 4.0"
+    },
+    {
+      "id": "https://openalex.org/W7154993156",
+      "title": "Career Sense: A Skill Gap Analyzer and Career Recommendation System Using NLP and Adaptive Assessment",
+      "authors": [
+        "Sagarika Saka",
+        "Hruthvika Pothala",
+        "Prasanth Gunda",
+        "Shoeb Ahmed Khan",
+        "Karthik Reddy Regalla"
+      ],
+      "year": 2026,
+      "venue": "SSRN Electronic Journal",
+      "publisher": "RELX Group (Netherlands)",
+      "doi": "https://doi.org/10.2139/ssrn.6475218",
+      "cited_by_count": 0,
+      "is_oa": true,
+      "oa_status": "green",
+      "oa_pdf_url": "https://doi.org/10.2139/ssrn.6475218",
+      "landing_url": "https://doi.org/10.2139/ssrn.6475218",
+      "abstract": ""
+    },
+    {
+      "id": "https://openalex.org/W7248797107",
+      "title": "SkillBridge AI: An Intelligent Career Recommendation System with Automated Resume Parsing, Skill Gap Analysis, and Personalized Learning Roadmaps",
+      "authors": [
+        "Rahul Ghode, Sanika Nakade, Vaishnavi Kale",
+        "Shraddha Kale, Prajakta Bhosale, Sakshi Bhosale"
+      ],
+      "year": 2026,
+      "venue": "International Journal of Advanced Research in Science, Communication and Technology",
+      "publisher": "Shivkrupa Publication's",
+      "doi": "https://doi.org/10.48175/ijarsct-41572",
+      "cited_by_count": 0,
+      "is_oa": true,
+      "oa_status": "diamond",
+      "oa_pdf_url": "https://doi.org/10.48175/ijarsct-41572",
+      "landing_url": "https://doi.org/10.48175/ijarsct-41572",
+      "abstract": "The rapid evolution of technology and changing industry requirements have made career planning increasingly challenging for students and job seekers. This paper presents SkillBridge AI, an intelligent career recommendation system that combines Natural Language Processing (NLP)-based resume parsing, supervised Machine Learning (ML), skill gap analysis, and personalized learning roadmap generation. The system extracts skills, certifications, and academic information from PDF resumes and combines these details with user-provided academic information, such as CGPA and branch, and career interests. Random Forest, Support Vector Machine (SVM), and Decision Tree classifiers are used for career prediction, while TF-IDF cosine similarity supports career matching. A skill gap module compares the user's existing competencies with the skills required for a target career. The system then recommends relevant courses, certifications, and practical projects and calculates a Placement Readiness Score. The existing research reports classification accuracies of 88.0% for Random Forest, 82.0% for SVM, and 79.0% for Decision Tree. The integrated workflow aims to connect academic learning with industry requirements and support informed career decisions."
+    },
+    {
+      "id": "https://openalex.org/W7214945825",
+      "title": "Career Lens: An ML-Based Personalized Career Guidance System for Resume Skill Gap Analysis and Learning Path Recommendation",
+      "authors": [
+        "Mrs. S. Sandhya",
+        "K. Harini",
+        "P. Saanvi",
+        "K. Sai Charitha"
+      ],
+      "year": 2026,
+      "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+      "publisher": "European Organization for Nuclear Research",
+      "doi": "https://doi.org/10.5281/zenodo.23059117",
+      "cited_by_count": 0,
+      "is_oa": true,
+      "oa_status": "green",
+      "oa_pdf_url": "https://zenodo.org/records/23059118/files/career-lens-an-ml-based-personalized-career-guidance-system-for-resume-skill-gap-analysis-and-learni-IJERTV15IS090701.pdf",
+      "landing_url": "https://doi.org/10.5281/zenodo.23059117",
+      "abstract": "Industries are being reshaped continuously by new technologies, and the skill sets that employers expect from candidates change just as quickly. For students, recent graduates, and other job seekers, this creates a genuine problem: it is often unclear whether the skills they already have line up with what a particular career path actually demands. Career counselling has traditionally relied on manual evaluation, broad generic advice, or resume screening built around keyword matching approaches that rarely reveal exactly where an individual's skill gaps lie. This paper presents Career Lens, a machine-learning-based system built to give job seekers a personalized view of their career readiness. The system reads a candidate's resume, pulls out relevant skills using Natural Language Processing (NLP), and checks them against the skill requirements tied to a specific job role. Rather than producing a single match-or-no-match verdict, Career Lens scores the similarity between what the candidate already knows and what the role requires, and sorts each skill into one of three bands Strong, Moderate, or Missing so users can see exactly where they stand. Once the gaps are identified, Career Lens goes a step further by recommending certification courses, learning resources, and hands-on project ideas tailored to those specific gaps. The overall goal is to make career planning explainable and centred on the individual rather than generic, connecting a candidate's actual skill profile to what industry is really asking for. In doing so, the proposed framework is intended to help students and job seekers make better-informed decisions about which skills to build next, narrowing the gap between what is taught in the classroom and what employers expect on day one."
+    },
+    {
+      "id": "https://openalex.org/W7225260132",
+      "title": "Career Recommendation System",
+      "authors": [
+        "Neela Chandana",
+        "Mamidi Hema Hasini",
+        "Pandari Pragnya Shri",
+        "Marella Amulya",
+        "Dharmendra Roy"
+      ],
+      "year": 2026,
+      "venue": "Iconic Research and Engineering Journals",
+      "publisher": "",
+      "doi": "https://doi.org/10.64388/ire1724707",
+      "cited_by_count": 0,
+      "is_oa": true,
+      "oa_status": "bronze",
+      "oa_pdf_url": "https://www.irejournals.com/formatedpaper/1724707.pdf",
+      "landing_url": "https://doi.org/10.64388/ire1724707",
+      "abstract": "The Career Recommendation System is a proposed web-based application designed to help students identify suitable career paths based on their skills, educational qualifications, interests and experience. In today’s competitive job market, students often face difficulties in choosing the right career, understanding industry requirements, identifying skill gaps and preparing professional resumes. Traditional career guidance methods may not always provide personalized recommendations based on an individual’s profile and career goals. The proposed Career Recommendation System provides a centralized platform where users can create and manage their profiles, receive personalized career recommendations, analyze the skills required for specific careers and build professional resumes. The system also incorporates AI-based assistance to generate relevant career suggestions and internship or job recommendations, helping students explore opportunities that align with their qualifications and interests. Additionally, the resume builder enables users to create and preview resumes and download them in PDF format. The project aims to make career planning more accessible, personalized and efficient by combining profile management, career guidance, skill gap analysis and AI-assisted recommendations in a single platform. It provides a foundation for future enhancements such as real-time job portal integration, advanced machine learning-based recommendation algorithms, aptitude assessment, career trend analysis and personalized learning path suggestions."
+    },
+    {
+      "id": "https://openalex.org/W7151433108",
+      "title": "Bridging Skill Gaps and Labor Markets through Intelligent Career Pathway Recommendation",
+      "authors": [
+        "Yifan Zhu"
+      ],
+      "year": 2026,
+      "venue": "Global Media and Social Sciences Research Journal",
+      "publisher": "",
+      "doi": "https://doi.org/10.71465/gmssrj175",
+      "cited_by_count": 1,
+      "is_oa": true,
+      "oa_status": "hybrid",
+      "oa_pdf_url": "https://www.gmssrj.com/index.php/main/article/download/175/342",
+      "landing_url": "https://doi.org/10.71465/gmssrj175",
+      "abstract": "The persistent misalignment between individual skill profiles and evolving labor market demands represents one of the most consequential structural challenges in contemporary workforce development. This paper proposes an intelligent career pathway recommendation (ICPR) system that leverages natural language processing (NLP), graph neural networks (GNN), and hybrid collaborative-content filtering to dynamically bridge individual skill gaps with labor market opportunity structures. The proposed framework integrates resume parsing, ontology-driven skill taxonomy mapping, and sequential career trajectory modeling to generate personalized, actionable career development plans. Experimental evaluation on a curated dataset of over 85,000 professional profiles demonstrates that the ICPR system achieves a Precision@10 of 0.781 and Normalized Discounted Cumulative Gain (NDCG) of 0.743, outperforming competitive baselines by margins of 12.4% and 9.6% respectively. The system's capacity to recommend skill acquisition pathways while simultaneously predicting future labor market demand signals a meaningful advance in human-centered artificial intelligence (AI) applications for workforce mobility. Findings affirm that integrating real-time occupational demand signals with personalized learning trajectories substantially improves both recommendation quality and user career outcome alignment."
+    },
+    {
+      "id": "https://openalex.org/W7165659558",
+      "title": "Personalized Career Guidance System Based on AI and Skill Gap Assessment",
+      "authors": [
+        "Ashutosh Shirtode",
+        "Prathmesh Utpat",
+        "Mrs. Sucheta Navale",
+        "Sachin Singh",
+        "Sanket Wakade"
+      ],
+      "year": 2026,
+      "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+      "publisher": "European Organization for Nuclear Research",
+      "doi": "https://doi.org/10.5281/zenodo.20810797",
+      "cited_by_count": 0,
+      "is_oa": true,
+      "oa_status": "green",
+      "oa_pdf_url": "https://zenodo.org/records/20810798/files/personalized-career-guidance-system-based-on-ai-and-skill-gap-assessment-IJERTV15IS060618.pdf",
+      "landing_url": "https://doi.org/10.5281/zenodo.20810797",
+      "abstract": "The AI-Based Career Recommendation System is an innovative digital platform developed to assist students and professionals in selecting suitable career paths based on their skills, interests, academic background, and career preferences. The system aims to simplify career guidance and improve decision-making by providing an intelligent environment where users can analyze their technical skills, explore career opportunities, receive personalized recommendations, and identify the skills required for professional growth. The platform addresses a major challenge faced by many students: lack of proper career guidance and limited awareness about industry requirements and emerging technologies. By integrating Artificial Intelligence and Machine Learning techniques into the recommendation process, the system provides a structured, transparent, and user-friendly solution that helps users make informed career decisions without confusion or uncertainty. The system is developed using React.js for the front-end interface and Supabase for the backend database, while Spring Boot is used for backend services, ensuring efficiency, scalability, and secure data storage. Each user is provided with a personalized dashboard containing customized features such as career recommendations, skill-gap analysis, learning roadmaps, quizzes, and progress tracking modules. The modern UI design, enhanced with responsive layouts and simple navigation, ensures accessibility and ease of use for all users. The system not only facilitates intelligent career prediction but also supports continuous learning and skill development through certification recommendations, practice modules, and learning resources. By improving awareness, reducing career uncertainty, and helping users align their skills with industry demands, the platform contributes significantly toward digital learning and career empowerment. This project demonstrates how Artificial Intelligence can be effectively leveraged to transform traditional career guidance systems into a more adaptive, efficient, and user-centric model."
+    },
+    {
+      "id": "https://openalex.org/W7134962475",
+      "title": "AI-Powered Career Recommendation and Skill Gap Analysis Platform",
+      "authors": [
+        "R Vasanthi",
+        "B Ishwariya",
+        "R Arthi"
+      ],
+      "year": 2026,
+      "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+      "publisher": "European Organization for Nuclear Research",
+      "doi": "https://doi.org/10.5281/zenodo.18961872",
+      "cited_by_count": 0,
+      "is_oa": true,
+      "oa_status": "green",
+      "oa_pdf_url": "https://doi.org/10.5281/zenodo.18961872",
+      "landing_url": "https://doi.org/10.5281/zenodo.18961872",
+      "abstract": "This paper proposes an AI-Powered Career Recommendation and Skill Gap Analysis Platform that helps users choose suitable career paths based on their skills, interests, personality, and educational background. The system uses Natural Language Processing for resume parsing and fuzzy matching techniques for skill comparison. It identifies skill gaps and recommends learning resources to improve employability. The platform is implemented using Python and Streamlit to provide an interactive web interface. The proposed system helps students and professionals make data-driven career decisions and align their skills with industry demands."
+    },
+    {
+      "id": "https://openalex.org/W7201842523",
+      "title": "Skill2Career: AI-Powered Career Recommendation System",
+      "authors": [
+        "Mohammad Ashfaq",
+        "Sofiya",
+        "Amena Jasra",
+        "Amena Fatima"
+      ],
+      "year": 2026,
+      "venue": "International Journal of Engineering Science and Advanced Technology",
+      "publisher": "",
+      "doi": "https://doi.org/10.64771/ijesat.2026.v26.i6.3805",
+      "cited_by_count": 0,
+      "is_oa": true,
+      "oa_status": "hybrid",
+      "oa_pdf_url": "https://www.ijesat.com/ijesat/files/v26i60256_1786092127.pdf",
+      "landing_url": "https://doi.org/10.64771/ijesat.2026.v26.i6.3805",
+      "abstract": "Selecting An Appropriate Career Is A Challenging Task For Students Because Decisions Are Often Influenced By Limited Awareness, External Opinions, Or Inadequate Professional Guidance. Traditional Career Counseling Approaches Generally Fail To Consider An Individuals Complete Skill Profile And Rarely Provide Personalized Recommendations. This Work Presents Skill2Career, An AI-driven Career Recommendation System That Analyzes User Competencies Across Multiple Professional Domains And Suggests Suitable Career Paths Using A Hybrid Recommendation Approach. The Proposed Framework Integrates A Supervised Machine Learning Classifier With Similarity-based Matching To Improve The Accuracy And Reliability Of Recommendations. In Addition To Identifying Suitable Careers, The System Evaluates Skill Gaps, Estimates Career Readiness, And Provides Personalized Learning Guidance To Help Users Strengthen Missing Competencies. A Web-based Platform Has Been Developed Using Python And Flask To Offer An Interactive Interface For Skill Assessment, Recommendation History, Career Comparison, And Report Generation. Experimental Evaluation Demonstrates That Combining Machine Learning With Similarity Analysis Produces More Meaningful And Personalized Recommendations Than Conventional Single-method Approaches. The Proposed System Serves As An Effective Career Guidance Tool That Supports Informed Decisionmaking And Encourages Continuous Skill Development For Students And Early-career Professionals. Keywords— Career Recommendation System, Artificial Intelligence, Machine Learning, Logistic Regression, Cosine Similarity, Skill Gap Analysis, Flask, Career Guidance."
+    },
+    {
+      "id": "https://openalex.org/W4415235278",
+      "title": "AI-Powered Career Recommendation System",
+      "authors": [
+        "Ashish Kumar Yadav",
+        "Shivangi Srivastava",
+        "Akash Vishwakarma",
+        "Prakhar Gupta",
+        "Karan Yadav",
+        "Viru Rajbhar"
+      ],
+      "year": 2025,
+      "venue": "INTERANTIONAL JOURNAL OF SCIENTIFIC RESEARCH IN ENGINEERING AND MANAGEMENT",
+      "publisher": "Edtech Publishers (OPC) Private Limited",
+      "doi": "https://doi.org/10.55041/ijsrem53057",
+      "cited_by_count": 4,
+      "is_oa": true,
+      "oa_status": "hybrid",
+      "oa_pdf_url": "https://ijsrem.com/download/ai-powered-career-recommendation-system/?wpdmdl=59754&refresh=68f10b0b662291760627467",
+      "landing_url": "https://doi.org/10.55041/ijsrem53057",
+      "abstract": "In today’s competitive and rapidly evolving job market, selecting an appropriate career path is increasingly challenging for students and professionals. Traditional career guidance methods, often based on static aptitude tests, human counsellors, or outdated datasets, fail to account for dynamic industry trends, emerging job roles, and skill demands. This research presents an AI-powered Career Recommendation System that leverages machine learning (ML), natural language processing (NLP), and data analytics to provide personalized and adaptive career suggestions. The system collects user information, including academic performance, technical and soft skills, interests, and work experience, and predicts suitable career domains using AI-driven classification and recommendation models. A dataset comprising thousands of job descriptions, skill mappings, and industry requirements was compiled to train supervised ML models, including Random Forest, Naive Bayes, and neural networks. NLP techniques, such as TF-IDF vectorization and word embeddings, convert unstructured skill and interest inputs into numeric feature vectors for accurate prediction. Built on a MERN (MongoDB, Express.js, React.js, Node.js) stack, the platform enables real-time interaction, personalized dashboards, and AI-assisted career counselling. Pilot experiments demonstrate that hybrid recommendation models combined with content-based filtering and ML classification improve prediction accuracy, user engagement, and satisfaction compared to conventional career guidance approaches. This research highlights the potential of AI in bridging the gap between learning and employability, providing users with data-driven insights to make informed career decisions, while also offering a scalable and secure solution for institutions and career guidance platforms. Keyword- Artificial Intelligence, Career Guidance, Machine Learning, Recommendation System, Natural Language Processing, Career Prediction, MERN Stack, Personalization"
+    },
+    {
+      "id": "https://openalex.org/W7168251507",
+      "title": "A Smart Framework for Skill Gap Analysis and Personalized Career Recommendation",
+      "authors": [
+        "Tejashwini Shettigari",
+        "Busa Sanjay",
+        "Tankari Sahith Reddy",
+        "S Sowjanya"
+      ],
+      "year": 2026,
+      "venue": "Iconic Research and Engineering Journals",
+      "publisher": "",
+      "doi": "https://doi.org/10.64388/irev10i1-1719626",
+      "cited_by_count": 0,
+      "is_oa": true,
+      "oa_status": "bronze",
+      "oa_pdf_url": "https://www.irejournals.com/formatedpaper/1719626.pdf",
+      "landing_url": "https://doi.org/10.64388/irev10i1-1719626",
+      "abstract": "The gap between academic education and industry expectations has become a significant challenge for students and job seekers. While employers often look for candidates with specific technical skills, many individuals are unsure whether their resumes properly represent the competencies required for particular job roles. Most existing resume screening tools mainly depend on keyword matching and do not provide meaningful insights about missing skills or areas that need improvement. This paper proposes a Smart Framework for Skill Gap Analysis and Personalized Career Recommendation that evaluates how well a candidate’s resume matches the requirements of a selected job role. The system extracts technical skills from an uploaded resume and compares them with predefined industry skill requirements. Based on this comparison, it calculates a match percentage and identifies the skills that are missing. In addition, the framework suggests alternative career paths that align with the candidate’s current skill set. The proposed system presents the analysis results in a clear and easy-to-understand format, helping users recognize their strengths and understand which skills need further development. By combining structured data comparison with intelligent processing, this framework aims to improve modern career guidance systems and assist individuals in making more informed career decisions."
+    },
+    {
+      "id": "https://openalex.org/W7133336630",
+      "title": "VerseAI: An AI-Based Career Recommendation System",
+      "authors": [
+        "Ashwini Wakodikar",
+        "Nilesh Buradkar",
+        "Amit Ingle"
+      ],
+      "year": 2026,
+      "venue": "International Journal of Advanced Research in Science, Communication and Technology",
+      "publisher": "Shivkrupa Publication's",
+      "doi": "https://doi.org/10.48175/ijarsct-31423",
+      "cited_by_count": 0,
+      "is_oa": true,
+      "oa_status": "diamond",
+      "oa_pdf_url": "https://doi.org/10.48175/ijarsct-31423",
+      "landing_url": "https://doi.org/10.48175/ijarsct-31423",
+      "abstract": "In today’s rapidly evolving job market, individuals often face difficulty in making informed career decisions due to the dynamic nature of industry requirements, skill gaps, and information overload. Traditional career guidance systems provide generic recommendations that fail to adapt to individual user profiles. This paper presents VerseAI, an AI-Based Career Recommendation System designed to deliver personalized career insights using artificial intelligence. The system analyzes user specific data such as skills, experience, and industry preferences to generate tailored career recommendations. VerseAI leverages modern full-stack technologies and AI-driven analysis to ensure scalability, accessibility, and efficiency. A small-scale evaluation demonstrates the effectiveness of the system in providing relevant and actionable recommendations, highlighting its potential as a decision support tool for career planning."
+    },
+    {
+      "id": "https://openalex.org/W7139982693",
+      "title": "AI-ENABLED CAREER RECOMMENDATION SYSTEM",
+      "authors": [
+        "IJERST"
+      ],
+      "year": 2026,
+      "venue": "International Journal of Engineering Research and Science & Technology",
+      "publisher": "",
+      "doi": "https://doi.org/10.5281/zenodo.19145822",
+      "cited_by_count": 0,
+      "is_oa": true,
+      "oa_status": "diamond",
+      "oa_pdf_url": "https://ijerst.org/index.php/ijerst/article/download/2005/1818",
+      "landing_url": "https://ijerst.org/index.php/ijerst/article/view/2005",
+      "abstract": "The rapid growth of digital technologies and artificial intelligence has significantly transformed the global job market, creating new career opportunities while also increasing the complexity of career decision-making for students and graduates. Traditional career guidance methods often rely on manual counselling, questionnaires, or rule-based systems, which are limited in their ability to process large datasets and provide personalized recommendations. As a result, many students struggle to identify suitable career paths that align with their skills, interests, personality traits, and academic performance. To address this challenge, an AI-enabled career recommendation system can be developed to assist individuals in making informed career decisions. This system utilizes machine learning algorithms, data analytics, and intelligent recommendation techniques to analyze user profiles and match them with appropriate career opportunities. The proposed system collects information such as academic background, skill sets, interests, personality attributes, and industry trends to generate accurate and personalized career suggestions. By leveraging artificial intelligence, the system can continuously learn from new data, improve prediction accuracy, and adapt to evolving job market requirements. Furthermore, the integration of data-driven decision-making enables students to explore multiple career paths, understand required skills, and plan their professional development effectively. The AI-enabled approach not only enhances career guidance efficiency but also reduces dependency on manual counselling processes. Ultimately, this system aims to bridge the gap between students’ capabilities and industry demands by providing intelligent, scalable, and reliable career recommendations that support better career planning and long-term professional success."
+    },
+    {
+      "id": "https://openalex.org/W7223407002",
+      "title": "AI Career Copilot: A Personalized Career Guidance and Skill Gap Analysis System",
+      "authors": [
+        "Bhosale Sayali Rajendra Agarwal Janhavi Rupesh",
+        "Chougule Samiksha Hanmant Bodake Samruddhi Sunil",
+        "Gaikwad Purva Santosh"
+      ],
+      "year": 2026,
+      "venue": "International Journal of Advanced Research in Science, Communication and Technology",
+      "publisher": "Shivkrupa Publication's",
+      "doi": "https://doi.org/10.48175/ijarsct-40124",
+      "cited_by_count": 0,
+      "is_oa": true,
+      "oa_status": "diamond",
+      "oa_pdf_url": "https://doi.org/10.48175/ijarsct-40124",
+      "landing_url": "https://doi.org/10.48175/ijarsct-40124",
+      "abstract": "In today’s competitive job market, students and fresh graduates often face difficulties in selecting a suitable career and understanding the skills required to achieve their career goals. Many students are aware of job roles such as Software Developer, Data Analyst, Business Analyst, or Cybersecurity Engineer but are uncertain about the skills they currently possess, the skills they are missing, the correct learning sequence, and how to prepare for interviews. Existing career guidance platforms generally provide separate services such as job recommendations, learning resources, resume analysis, or interview preparation. This requires users to depend on multiple platforms and manually identify the gap between their current abilities and their desired career. The proposed project, “AI-Powered Career Guidance and Skill Gap Analysis System,” aims to provide an integrated solution to this problem through a web-based application developed using Python. The system allows users to either upload or paste their resume or directly enter their desired career goal, such as “I want to become a Software Developer.” The application uses Artificial Intelligence and Natural Language Processing (NLP) techniques to analyze the user's information and identify relevant technical skills, educational qualifications, projects, and other career-related information. The system compares the skills identified from the user's resume with the skills required for the selected career role.."
+    }
+  ],
+  "oa_labor_ml": [
+    {
+      "id": "https://openalex.org/W3199029563",
+      "title": "Evaluation of Profession Predictions for Today and the Future with Machine Learning Methods : Emperical Evidence From Turkey",
+      "authors": [
+        "Ebru KARAAHMETOĞLU",
+        "Süleyman Ersöz",
+        "Ahmet Kürşad Türker",
+        "Volkan Ateş",
+        "Ali Fırat İnal"
+      ],
+      "year": 2023,
+      "venue": "Journal of Polytechnic",
+      "publisher": "",
+      "doi": "https://doi.org/10.2339/politeknik.985534",
+      "cited_by_count": 11,
+      "is_oa": true,
+      "oa_status": "diamond",
+      "oa_pdf_url": "https://dergipark.org.tr/en/download/article-file/1935566",
+      "landing_url": "https://doi.org/10.2339/politeknik.985534",
+      "abstract": "For the purpose of evaluating present and future trends of professions within the labor market, text mining approach could be an alternative to more traditional approaches such as employer surveys. Specifically, machine learning algorithms are used for making accurate predictions about the future directions of the professions which consequently will influence professional development of labour force. The aim of this study is to investigate the professions of the future and current in Turkey by the application of supervised learning algorithms and clustering methods to various Turkish data including documents belonging to Turkey's institutions. In this study, the popular professions were predicted with an accuracy rate between ≅0.81 and ≅0.93 thorough various machine learning algorithms. It was discovered that methodologically perceptron and stochastic gradient descent algorithms demonstrated superiority over other algorithms thanks to their intelligence functions. Furthermore, the analysis of current professions in Turkey revealed that the class of \"Professional occupations\", \"Managers\" and \"Technicians and assistant professional members\" were popular, and according to the analysis of the future, information technology-based occupations will be important. Although limited Turkish data sources for the analysis of future, results with an accuracy of nearly 1 were produced."
+    },
+    {
+      "id": "https://openalex.org/W7164296278",
+      "title": "Replication Data and Code for “Demographic Pressure, Labour Structure and Unemployment in Africa and Europe: A Comparative Machine Learning Study”",
+      "authors": [
+        "Spencer Dawson-Amoah",
+        "Orleans Ekow de-Graft"
+      ],
+      "year": 2026,
+      "venue": "Mendeley Data",
+      "publisher": "",
+      "doi": "https://doi.org/10.17632/dwsn6d48mv",
+      "cited_by_count": 0,
+      "is_oa": true,
+      "oa_status": "green",
+      "oa_pdf_url": "https://doi.org/10.17632/dwsn6d48mv",
+      "landing_url": "https://doi.org/10.17632/dwsn6d48mv",
+      "abstract": "This dataset supports the study titled “Demographic Pressure, Labour Structure and Unemployment in Africa and Europe: A Comparative Machine Learning Study.” The study examines how demographic pressure, labour structure, macroeconomic performance, education, and urbanization predict unemployment across African and European economies. The repository contains the processed analytical dataset and Python code used for the empirical analysis. The data cover Africa and Europe from 1985 to 2024, producing 4,120 country-year observations. The target variable is total unemployment as a percentage of the total labour force, based on the modelled International Labour Organization estimate. The modelling predictors include age dependency ratio, old-age dependency ratio, young-age dependency ratio, population ages 0 to 14, population ages 15 to 64, population ages 65 and above, employment in agriculture, employment in industry, employment in services, GDP growth, tertiary school enrolment, and urban population share. Continent, subregion, income level, and lending type are retained as categorical features in the modelling workflow. The accompanying Python notebook reproduces the full analysis. It loads the topic-specific Excel dataset, generates descriptive statistics, checks missingness, produces a correlation heatmap, and plots unemployment trends by continent or subregion. It then estimates Random Forest, Extra Trees, and Gradient Boosting regression models. Model performance is assessed using mean absolute error, root mean squared error, and R-squared. The notebook also generates permutation feature importance, prediction diagnostics, principal component analysis, MiniBatch K-means clustering, two-dimensional PCA cluster maps, three-dimensional PCA visualization, and cluster profile tables. The files are shared to support transparency, replication, and further research on unemployment, demographic pressure, labour-market structure, education, urbanization, and machine learning applications in comparative development research."
+    },
+    {
+      "id": "https://openalex.org/W7217931541",
+      "title": "Market Trend Prediction of Digital Economy Based on Machine Learning Algorithm",
+      "authors": [
+        "Chengxia Li"
+      ],
+      "year": 2025,
+      "venue": "Water and irrigation review",
+      "publisher": "",
+      "doi": "",
+      "cited_by_count": 0,
+      "is_oa": true,
+      "oa_status": "bronze",
+      "oa_pdf_url": "https://intwater.com/index.php/journal/article/download/183/137",
+      "landing_url": "https://intwater.com/index.php/journal/article/view/183",
+      "abstract": "The focus of digitization on helping enterprises, organisations, and governments accomplish their sustainability goals is a defining feature of the contemporary economic landscape. Machine Learning has recently been included into company models and plans along with the use of the newest technology, which has allowed the environment for business in the digital economy will get even better. The digital economy is extensively covered, extremely innovative, and highly porous. It serves as both a fresh hub for economic growth and a pivot for modernising and changing established sectors. The digital economy has the power to provide new employment opportunities, increase consumer demand, and boost investment activity. It is a crucial component in building a contemporary economic structure. Based on data pertaining to the raise of the digital economy in Zhejiang Province, China, between 2014 and 2023, this study finds that taking two samples—the bare minimum needed for node splitting—gets the best results. The research data is then analysed to create a Multi Linear based Random Forest Regression Algorithm (ML-RFR), where training data comprises 70% and testing data has 30%. The study concluded that rather than heedlessly following economic trends, the expansion of the digital economy necessitates raising the standard of the sector's digital economy, extending its level of development, and optimising its development model."
+    },
+    {
+      "id": "https://openalex.org/W3159310484",
+      "title": "A Comprehensive Review of Crop Yield Prediction Using Machine Learning Approaches With Special Emphasis on Palm Oil Yield Prediction",
+      "authors": [
+        "Mamunur Rashid",
+        "Bifta Sama Bari",
+        "Yusri Yusup",
+        "Mohamad Anuar Kamaruddin",
+        "Nuzhat Khan"
+      ],
+      "year": 2021,
+      "venue": "IEEE Access",
+      "publisher": "Institute of Electrical and Electronics Engineers",
+      "doi": "https://doi.org/10.1109/access.2021.3075159",
+      "cited_by_count": 504,
+      "is_oa": true,
+      "oa_status": "gold",
+      "oa_pdf_url": "https://ieeexplore.ieee.org/ielx7/6287639/9312710/09410627.pdf",
+      "landing_url": "https://doi.org/10.1109/access.2021.3075159",
+      "abstract": "An early and reliable estimation of crop yield is essential in quantitative and financial evaluation at the field level for determining strategic plans in agricultural commodities for import-export policies and doubling farmer’s incomes. Crop yield predictions are carried out to estimate higher crop yield through the use of machine learning algorithms which are one of the challenging issues in the agricultural sector. Due to this developing significance of crop yield prediction, this article provides an exhaustive review on the use of machine learning algorithms to predict crop yield with special emphasis on palm oil yield prediction. Initially, the current status of palm oil yield around the world is presented, along with a brief discussion on the overview of widely used features and prediction algorithms. Then, the critical evaluation of the state-of-the-art machine learning-based crop yield prediction, machine learning application in the palm oil industry and comparative analysis of related studies are presented. Consequently, a detailed study of the advantages and difficulties related to machine learning-based crop yield prediction and proper identification of current and future challenges to the agricultural industry is presented. The potential solutions are additionally prescribed in order to alleviate existing problems in crop yield prediction. Since one of the major objectives of this study is to explore the future perspectives of machine learning-based palm oil yield prediction, the areas including application of remote sensing, plant’s growth and disease recognition, mapping and tree counting, optimum features and algorithms have been broadly discussed. Finally, a prospective architecture of machine learning-based palm oil yield prediction has been proposed based on the critical evaluation of existing related studies. This technology will fulfill its promise by performing new research challenges in the analysis of crop yield prediction and the development of an extremely effective model for the prediction of palm oil yields with the most minimal computational difficulty."
+    },
+    {
+      "id": "https://openalex.org/W3086242700",
+      "title": "Cost estimation and prediction in construction projects: a systematic review on machine learning techniques",
+      "authors": [
+        "Sanaz Tayefeh Hashemi",
+        "Omid Mahdi Ebadati E.",
+        "Harleen Kaur"
+      ],
+      "year": 2020,
+      "venue": "SN Applied Sciences",
+      "publisher": "Springer Nature",
+      "doi": "https://doi.org/10.1007/s42452-020-03497-1",
+      "cited_by_count": 329,
+      "is_oa": true,
+      "oa_status": "bronze",
+      "oa_pdf_url": "https://link.springer.com/content/pdf/10.1007/s42452-020-03497-1.pdf",
+      "landing_url": "https://doi.org/10.1007/s42452-020-03497-1",
+      "abstract": ""
+    },
+    {
+      "id": "https://openalex.org/W3169127042",
+      "title": "Machine Learning for Price Prediction for Agricultural Products",
+      "authors": [
+        "Sussy Bayona-Oré",
+        "Rino Cerna",
+        "Eduardo Tirado Hinojoza"
+      ],
+      "year": 2021,
+      "venue": "WSEAS TRANSACTIONS ON BUSINESS AND ECONOMICS",
+      "publisher": "World Scientific and Engineering Academy and Society",
+      "doi": "https://doi.org/10.37394/23207.2021.18.92",
+      "cited_by_count": 73,
+      "is_oa": true,
+      "oa_status": "diamond",
+      "oa_pdf_url": "https://doi.org/10.37394/23207.2021.18.92",
+      "landing_url": "https://doi.org/10.37394/23207.2021.18.92",
+      "abstract": "Family farms play a role in economic development. Limited in terms of land, water and capital resources, family farming is essentially characterized by its use of family labour. Family farms must choose which agricultural products to produce; however, they do not have the necessary tools for optimizing their decisions. Knowing which products will have the best prices at harvest is important to farmers. At this point, machine learning technology has been used to solve classification and prediction problems, such as price prediction. This work aims to review the literature in this area related to price prediction for agricultural products and seeks to identify the research paradigms employed, the type of research used, the most commonly used algorithms and techniques for evaluation, and the agricultural products used in these predictions. The results show that the mostly commonly used research paradigm is positivism, the research is quantitative and longitudinal in nature and neural networks are the most commonly used algorithms."
+    },
+    {
+      "id": "https://openalex.org/W4360985183",
+      "title": "Stock market prediction based on machine learning and social sentiment analysis",
+      "authors": [
+        "Noor Zaman",
+        "Mustansar Ali Ghazanfar",
+        "Madiha Anwar",
+        "Sin Wee Lee",
+        "Nadeem Qazi",
+        "Amin Karimi",
+        "Ali Javed"
+      ],
+      "year": 2023,
+      "venue": "TechRxiv",
+      "publisher": "",
+      "doi": "https://doi.org/10.36227/techrxiv.22315069",
+      "cited_by_count": 21,
+      "is_oa": true,
+      "oa_status": "green",
+      "oa_pdf_url": "https://www.techrxiv.org/doi/pdf/10.36227/techrxiv.22315069.v1",
+      "landing_url": "http://dx.doi.org/10.36227/techrxiv.22315069",
+      "abstract": "Precise stock market prediction is crucial for investors, but the volatility of the stock market is influenced by multiple factors such as public sentiments, business news, and related product volatility. While several algorithms have been proposed to predict the stock exchange index based on historical data, they are not ideal as external factors play a critical role in market volatility. To address this issue, we proposed a machine learning model that incorporates historical data with external factors such as social media sentiments, oil and gold trends, and financial news data to enhance prediction accuracy. Our study used HPQ, IBM, ORCL, and MSFT stock market datasets to validate the effectiveness of the proposed model, including an analysis of the impact of Covid19 on companies. Our experimental results showed the highest accuracy of 87.2% using oil and sentiment datasets. Additionally, we identified that social media significantly affects IBM stocks, and the GBM (Gradient Boosting Classifier) classifier produced consistent results."
+    },
+    {
+      "id": "https://openalex.org/W4405722029",
+      "title": "Analysis of the Impact of Machine Learning Research Methods on Labour Market Research—An Example from CNKI",
+      "authors": [
+        "Zhou Ziheng"
+      ],
+      "year": 2024,
+      "venue": "Journal of Artificial Intelligence Practice",
+      "publisher": "Clausius Scientific Press, Inc.",
+      "doi": "https://doi.org/10.23977/jaip.2024.070410",
+      "cited_by_count": 0,
+      "is_oa": true,
+      "oa_status": "diamond",
+      "oa_pdf_url": "https://www.clausiuspress.com/assets/default/article/2024/12/23/article_1734968186.pdf",
+      "landing_url": "https://doi.org/10.23977/jaip.2024.070410",
+      "abstract": "In the current field of labour market research, with the rapid development of artificial intelligence technology, the application of machine learning methods is increasing, which has a significant impact on labour market analysis. This paper firstly analyzes the number of times machine learning methods are used in labour market research at the present stage, and compares machine learning methods with traditional econometric."
+    },
+    {
+      "id": "https://openalex.org/W3042029410",
+      "title": "Efficient Stock-Market Prediction Using Ensemble Support Vector Machine",
+      "authors": [
+        "Isaac Kofi Nti",
+        "Adebayo Felix Adekoya",
+        "Benjamin Asubam Weyori"
+      ],
+      "year": 2020,
+      "venue": "Open Computer Science",
+      "publisher": "De Gruyter",
+      "doi": "https://doi.org/10.1515/comp-2020-0199",
+      "cited_by_count": 110,
+      "is_oa": true,
+      "oa_status": "gold",
+      "oa_pdf_url": "https://www.degruyter.com/document/doi/10.1515/comp-2020-0199/pdf",
+      "landing_url": "https://doi.org/10.1515/comp-2020-0199",
+      "abstract": "Predicting stock-price remains an important subject of discussion among financial analysts and researchers. However, the advancement in technologies such as artificial intelligence and machine learning techniques has paved the way for better and accurate prediction of stock-price in recent years. Of late, Support Vector Machines (SVM) have earned popularity among Machine Learning (ML) algorithms used for predicting stock price. However, a high percentage of studies in algorithmic investments based on SVM overlooked the overfitting nature of SVM when the input dataset is of high-noise and high-dimension. Therefore, this study proposes a novel homogeneous ensemble classifier called GASVM based on support vector machine enhanced with Genetic Algorithm (GA) for feature-selection and SVM kernel parameter optimisation for predicting the stock market. The GA was introduced in this study to achieve a simultaneous optimal of the diverse design factors of the SVM. Experiments carried out with over eleven (11) years’ stock data from the Ghana Stock Exchange (GSE) yielded compelling results. The outcome shows that the proposed model (named GASVM) outperformed other classical ML algorithms (Decision Tree (DT), Random Forest (RF) and Neural Network (NN)) in predicting a 10-day-ahead stock price movement. The proposed (GASVM) showed a better prediction accuracy of 93.7% compared with 82.3% (RF), 75.3% (DT), and 80.1% (NN). It can, therefore, be deduced from the fallouts that the proposed (GASVM) technique puts-up a practical approach feature-selection and parameter optimisation of the different design features of the SVM and thus remove the need for the labour-intensive parameter optimisation."
+    },
+    {
+      "id": "https://openalex.org/W4392659925",
+      "title": "Machine learning and deep learning in project analytics: methods, applications and research trends",
+      "authors": [
+        "Shahadat Uddin",
+        "Sirui Yan",
+        "Haohui Lu"
+      ],
+      "year": 2024,
+      "venue": "Production Planning & Control",
+      "publisher": "Taylor & Francis",
+      "doi": "https://doi.org/10.1080/09537287.2024.2320790",
+      "cited_by_count": 52,
+      "is_oa": true,
+      "oa_status": "hybrid",
+      "oa_pdf_url": "https://www.tandfonline.com/doi/pdf/10.1080/09537287.2024.2320790?needAccess=true",
+      "landing_url": "https://doi.org/10.1080/09537287.2024.2320790",
+      "abstract": "Project analytics refers to applying analytical techniques and methods to past and present data to gain insights into how the underlying project is performing. Machine learning (ML) and Deep learning (DL) have acquired extensive usage in various disciplines due to their analytical strength and the availability of high-speed computational devices. This article comprehensively surveys commonly used ML and DL algorithms for addressing project-related research problems. This study used author-selected keywords from article metadata to construct, analyse and visualise keyword co-occurrence networks to explore research trends. It has several notable observations: (a) Support vector machine and Random forest are the most used ML algorithms in project analytics; (b) although Artificial neural network remains a frequently used DL algorithm, its project-related applications have recently experienced a substantial decrease; (c) genetic algorithm and Fuzzy logic are the other advanced analytical methods frequently coined with ML and DL algorithms for addressing project-related problems; (d) there is a sharp increase of ML and DL applications in various project contexts; and (e) researchers used ML and DL algorithms for studying cost and time performance in construction and software project contexts. This article details these observations further and discusses their novelty and implications for research and practice."
+    },
+    {
+      "id": "https://openalex.org/W4313497973",
+      "title": "Machine learning for prediction of emergent economy dynamics",
+      "authors": [
+        "Арнольд Юхимович Ків",
+        "Володимир Миколайович Соловйов",
+        "Serhiy O. Semerikov",
+        "Hanna B. Danylchuk",
+        "Liubov O. Kibalnyk",
+        "Andriy V. Matviychuk",
+        "Андрій Миколайович Стрюк",
+        "Ганна Борисівна Данильчук",
+        "Л.О. Кібальник",
+        "Андрій Вікторович Матвійчук"
+      ],
+      "year": 2021,
+      "venue": "",
+      "publisher": "",
+      "doi": "https://doi.org/10.31812/123456789/6973",
+      "cited_by_count": 8,
+      "is_oa": true,
+      "oa_status": "gold",
+      "oa_pdf_url": "https://ceur-ws.org/Vol-3048/paper00.pdf",
+      "landing_url": "http://dx.doi.org/10.31812/123456789/6973",
+      "abstract": "This is an introductory text to a collection of selected papers and revised from the M3E2 2021: 9th International Conference on Monitoring, Modeling & Management of Emergent Economy, which held in Odessa National University of Economics, Odessa, Ukraine, on the May 26-28, 2021. It consists of introduction, conference review and some observations about the event and its future."
+    },
+    {
+      "id": "https://openalex.org/W3184114351",
+      "title": "Machine Learning Tools for Long-Term Type 2 Diabetes Risk Prediction",
+      "authors": [
+        "Nikos Fazakis",
+        "Otilia Kocsis",
+        "Elias Dritsas",
+        "Sotiris Alexiou",
+        "Nikos Dimitris Fakotakis",
+        "Konstantinos Moustakas"
+      ],
+      "year": 2021,
+      "venue": "IEEE Access",
+      "publisher": "Institute of Electrical and Electronics Engineers",
+      "doi": "https://doi.org/10.1109/access.2021.3098691",
+      "cited_by_count": 217,
+      "is_oa": true,
+      "oa_status": "gold",
+      "oa_pdf_url": "https://ieeexplore.ieee.org/ielx7/6287639/9312710/09491154.pdf",
+      "landing_url": "https://doi.org/10.1109/access.2021.3098691",
+      "abstract": "A steady rise has been observed in the percentage of elderly people who want and are still able to contribute to society. Therefore, early retirement or exit from the labour market, due to health-related issues, poses a significant problem. Nowadays, thanks to technological advances and various data from different populations, the risk factors investigation and health issues screening are moving towards automation. In the context of this work, a worker-centric, IoT enabled unobtrusive users health, well-being and functional ability monitoring framework, empowered with AI tools, is proposed. Diabetes is a high-prevalence chronic condition with harmful consequences for the quality of life and high mortality rate for people worldwide, in both developed and developing countries. Hence, its severe impact on humans' life, e.g., personal, social, working, can be considerably reduced if early detection is possible, but most research works in this field fail to provide a more personalized approach both in the modeling and prediction process. In this direction, our designed system concerns diabetes risk prediction in which specific components of the Knowledge Discovery in Database (KDD) process are applied, evaluated and incorporated. Specifically, dataset creation, features selection and classification, using different Supervised Machine Learning (ML) models are considered. The ensemble WeightedVotingLRRFs ML model is proposed to improve the prediction of diabetes, scoring an Area Under the ROC Curve (AUC) of 0.884. Concerning the weighted voting, the optimal weights are estimated by their corresponding Sensitivity and AUC of the ML model based on a bi-objective genetic algorithm. Also, a comparative study is presented among the Finnish Diabetes Risk Score (FINDRISC) and Leicester risk score systems and several ML models, using inductive and transductive learning. The experiments were conducted using data extracted from the English Longitudinal Study of Ageing (ELSA) database."
+    },
+    {
+      "id": "https://openalex.org/W4389148783",
+      "title": "Multi-generational labour markets: Data-driven discovery of multi-perspective system parameters using machine learning",
+      "authors": [
+        "Abeer Abdullah Alaql",
+        "Fahad Abdullah Alqurashi",
+        "Rashid Mehmood"
+      ],
+      "year": 2023,
+      "venue": "Science Progress",
+      "publisher": "SAGE Publishing",
+      "doi": "https://doi.org/10.1177/00368504231213788",
+      "cited_by_count": 33,
+      "is_oa": true,
+      "oa_status": "gold",
+      "oa_pdf_url": "https://doi.org/10.1177/00368504231213788",
+      "landing_url": "https://doi.org/10.1177/00368504231213788",
+      "abstract": "The impact of aggressive capitalist approaches on social, economic and planet sustainability is significant. Economic issues such as inflation, energy costs, taxes and interest rates persist and are further exacerbated by global events such as wars, pandemics and environmental disasters. A sustained history of financial crises exposes weaknesses in modern economies. The Great Attrition, with many quitting jobs, adds to concerns. The diversity of the workforce poses new challenges. Transformative approaches are essential to safeguard societies, economies and the planet. In this work, we use big data and machine learning methods to discover multi-perspective parameters for multi-generational labour markets. The parameters for the academic perspective are discovered using 35,000 article abstracts from the Web of Science for the period 1958-2022 and for the professionals' perspective using 57,000 LinkedIn posts from 2022. We discover a total of 28 parameters and categorized them into five macro-parameters, Learning & Skills, Employment Sectors, Consumer Industries, Learning & Employment Issues and Generations-specific Issues. A complete machine learning software tool is developed for data-driven parameter discovery. A variety of quantitative and visualization methods are applied and multiple taxonomies are extracted to explore multi-generational labour markets. A knowledge structure and literature review of multi-generational labour markets using over 100 research articles is provided. It is expected that this work will enhance the theory and practice of artificial intelligence-based methods for knowledge discovery and system parameter discovery to develop autonomous capabilities and systems and promote novel approaches to labour economics and markets, leading to the development of sustainable societies and economies."
+    },
+    {
+      "id": "https://openalex.org/W4206032185",
+      "title": "Prediction of Sulfur Content in Copra Using Machine Learning Algorithm",
+      "authors": [
+        "A. Stephen Sagayaraj",
+        "T. Kalavathi Devi",
+        "S. Umadevi"
+      ],
+      "year": 2021,
+      "venue": "Applied Artificial Intelligence",
+      "publisher": "Taylor & Francis",
+      "doi": "https://doi.org/10.1080/08839514.2021.1997214",
+      "cited_by_count": 13,
+      "is_oa": true,
+      "oa_status": "bronze",
+      "oa_pdf_url": "https://www.tandfonline.com/doi/pdf/10.1080/08839514.2021.1997214?needAccess=true",
+      "landing_url": "https://doi.org/10.1080/08839514.2021.1997214",
+      "abstract": "Coconut copra is the white stout inside a coconut. Besides coconut oil, coconut copra has become a trendy snack and ingredient in cooking, owing to its numerous health merits. A good quality coconut without any infections is maintained by the farmers by employing the procedure of sulfur fumigation over the coconuts. The usage of sulfur is poisonous, and the pollution caused by burning of sulfur is toxic. This sulfur addition creates breathing, skin problems for the consumers. The proposed method is intended to make sure the availability of good quality coconut in the market by assessing the quality of each individual sample going into the production line. The sulfur content in the copra is predicted by the feed-forward machine learning technique. The features of dissimilar kinds of copra are examined and are used to train the machine model. Simulation of the proposed work is carried with MATLAB. From the validation and testing, it is found that 70% of the samples are trained; among them; 15% are validated and 15% are tested. Results indicate that 96.5% accuracy is obtained from the validation."
+    },
+    {
+      "id": "https://openalex.org/W7196959788",
+      "title": "Machine Learning Framework for Early Detection of Regional Micro-Inflation Clusters in the United States",
+      "authors": [
+        "Mia Evenly"
+      ],
+      "year": 2026,
+      "venue": "SSRN Electronic Journal",
+      "publisher": "RELX Group (Netherlands)",
+      "doi": "https://doi.org/10.2139/ssrn.7197718",
+      "cited_by_count": 0,
+      "is_oa": true,
+      "oa_status": "green",
+      "oa_pdf_url": "https://papers.ssrn.com/sol3/Delivery.cfm/7197718.pdf?abstractid=7197718&mirid=1",
+      "landing_url": "https://doi.org/10.2139/ssrn.7197718",
+      "abstract": ""
+    }
+  ]
+}

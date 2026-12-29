@@ -1,0 +1,30 @@
+# Verified mutually compatible core dependencies (Python 3.11+ / tested on Python 3.14.3)
+fastapi==0.170.1
+uvicorn[standard]==0.58.0
+pydantic==2.14.4
+pydantic-settings==2.16.4
+sqlalchemy==2.1.10
+alembic==1.20.1
+python-multipart==0.0.37
+jinja2==3.1.6
+httpx==0.29.0
+pandas==3.1.2
+numpy==2.6.0
+scipy==1.18.1
+scikit-learn==1.10.0
+xgboost==3.5.0
+statsmodels==0.15.0
+joblib==1.6.0
+openpyxl==3.1.5
+PyJWT==2.15.1
+bcrypt==5.1.0
+email-validator==2.4.0
+python-dotenv==1.2.5
+
+# Optional PostgreSQL driver (uncomment when connecting to PostgreSQL)
+# psycopg[binary]>=3.2.0
+
+# Optional advanced ML/NLP extras (not required for core platform)
+# prophet>=1.1.5
+# spacy>=3.7.0
+# sentence-transformers>=3.0.0

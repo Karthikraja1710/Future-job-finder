@@ -1,0 +1,113 @@
+{% extends "layouts/base.html" %}
+{% block content %}
+<div class="space-y-6">
+  <div class="surface-card p-6">
+    <h2 class="font-bold text-lg mb-1">Personalized Career Assessment</h2>
+    <p class="text-xs mb-5" style="color: var(--text-muted);">
+      Uses explainable heuristic weights (40% skill / 20% interest / 20% outlook / 10% experience / 10% location). Never uses protected characteristics. Scores are compatibility guides, not hiring probabilities.
+    </p>
+
+    <form id="rec-form" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="md:col-span-2">
+        <label class="block text-xs font-semibold mb-1" style="color: var(--text-muted);">Existing Skills (comma-separated)</label>
+        <input id="rec-skills" type="text" class="input-field w-full" value="Python, SQL, Pandas, Statistics, Git" placeholder="e.g., Python, SQL, Machine Learning, React, Docker" required />
+      </div>
+      <div>
+        <label class="block text-xs font-semibold mb-1" style="color: var(--text-muted);">Interests (comma-separated)</label>
+        <input id="rec-interests" type="text" class="input-field w-full" value="ai, data, analytics" placeholder="e.g., ai, cloud, energy, finance, healthcare" />
+      </div>
+      <div>
+        <label class="block text-xs font-semibold mb-1" style="color: var(--text-muted);">Education Level</label>
+        <select id="rec-edu" class="input-field w-full">
+          <option>Bachelor's Degree</option>
+          <option>Master's Degree</option>
+          <option>Diploma / Certificate</option>
+          <option>High School</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-xs font-semibold mb-1" style="color: var(--text-muted);">Experience Level</label>
+        <select id="rec-exp" class="input-field w-full">
+          <option value="entry" selected>Entry / Student</option>
+          <option value="mid">Mid-Level</option>
+          <option value="senior">Senior</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-xs font-semibold mb-1" style="color: var(--text-muted);">Preferred Location</label>
+        <input id="rec-loc" type="text" class="input-field w-full" value="India" placeholder="India, Karnataka, USA..." />
+      </div>
+      <div class="md:col-span-2 flex justify-end pt-2">
+        <button type="submit" class="btn-primary px-6 py-2.5"><i data-lucide="sparkles" class="w-4 h-4"></i> Generate Recommendations</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="rec-disclosure" class="hidden surface-card p-4 border-l-4 text-xs" style="border-left-color: var(--amber); color: var(--text-secondary);"></div>
+  <div id="rec-results" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.getElementById("rec-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const payload = {
+    skills: document.getElementById("rec-skills").value.split(",").map(s => s.trim()).filter(Boolean),
+    interests: document.getElementById("rec-interests").value.split(",").map(s => s.trim()).filter(Boolean),
+    education_level: document.getElementById("rec-edu").value,
+    experience_level: document.getElementById("rec-exp").value,
+    preferred_location: document.getElementById("rec-loc").value.trim(),
+    top_k: 6,
+  };
+  const data = await AppUI.apiPost("/api/v1/recommendations", payload);
+
+  const disc = document.getElementById("rec-disclosure");
+  disc.classList.remove("hidden");
+  disc.textContent = data.outlook_disclosure;
+
+  document.getElementById("rec-results").innerHTML = data.results.map((r, idx) => `
+    <div class="surface-card p-5 space-y-3">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span class="text-[11px] font-bold uppercase" style="color: var(--accent);">Rank #${idx + 1}</span>
+          <h3 class="text-base font-bold">${AppUI.escapeHtml(r.title)}</h3>
+          <div class="text-xs" style="color: var(--text-muted);">${AppUI.escapeHtml(r.industry_name || "")} · ${AppUI.escapeHtml(r.experience_level)}</div>
+        </div>
+        <div class="text-right shrink-0">
+          <div class="text-2xl font-extrabold" style="color: var(--accent);">${r.compatibility_score}%</div>
+          <div class="text-[10px]" style="color: var(--text-muted);">Compatibility</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-5 gap-1.5 text-center text-[10px]">
+        ${Object.entries(r.component_scores).map(([k, v]) => `
+          <div class="p-1.5 rounded-lg" style="background: var(--bg-subtle);">
+            <div class="capitalize" style="color: var(--text-muted);">${k}</div>
+            <div class="font-bold">${v}%</div>
+          </div>
+        `).join("")}
+      </div>
+
+      <div class="text-xs space-y-1.5">
+        <div><span class="font-semibold" style="color: var(--emerald);">Matched:</span> ${r.matched_skills.length ? r.matched_skills.map(s => `<span class="badge badge-growing mr-1 mb-1">${AppUI.escapeHtml(s)}</span>`).join("") : "None"}</div>
+        <div><span class="font-semibold" style="color: var(--amber);">Missing Skills:</span> ${r.missing_skills.length ? r.missing_skills.map(s => `<span class="badge badge-warning mr-1 mb-1">${AppUI.escapeHtml(s)}</span>`).join("") : "Complete match!"}</div>
+      </div>
+
+      <div class="p-3 rounded-xl text-xs" style="background: var(--bg-subtle);">
+        <div class="font-semibold mb-1">Outlook: ${AppUI.escapeHtml(r.employment_outlook.label)} ${r.employment_outlook.is_synthetic ? '<span class="badge badge-synthetic ml-1">Synth</span>' : ''}</div>
+        <p style="color: var(--text-secondary);">${AppUI.escapeHtml(r.explanation)}</p>
+      </div>
+
+      ${r.learning_roadmap.length ? `
+        <div class="text-xs">
+          <div class="font-semibold mb-1">Recommended Learning Roadmap:</div>
+          <ul class="space-y-1 pl-4 list-disc" style="color: var(--text-secondary);">
+            ${r.learning_roadmap.slice(0, 4).map(step => `<li><strong>${AppUI.escapeHtml(step.skill)}</strong> (${step.priority}): ${AppUI.escapeHtml(step.action)}</li>`).join("")}
+          </ul>
+        </div>` : ""}
+    </div>
+  `).join("");
+});
+</script>
+{% endblock %}

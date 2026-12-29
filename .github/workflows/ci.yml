@@ -1,0 +1,54 @@
+name: CI Pipeline
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: ci_user
+          POSTGRES_PASSWORD: ci_password
+          POSTGRES_DB: employment_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          pip install --upgrade pip
+          pip install -r requirements-dev.txt
+          pip install "psycopg[binary]>=3.2.0"
+
+      - name: Ruff lint check
+        run: ruff check app data_pipeline ml chatbot scripts tests
+
+      - name: Verify Alembic migrations on PostgreSQL
+        env:
+          DATABASE_URL: postgresql+psycopg://ci_user:ci_password@localhost:5432/employment_ci
+        run: alembic upgrade head
+
+      - name: Run Pytest suite
+        env:
+          APP_ENV: test
+          DATABASE_URL: sqlite:///./data/test_ci.db
+        run: pytest --cov=app --cov=data_pipeline --cov=ml --cov=chatbot --cov-report=term-missing

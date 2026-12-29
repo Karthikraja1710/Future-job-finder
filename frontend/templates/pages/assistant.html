@@ -1,0 +1,125 @@
+{% extends "layouts/base.html" %}
+{% block content %}
+<div class="grid grid-cols-1 lg:grid-cols-4 gap-5 h-[calc(100vh-11rem)] min-h-[540px]">
+  <!-- Suggested Questions -->
+  <div class="surface-card p-4 flex flex-col gap-3 overflow-y-auto">
+    <div>
+      <h2 class="font-bold text-sm">Evidence-Grounded Assistant</h2>
+      <p class="text-[11px] mt-0.5" style="color: var(--text-muted);">
+        Retrieves actual database observations, forecasts, and model metrics. Provider: <strong>{{ llm_provider }}</strong> (auto-fallbacks offline).
+      </p>
+    </div>
+    <div class="text-[10px] font-semibold uppercase tracking-wider pt-2" style="color: var(--text-muted);">Suggested Questions</div>
+    <div id="suggested-prompts" class="space-y-2">
+      {% for q in [
+        "Which jobs may grow most according to stored forecasts?",
+        "Which industries are emerging or growing?",
+        "Which industries are showing signs of slowing or turning points?",
+        "What skills should I learn for a data science career?",
+        "How do unemployment trends differ between India and the USA?",
+        "What is the confidence interval and model accuracy?",
+        "Which datasets and licenses support this platform?"
+      ] %}
+      <button type="button" class="w-full text-left text-xs p-2.5 rounded-xl border hover:border-indigo-500 transition-colors suggested-q" style="background: var(--bg-subtle); border-color: var(--border);">{{ q }}</button>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- Chat Pane -->
+  <div class="surface-card lg:col-span-3 flex flex-col overflow-hidden">
+    <div id="chat-messages" class="flex-1 overflow-y-auto p-5 space-y-4">
+      <div class="max-w-2xl p-4 rounded-2xl text-sm" style="background: var(--bg-subtle);">
+        <strong>Welcome!</strong> Ask about occupation forecasts, industry growth regimes, turning points, skill demand, India vs. global comparisons, or dataset sources. Every answer cites retrieved evidence and discloses uncertainty.
+      </div>
+    </div>
+
+    <form id="chat-form" class="p-4 border-t flex gap-2" style="border-color: var(--border);">
+      <input id="chat-input" type="text" class="input-field flex-1" placeholder="Ask an evidence-based question..." required />
+      <button id="chat-send-btn" type="submit" class="btn-primary px-5"><i data-lucide="send" class="w-4 h-4"></i> Send</button>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+let chatSessionId = null;
+
+async function ensureSession() {
+  if (chatSessionId) return chatSessionId;
+  const sess = await AppUI.apiPost("/api/v1/chat/sessions", { title: "Employment Inquiry" });
+  chatSessionId = sess.id;
+  return chatSessionId;
+}
+
+function appendMessage(role, payload) {
+  const container = document.getElementById("chat-messages");
+  const wrapper = document.createElement("div");
+  if (role === "user") {
+    wrapper.className = "flex justify-end";
+    wrapper.innerHTML = `<div class="max-w-xl px-4 py-2.5 rounded-2xl text-sm text-white" style="background: var(--accent);">${AppUI.escapeHtml(payload.content)}</div>`;
+  } else {
+    const chartId = payload.chart_payload ? `chat-chart-${Date.now()}-${Math.floor(Math.random()*999)}` : null;
+    const citationsHtml = (payload.citations || []).map(c => `<span class="badge ${c.is_synthetic ? 'badge-synthetic' : 'badge-info'} mr-1">${AppUI.escapeHtml(c.source)}${c.is_synthetic ? ' (Synth)' : ''}</span>`).join("");
+    const linksHtml = (payload.links || []).map(l => `<a href="${AppUI.escapeHtml(l.href)}" class="text-xs font-semibold underline mr-3" style="color: var(--accent);">${AppUI.escapeHtml(l.label)} →</a>`).join("");
+    wrapper.className = "flex justify-start";
+    wrapper.innerHTML = `
+      <div class="max-w-3xl w-full p-4 rounded-2xl text-sm space-y-2.5 border" style="background: var(--bg-subtle); border-color: var(--border);">
+        <div class="flex items-center justify-between text-[11px]" style="color: var(--text-muted);">
+          <span><strong>Intent:</strong> ${AppUI.escapeHtml(payload.intent || "—")} · <strong>Provider:</strong> ${AppUI.escapeHtml(payload.provider || "fallback")}</span>
+        </div>
+        <div class="chat-prose">${AppUI.renderSimpleMarkdown(payload.content)}</div>
+        ${chartId ? `<div id="${chartId}" style="height: 230px;"></div>` : ""}
+        ${citationsHtml ? `<div class="pt-1 flex flex-wrap gap-1">${citationsHtml}</div>` : ""}
+        ${linksHtml ? `<div>${linksHtml}</div>` : ""}
+      </div>
+    `;
+    container.appendChild(wrapper);
+    if (chartId && payload.chart_payload) {
+      Plotly.newPlot(chartId, [{
+        type: "bar",
+        x: payload.chart_payload.x,
+        y: payload.chart_payload.y,
+        marker: { color: "#4f46e5" },
+      }], AppUI.plotlyLayout({
+        title: { text: payload.chart_payload.title, font: { size: 12 } },
+        yaxis: { title: payload.chart_payload.y_label || "" },
+        margin: { l: 48, r: 16, t: 36, b: 68 },
+        showlegend: false,
+      }), { responsive: true, displayModeBar: false });
+    }
+    container.scrollTop = container.scrollHeight;
+    return;
+  }
+  container.appendChild(wrapper);
+  container.scrollTop = container.scrollHeight;
+}
+
+async function sendMessage(text) {
+  const input = document.getElementById("chat-input");
+  const btn = document.getElementById("chat-send-btn");
+  appendMessage("user", { content: text });
+  input.value = "";
+  btn.disabled = true;
+  try {
+    const sid = await ensureSession();
+    const reply = await AppUI.apiPost("/api/v1/chat/messages", { session_id: sid, content: text });
+    appendMessage("assistant", reply);
+  } catch (err) {
+    appendMessage("assistant", { content: `Error: ${err.message}`, intent: "error", provider: "system" });
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+document.getElementById("chat-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const val = document.getElementById("chat-input").value.trim();
+  if (val) sendMessage(val);
+});
+
+document.querySelectorAll(".suggested-q").forEach(btn => {
+  btn.addEventListener("click", () => sendMessage(btn.textContent.trim()));
+});
+</script>
+{% endblock %}

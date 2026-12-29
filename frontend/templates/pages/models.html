@@ -1,0 +1,97 @@
+{% extends "layouts/base.html" %}
+{% block content %}
+<div class="space-y-6">
+  <div class="surface-card p-5 flex flex-wrap items-center justify-between gap-3">
+    <div>
+      <h2 class="font-bold text-base">Model Evaluation & Backtesting Registry</h2>
+      <p class="text-xs" style="color: var(--text-muted);">Strict chronological train/validation/test splits. Zero fabricated accuracy claims. Click any selected model row to inspect residuals.</p>
+    </div>
+    <label class="text-xs flex items-center gap-2 cursor-pointer">
+      <input id="mdl-selected-only" type="checkbox" checked /> Selected models only
+    </label>
+  </div>
+
+  <!-- Residual & Backtest Inspector -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+    <div class="surface-card p-5">
+      <h3 class="font-bold text-sm mb-1">Rolling-Origin Backtesting Residuals</h3>
+      <p id="mdl-bt-sub" class="text-xs mb-2" style="color: var(--text-muted);">Select a model below to inspect out-of-sample errors.</p>
+      <div id="mdl-residual-chart" style="height: 270px;"></div>
+    </div>
+    <div class="surface-card p-5">
+      <h3 class="font-bold text-sm mb-1">Selected Model Details</h3>
+      <div id="mdl-detail-box" class="text-xs space-y-2 pt-2" style="color: var(--text-secondary);">Click a row in the table below.</div>
+    </div>
+  </div>
+
+  <div class="surface-card overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Target</th><th>Model</th><th>Family</th><th>Status</th>
+            <th>Val MAE</th><th>Val RMSE</th><th>Val sMAPE</th><th>Test RMSE</th><th>PI Coverage</th><th>Data</th>
+          </tr>
+        </thead>
+        <tbody id="mdl-table-body"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+async function inspectModel(runId) {
+  const [meta, bt] = await Promise.all([
+    AppUI.apiGet(`/api/v1/models/${runId}/metrics`),
+    AppUI.apiGet(`/api/v1/models/${runId}/backtesting`),
+  ]);
+
+  document.getElementById("mdl-bt-sub").textContent = `${meta.target_label} — ${meta.model_name} (${meta.model_family})`;
+  document.getElementById("mdl-detail-box").innerHTML = `
+    <p><strong>Selection Reason:</strong> ${AppUI.escapeHtml(meta.selection_reason || "—")}</p>
+    <p><strong>Hyperparameters:</strong> <code>${AppUI.escapeHtml(JSON.stringify(meta.hyperparameters || {}))}</code></p>
+    <p><strong>Features:</strong> ${AppUI.escapeHtml((meta.feature_definitions || []).join(", ") || "Univariate series")}</p>
+    <p><strong>Limitations:</strong> ${AppUI.escapeHtml(meta.limitations || "—")}</p>
+  `;
+
+  const res = bt.backtesting?.residuals || [];
+  if (res.length) {
+    Plotly.newPlot("mdl-residual-chart", [
+      { type: "scatter", mode: "lines+markers", name: "Actual", x: res.map(r => r.date), y: res.map(r => r.actual), line: { color: "#4f46e5" } },
+      { type: "scatter", mode: "lines+markers", name: "Backtest Predicted", x: res.map(r => r.date), y: res.map(r => r.predicted), line: { color: "#10b981", dash: "dash" } },
+    ], AppUI.plotlyLayout({ margin: { l: 48, r: 16, t: 14, b: 44 } }), { responsive: true, displayModeBar: false });
+  } else {
+    document.getElementById("mdl-residual-chart").innerHTML = `<div class="p-6 text-xs" style="color:var(--text-muted)">Rolling-origin backtesting is stored for winning selected models.</div>`;
+  }
+}
+
+async function loadModels() {
+  const selOnly = document.getElementById("mdl-selected-only").checked;
+  const data = await AppUI.apiGet(`/api/v1/models?selected_only=${selOnly}&page_size=60`);
+  const items = data.items || [];
+  document.getElementById("mdl-table-body").innerHTML = items.length
+    ? items.map(m => `
+      <tr class="cursor-pointer" onclick="inspectModel(${m.id})">
+        <td class="font-medium">${AppUI.escapeHtml(m.target_label)} <span class="text-[10px]" style="color:var(--text-muted)">(${m.location_name})</span></td>
+        <td class="font-semibold">${AppUI.escapeHtml(m.model_name)}</td>
+        <td>${AppUI.escapeHtml(m.model_family)}</td>
+        <td><span class="badge ${m.is_selected ? 'badge-growing' : 'badge-info'}">${AppUI.escapeHtml(m.status)}</span></td>
+        <td>${m.val_mae ?? "—"}</td>
+        <td>${m.val_rmse ?? "—"}</td>
+        <td>${m.val_smape !== null ? m.val_smape + "%" : "—"}</td>
+        <td>${m.test_rmse ?? "—"}</td>
+        <td>${m.test_interval_coverage !== null ? Math.round(m.test_interval_coverage * 100) + "%" : "—"}</td>
+        <td><span class="badge ${m.is_synthetic ? 'badge-synthetic' : 'badge-real'}">${m.is_synthetic ? 'Synth' : 'Real'}</span></td>
+      </tr>
+    `).join("")
+    : `<tr><td colspan="10" class="text-center py-6 text-xs" style="color:var(--text-muted)">No trained models found yet.</td></tr>`;
+
+  if (items.length) inspectModel(items[0].id);
+}
+
+document.getElementById("mdl-selected-only").addEventListener("change", loadModels);
+loadModels();
+</script>
+{% endblock %}

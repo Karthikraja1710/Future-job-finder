@@ -1,0 +1,159 @@
+{% extends "layouts/base.html" %}
+{% block content %}
+<div class="space-y-6">
+  <!-- Filters -->
+  <div class="surface-card p-5 flex flex-wrap gap-3 items-end">
+    <div class="flex-1 min-w-[220px]">
+      <label class="block text-xs font-semibold mb-1" style="color: var(--text-muted);">Search Skill</label>
+      <input id="sk-search" type="text" class="input-field w-full" placeholder="e.g., Python, PostgreSQL, Generative AI..." />
+    </div>
+    <div class="min-w-[200px]">
+      <label class="block text-xs font-semibold mb-1" style="color: var(--text-muted);">Category</label>
+      <select id="sk-category" class="input-field w-full"><option value="">All Categories</option></select>
+    </div>
+    <button id="sk-filter-btn" class="btn-primary">Filter</button>
+  </div>
+
+  <!-- Charts -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+    <div class="surface-card p-5">
+      <h2 class="font-bold text-base mb-1">Emerging Skills (Share Change, pp)</h2>
+      <p class="text-xs mb-2" style="color: var(--text-muted);">Normalized share of job postings reduces distortion from total posting volume swings.</p>
+      <div id="sk-trending-chart" style="height: 310px;"></div>
+    </div>
+
+    <div class="surface-card p-5">
+      <h2 class="font-bold text-base mb-1">Skill Co-Occurrence Matrix</h2>
+      <p class="text-xs mb-2" style="color: var(--text-muted);">How frequently skills appear together inside extracted job descriptions.</p>
+      <div id="sk-cooc-chart" style="height: 310px;"></div>
+    </div>
+  </div>
+
+  <!-- Selected Skill Trend & Forecast -->
+  <div class="surface-card p-5">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+      <div>
+        <h2 id="sk-detail-title" class="font-bold text-base">Skill Demand Share History & Forecast</h2>
+        <p class="text-xs" style="color: var(--text-muted);">Click any skill row below to inspect its historical demand share and forecast (where supported).</p>
+      </div>
+      <select id="sk-select" class="input-field text-xs"></select>
+    </div>
+    <div id="sk-history-chart" style="height: 300px;"></div>
+  </div>
+
+  <!-- Table -->
+  <div class="surface-card overflow-hidden">
+    <div class="px-5 py-4 border-b" style="border-color: var(--border);">
+      <h2 class="font-bold text-base">Tracked Skill Taxonomy</h2>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="data-table">
+        <thead><tr><th>Skill</th><th>Category</th><th>Latest Share (%)</th><th>Change (pp)</th><th>Forecast</th><th>Source</th></tr></thead>
+        <tbody id="sk-table-body"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+let allSkills = [];
+
+async function loadSkillSeries(skillId) {
+  const [hist, fc] = await Promise.all([
+    AppUI.apiGet(`/api/v1/skills/${skillId}/history`),
+    AppUI.apiGet(`/api/v1/skills/${skillId}/forecast`),
+  ]);
+  document.getElementById("sk-detail-title").textContent = `${hist.name} (${hist.category}) — Demand Share (%)`;
+  const traces = [];
+  if (hist.items?.length) {
+    traces.push({
+      x: hist.items.map(i => i.date),
+      y: hist.items.map(i => i.demand_share_pct),
+      mode: "lines+markers",
+      name: "Historical Share (%)",
+      line: { color: "#4f46e5", width: 2.5 },
+      marker: { size: 4 },
+    });
+  }
+  if (fc.forecast?.length && hist.items?.length) {
+    traces.push(
+      { x: fc.forecast.map(p => p.date), y: fc.forecast.map(p => p.upper), mode: "lines", line: { width: 0 }, showlegend: false, hoverinfo: "skip" },
+      { x: fc.forecast.map(p => p.date), y: fc.forecast.map(p => p.lower), mode: "lines", fill: "tonexty", fillcolor: "rgba(16,185,129,0.16)", line: { width: 0 }, name: "Prediction Interval" },
+      {
+        x: [hist.items[hist.items.length - 1].date, ...fc.forecast.map(p => p.date)],
+        y: [hist.items[hist.items.length - 1].demand_share_pct, ...fc.forecast.map(p => p.predicted)],
+        mode: "lines",
+        name: `Forecast (${fc.model_name || "model"})`,
+        line: { color: "#10b981", width: 2.5, dash: "dash" },
+      }
+    );
+  }
+  Plotly.newPlot("sk-history-chart", traces, AppUI.plotlyLayout({ yaxis: { title: "Demand Share (%)" } }), { responsive: true, displayModeBar: false });
+}
+
+function renderSkillsTable(items) {
+  document.getElementById("sk-table-body").innerHTML = items.map(s => `
+    <tr class="cursor-pointer" onclick="document.getElementById('sk-select').value='${s.id}'; loadSkillSeries(${s.id});">
+      <td class="font-semibold">${AppUI.escapeHtml(s.name)}</td>
+      <td>${AppUI.escapeHtml(s.category)}</td>
+      <td>${s.latest_demand_share_pct !== null ? s.latest_demand_share_pct.toFixed(2) + "%" : "—"}</td>
+      <td>${s.growth_change_pp !== null ? (s.growth_change_pp >= 0 ? "+" : "") + s.growth_change_pp.toFixed(2) : "—"}</td>
+      <td><span class="badge ${s.has_forecast ? 'badge-growing' : 'badge-warning'}">${s.has_forecast ? 'Available' : 'Insufficient'}</span></td>
+      <td><span class="badge ${s.is_synthetic ? 'badge-synthetic' : 'badge-info'}">${s.is_synthetic ? 'Synth Demo' : 'Taxonomy'}</span></td>
+    </tr>
+  `).join("");
+}
+
+async function initSkills() {
+  const [listData, trending] = await Promise.all([
+    AppUI.apiGet("/api/v1/skills"),
+    AppUI.apiGet("/api/v1/skills/trending?limit=12"),
+  ]);
+  allSkills = listData.items || [];
+  const catSel = document.getElementById("sk-category");
+  (listData.categories || []).forEach(c => { catSel.innerHTML += `<option value="${AppUI.escapeHtml(c)}">${AppUI.escapeHtml(c)}</option>`; });
+
+  const sel = document.getElementById("sk-select");
+  const withData = allSkills.filter(s => s.latest_demand_share_pct !== null);
+  sel.innerHTML = (withData.length ? withData : allSkills).map(s => `<option value="${s.id}">${AppUI.escapeHtml(s.name)}</option>`).join("");
+  sel.addEventListener("change", () => loadSkillSeries(sel.value));
+
+  renderSkillsTable(allSkills);
+
+  if (trending.trending?.length) {
+    const tr = trending.trending.slice().reverse();
+    Plotly.newPlot("sk-trending-chart", [{
+      type: "bar",
+      orientation: "h",
+      x: tr.map(t => t.change_pp),
+      y: tr.map(t => t.name),
+      marker: { color: tr.map(t => t.change_pp >= 0 ? "#10b981" : "#ef4444") },
+    }], AppUI.plotlyLayout({ margin: { l: 120, r: 16, t: 10, b: 36 }, xaxis: { title: "Share Shift (pp)" }, showlegend: false }), { responsive: true, displayModeBar: false });
+  }
+
+  if (trending.cooccurrence?.skills?.length) {
+    const co = trending.cooccurrence;
+    Plotly.newPlot("sk-cooc-chart", [{
+      type: "heatmap",
+      x: co.skills,
+      y: co.skills,
+      z: co.matrix,
+      colorscale: "Indigo",
+    }], AppUI.plotlyLayout({ margin: { l: 110, r: 20, t: 16, b: 90 }, showlegend: false }), { responsive: true, displayModeBar: false });
+  }
+
+  document.getElementById("sk-filter-btn").addEventListener("click", async () => {
+    const q = encodeURIComponent(document.getElementById("sk-search").value.trim());
+    const c = encodeURIComponent(document.getElementById("sk-category").value);
+    const filtered = await AppUI.apiGet(`/api/v1/skills?search=${q}&category=${c}`);
+    renderSkillsTable(filtered.items || []);
+  });
+
+  if (withData.length) await loadSkillSeries(withData[0].id);
+}
+
+initSkills();
+</script>
+{% endblock %}

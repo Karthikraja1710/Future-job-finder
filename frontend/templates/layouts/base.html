@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ page_title }} | Future Employment Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' };
+  </script>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="/static/css/app.css" />
+</head>
+<body class="min-h-screen flex">
+  <!-- Sidebar -->
+  <aside id="app-sidebar" class="hidden md:flex flex-col w-64 shrink-0 border-r min-h-screen sticky top-0 h-screen" style="background-color: var(--bg-surface); border-color: var(--border);">
+    <div class="px-5 py-4 border-b flex items-center gap-3" style="border-color: var(--border);">
+      <div class="w-9 h-9 rounded-xl flex items-center justify-center text-white font-bold" style="background: var(--accent);">
+        <i data-lucide="trending-up" class="w-5 h-5"></i>
+      </div>
+      <div>
+        <div class="text-sm font-bold leading-tight">FutureJobs AI</div>
+        <div class="text-[11px]" style="color: var(--text-muted);">Employment Intelligence</div>
+      </div>
+    </div>
+
+    <nav class="flex-1 overflow-y-auto px-3 py-4 space-y-1">
+      <div class="px-3 pb-1 text-[10px] font-semibold uppercase tracking-wider" style="color: var(--text-muted);">Platform</div>
+      <a href="/" class="nav-item {% if active_nav == 'landing' %}active{% endif %}"><i data-lucide="home" class="w-4 h-4"></i> Home</a>
+      <a href="/dashboard" class="nav-item {% if active_nav == 'dashboard' %}active{% endif %}"><i data-lucide="layout-dashboard" class="w-4 h-4"></i> Overview</a>
+      <a href="/forecasts" class="nav-item {% if active_nav == 'forecasts' %}active{% endif %}"><i data-lucide="line-chart" class="w-4 h-4"></i> Job Forecasts</a>
+      <a href="/industries" class="nav-item {% if active_nav == 'industries' %}active{% endif %}"><i data-lucide="factory" class="w-4 h-4"></i> Industries</a>
+      <a href="/skills" class="nav-item {% if active_nav == 'skills' %}active{% endif %}"><i data-lucide="cpu" class="w-4 h-4"></i> Skills</a>
+      <a href="/geography" class="nav-item {% if active_nav == 'geography' %}active{% endif %}"><i data-lucide="globe-2" class="w-4 h-4"></i> Geography</a>
+
+      <div class="px-3 pt-4 pb-1 text-[10px] font-semibold uppercase tracking-wider" style="color: var(--text-muted);">Guidance & AI</div>
+      <a href="/recommendations" class="nav-item {% if active_nav == 'recommendations' %}active{% endif %}"><i data-lucide="compass" class="w-4 h-4"></i> Career Recommender</a>
+      <a href="/assistant" class="nav-item {% if active_nav == 'assistant' %}active{% endif %}"><i data-lucide="bot" class="w-4 h-4"></i> AI Assistant</a>
+
+      <div class="px-3 pt-4 pb-1 text-[10px] font-semibold uppercase tracking-wider" style="color: var(--text-muted);">Transparency</div>
+      <a href="/models" class="nav-item {% if active_nav == 'models' %}active{% endif %}"><i data-lucide="bar-chart-3" class="w-4 h-4"></i> Model Performance</a>
+      <a href="/sources" class="nav-item {% if active_nav == 'sources' %}active{% endif %}"><i data-lucide="database" class="w-4 h-4"></i> Data Sources</a>
+      <a href="/admin" class="nav-item {% if active_nav == 'admin' %}active{% endif %}"><i data-lucide="shield-check" class="w-4 h-4"></i> Admin</a>
+    </nav>
+
+    <div class="px-4 py-3 border-t text-[11px]" style="border-color: var(--border); color: var(--text-muted);">
+      <div>v{{ app_version }} · AI Provider: <strong>{{ llm_provider }}</strong></div>
+      <div class="mt-0.5"><a href="/docs" class="underline hover:text-indigo-500">OpenAPI / Swagger</a></div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="sticky top-0 z-20 px-4 md:px-7 py-3 border-b flex items-center justify-between gap-3" style="background-color: var(--bg-surface); border-color: var(--border);">
+      <div class="flex items-center gap-3 min-w-0">
+        <button id="sidebar-toggle-btn" class="md:hidden btn-secondary p-2" aria-label="Toggle Menu">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+        <h1 class="text-base md:text-lg font-bold truncate">{{ page_title }}</h1>
+      </div>
+      <div class="flex items-center gap-2.5 shrink-0">
+        <span id="global-data-badge" class="badge badge-info">Checking data...</span>
+        <button id="theme-toggle-btn" class="btn-secondary p-2" aria-label="Toggle Theme" title="Toggle light/dark mode">
+          <i data-lucide="sun-moon" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 p-4 md:p-7 max-w-[1440px] w-full mx-auto">
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="px-4 md:px-7 py-4 border-t text-xs flex flex-col sm:flex-row justify-between gap-2" style="border-color: var(--border); color: var(--text-muted);">
+      <span>Forecasts are statistical estimates grounded in available evidence — not guaranteed future outcomes.</span>
+      <span><a href="/sources" class="underline">Methodology & Data Disclosures</a></span>
+    </footer>
+  </div>
+
+  <script src="/static/js/app.js"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

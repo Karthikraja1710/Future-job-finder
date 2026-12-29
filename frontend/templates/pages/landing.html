@@ -1,0 +1,70 @@
+{% extends "layouts/base.html" %}
+{% block content %}
+<div class="space-y-8">
+  <!-- Hero -->
+  <section class="surface-card p-7 md:p-10">
+    <div class="max-w-3xl space-y-5">
+      <span class="badge badge-info"><i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Evidence-Grounded Forecasting Platform</span>
+      <h2 class="text-3xl md:text-5xl font-extrabold tracking-tight leading-tight">
+        AI-Powered Future Employment & Industry Trend Prediction System
+      </h2>
+      <p class="text-base md:text-lg leading-relaxed" style="color: var(--text-secondary);">
+        Analyze historical labour statistics, compare time-series forecasting models against baselines, detect statistically supported industry turning points, track emerging skills with NLP, and explore career paths backed by transparent evidence.
+      </p>
+      <div class="flex flex-wrap gap-3 pt-2">
+        <a href="/dashboard" class="btn-primary px-5 py-3 text-sm"><i data-lucide="layout-dashboard" class="w-4 h-4"></i> Explore Dashboard</a>
+        <a href="/assistant" class="btn-secondary px-5 py-3 text-sm"><i data-lucide="bot" class="w-4 h-4"></i> Ask AI Assistant</a>
+        <a href="/sources" class="btn-secondary px-5 py-3 text-sm"><i data-lucide="database" class="w-4 h-4"></i> Data Transparency</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Features -->
+  <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+    {% set features = [
+      ("line-chart", "Job Demand Forecasting", "Compares Naive, Seasonal Naive, Moving Avg, Drift, ARIMA, SARIMA, ETS, Linear, Random Forest, and XGBoost with rolling-origin backtesting and calibrated intervals.", "/forecasts"),
+      ("factory", "Industry Peak Detection", "Measures YoY, CAGR, acceleration, and volatility. Uses Savitzky-Golay persistent slope reversals to identify turning windows rather than naive chart maxima.", "/industries"),
+      ("cpu", "NLP Skill Intelligence", "Extracts and normalizes technical and soft skills (e.g., JS→JavaScript, Postgres→PostgreSQL, ML→Machine Learning), computing demand share and co-occurrence.", "/skills"),
+      ("globe-2", "India & Global Analysis", "Combines verified World Bank ILO macroeconomic benchmarks across India and international peers alongside regional state-level views.", "/geography"),
+      ("compass", "Hybrid Career Recommender", "Explainable skill-gap analysis combining cosine skill similarity, interests, outlook, experience, and location — never using protected attributes.", "/recommendations"),
+      ("bot", "Evidence-Grounded Chatbot", "Retrieval-augmented assistant citing database records, model metrics, and observation dates. Works offline via deterministic fallback or with Ollama/LLMs.", "/assistant")
+    ] %}
+    {% for icon, title, desc, href in features %}
+    <a href="{{ href }}" class="surface-card p-6 block no-underline group">
+      <div class="w-10 h-10 rounded-xl flex items-center justify-center mb-4" style="background: var(--accent-soft); color: var(--accent);">
+        <i data-lucide="{{ icon }}" class="w-5 h-5"></i>
+      </div>
+      <h3 class="font-bold text-base mb-1.5 group-hover:text-indigo-500 transition-colors">{{ title }}</h3>
+      <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">{{ desc }}</p>
+    </a>
+    {% endfor %}
+  </section>
+
+  <!-- How It Works -->
+  <section class="surface-card p-7">
+    <h3 class="text-lg font-bold mb-4">End-to-End Architecture Flow</h3>
+    <div class="grid grid-cols-2 md:grid-cols-6 gap-3 text-center text-xs font-medium">
+      {% set steps = ["Public APIs & Files", "Validation & Cleaning", "Normalized Database", "Backtested ML Models", "FastAPI REST Layer", "Interactive Dashboard & RAG"] %}
+      {% for st in steps %}
+      <div class="p-3 rounded-xl border" style="background: var(--bg-subtle); border-color: var(--border);">
+        <div class="text-[10px] font-bold mb-1" style="color: var(--accent);">0{{ loop.index }}</div>
+        <div>{{ st }}</div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- Transparency -->
+  <section class="surface-card p-6 border-l-4" style="border-left-color: var(--amber);">
+    <div class="flex items-start gap-3">
+      <i data-lucide="alert-triangle" class="w-5 h-5 shrink-0 mt-0.5" style="color: var(--amber);"></i>
+      <div class="text-sm space-y-1">
+        <div class="font-bold">Data Integrity & Forecast Transparency</div>
+        <p style="color: var(--text-secondary);">
+          Real macroeconomic benchmarks are fetched directly from the <strong>World Bank Open Data API v2</strong> (CC BY 4.0). Granular occupation-level job postings and skill descriptions used for demonstration are explicitly tagged <code>is_synthetic=True</code> and never presented as empirical labour statistics. All forecasts communicate uncertainty intervals and are estimates, not guarantees.
+        </p>
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,227 @@
+{% extends "layouts/base.html" %}
+{% block content %}
+<div class="space-y-6">
+  <!-- KPI Grid -->
+  <div id="kpi-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+    {% for _ in range(6) %}
+    <div class="surface-card p-4 space-y-2">
+      <div class="skeleton h-3 w-20"></div>
+      <div class="skeleton h-7 w-16"></div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- Overall Trend + Data Quality -->
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+    <div class="surface-card p-5 lg:col-span-2">
+      <div class="flex items-center justify-between mb-2">
+        <div>
+          <h2 class="font-bold text-base">Aggregate Demand Trend & Forecast</h2>
+          <p id="trend-subtitle" class="text-xs" style="color: var(--text-muted);">Loading observations...</p>
+        </div>
+        <span id="trend-synth-badge" class="badge badge-info hidden"></span>
+      </div>
+      <div id="overall-trend-chart" style="height: 310px;"></div>
+    </div>
+
+    <div class="surface-card p-5 space-y-4">
+      <h2 class="font-bold text-base">Data Quality & Coverage</h2>
+      <div id="data-quality-box" class="space-y-3 text-sm" style="color: var(--text-secondary);">
+        <div class="skeleton h-20 w-full"></div>
+      </div>
+      <div class="pt-2 border-t" style="border-color: var(--border);">
+        <h3 class="font-semibold text-xs uppercase tracking-wider mb-2" style="color: var(--text-muted);">Recent Dataset Updates</h3>
+        <div id="recent-datasets-list" class="space-y-2 text-xs"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fast Growing + Emerging Industries + Top Skills -->
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+    <div class="surface-card p-5">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="font-bold text-base">Fast-Growing Occupations</h2>
+        <a href="/forecasts" class="text-xs font-semibold" style="color: var(--accent);">View all →</a>
+      </div>
+      <div id="fast-growing-list" class="space-y-2.5 text-sm"></div>
+    </div>
+
+    <div class="surface-card p-5">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="font-bold text-base">Industry Regimes</h2>
+        <a href="/industries" class="text-xs font-semibold" style="color: var(--accent);">Analyze →</a>
+      </div>
+      <div id="emerging-industries-list" class="space-y-2.5 text-sm"></div>
+    </div>
+
+    <div class="surface-card p-5">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="font-bold text-base">Top Skills (Demand Share)</h2>
+        <a href="/skills" class="text-xs font-semibold" style="color: var(--accent);">Explore →</a>
+      </div>
+      <div id="top-skills-chart" style="height: 250px;"></div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+let cachedSummary = null;
+let cachedTrends = null;
+
+function renderDashboardCharts() {
+  if (cachedTrends && cachedTrends.history.length) {
+    const h = cachedTrends.history;
+    const f = cachedTrends.forecast || [];
+    const traces = [
+      {
+        x: h.map(p => p.date),
+        y: h.map(p => p.value),
+        mode: "lines",
+        name: "Historical (Observed)",
+        line: { color: "#4f46e5", width: 2.5 },
+      },
+    ];
+    if (f.length) {
+      const bridgeX = [h[h.length - 1].date, ...f.map(p => p.date)];
+      const bridgeY = [h[h.length - 1].value, ...f.map(p => p.predicted)];
+      traces.push(
+        {
+          x: f.map(p => p.date),
+          y: f.map(p => p.upper),
+          mode: "lines",
+          line: { width: 0 },
+          showlegend: false,
+          hoverinfo: "skip",
+        },
+        {
+          x: f.map(p => p.date),
+          y: f.map(p => p.lower),
+          mode: "lines",
+          fill: "tonexty",
+          fillcolor: "rgba(16,185,129,0.16)",
+          line: { width: 0 },
+          name: "Prediction Interval (80%)",
+        },
+        {
+          x: bridgeX,
+          y: bridgeY,
+          mode: "lines",
+          name: "Forecast (Estimate)",
+          line: { color: "#10b981", width: 2.5, dash: "dash" },
+        }
+      );
+    }
+    Plotly.newPlot("overall-trend-chart", traces, AppUI.plotlyLayout({
+      yaxis: { title: cachedTrends.measurement_unit || "Value" },
+    }), { responsive: true, displayModeBar: false });
+  }
+
+  if (cachedSummary && cachedSummary.top_skills.length) {
+    const sk = cachedSummary.top_skills.slice().reverse();
+    Plotly.newPlot("top-skills-chart", [{
+      type: "bar",
+      orientation: "h",
+      x: sk.map(s => s.demand_share_pct),
+      y: sk.map(s => s.name),
+      marker: { color: "#4f46e5" },
+      hovertemplate: "%{y}: %{x:.1f}%<extra></extra>",
+    }], AppUI.plotlyLayout({
+      margin: { l: 115, r: 16, t: 10, b: 36 },
+      xaxis: { title: "Share of Postings (%)" },
+      showlegend: false,
+    }), { responsive: true, displayModeBar: false });
+  }
+}
+
+async function initDashboard() {
+  const [summary, trends] = await Promise.all([
+    AppUI.apiGet("/api/v1/dashboard/summary"),
+    AppUI.apiGet("/api/v1/dashboard/trends"),
+  ]);
+  cachedSummary = summary;
+  cachedTrends = trends;
+
+  const k = summary.kpis;
+  const kpiCards = [
+    ["Occupations", AppUI.formatNumber(k.occupations_analyzed), "briefcase"],
+    ["Industries", AppUI.formatNumber(k.industries_analyzed), "factory"],
+    ["Locations", AppUI.formatNumber(k.locations_covered), "map-pin"],
+    ["Skills Tracked", AppUI.formatNumber(k.skills_tracked), "cpu"],
+    ["Observations", AppUI.formatNumber(k.historical_observations), "database"],
+    ["Selected Models", AppUI.formatNumber(k.selected_models), "award"],
+  ];
+  document.getElementById("kpi-grid").innerHTML = kpiCards.map(([label, value, icon]) => `
+    <div class="surface-card p-4">
+      <div class="flex items-center justify-between text-xs mb-1" style="color: var(--text-muted);">
+        <span>${AppUI.escapeHtml(label)}</span>
+        <i data-lucide="${icon}" class="w-3.5 h-3.5"></i>
+      </div>
+      <div class="text-2xl font-extrabold tracking-tight">${value}</div>
+    </div>
+  `).join("");
+
+  document.getElementById("trend-subtitle").textContent =
+    `Metric: ${trends.measurement_type} (${trends.measurement_unit || ""}) · Last update: ${k.last_data_update ? k.last_data_update.slice(0, 10) : "—"}`;
+  const badge = document.getElementById("trend-synth-badge");
+  badge.classList.remove("hidden");
+  badge.className = trends.is_synthetic ? "badge badge-synthetic" : "badge badge-real";
+  badge.textContent = trends.is_synthetic ? "Synthetic Demo" : "Real Data";
+
+  const dq = summary.data_quality;
+  document.getElementById("data-quality-box").innerHTML = `
+    <div class="flex items-center justify-between">
+      <span>Latest Quality Score</span>
+      <span class="text-xl font-bold" style="color: var(--emerald);">${dq.latest_score !== null ? dq.latest_score + "/100" : "—"}</span>
+    </div>
+    <div class="grid grid-cols-2 gap-2 text-xs">
+      <div class="p-2.5 rounded-lg" style="background: var(--bg-subtle);">Real Rows: <strong>${AppUI.formatNumber(k.real_observations)}</strong></div>
+      <div class="p-2.5 rounded-lg" style="background: var(--bg-subtle);">Synthetic Rows: <strong>${AppUI.formatNumber(k.synthetic_observations)}</strong></div>
+      <div class="p-2.5 rounded-lg" style="background: var(--bg-subtle);">Real Data Through: <strong>${k.latest_real_data_year ?? "—"}</strong></div>
+      <div class="p-2.5 rounded-lg" style="background: var(--bg-subtle);">Demo Data Through: <strong>${k.latest_synthetic_data_year ?? "—"}</strong></div>
+      <div class="p-2.5 rounded-lg" style="background: var(--bg-subtle);">Valid Latest: <strong>${AppUI.formatNumber(dq.valid_records)}</strong></div>
+      <div class="p-2.5 rounded-lg" style="background: var(--bg-subtle);">Forecast Pts: <strong>${AppUI.formatNumber(k.forecast_points)}</strong></div>
+    </div>
+  `;
+
+  document.getElementById("recent-datasets-list").innerHTML = summary.recent_datasets.length
+    ? summary.recent_datasets.map(ds => `
+      <div class="flex items-center justify-between gap-2 p-2 rounded-lg" style="background: var(--bg-subtle);">
+        <span class="truncate font-medium">${AppUI.escapeHtml(ds.dataset_name)}</span>
+        <span class="badge ${ds.is_synthetic ? 'badge-synthetic' : 'badge-real'} shrink-0">${ds.is_synthetic ? 'Synth' : 'Real'}</span>
+      </div>
+    `).join("")
+    : `<p style="color: var(--text-muted);">No datasets imported yet.</p>`;
+
+  document.getElementById("fast-growing-list").innerHTML = summary.fast_growing_occupations.length
+    ? summary.fast_growing_occupations.map(o => `
+      <a href="/forecasts?occ=${o.occupation_id}" class="flex items-center justify-between gap-2 p-2.5 rounded-lg hover:opacity-90 no-underline" style="background: var(--bg-subtle); color: var(--text-primary);">
+        <span class="font-medium truncate">${AppUI.escapeHtml(o.title)}</span>
+        <span class="badge ${o.projected_growth_pct >= 0 ? 'badge-growing' : 'badge-danger'} shrink-0">${AppUI.formatPct(o.projected_growth_pct)}</span>
+      </a>
+    `).join("")
+    : `<p class="text-xs" style="color: var(--text-muted);">Train models to populate occupation projections.</p>`;
+
+  document.getElementById("emerging-industries-list").innerHTML = summary.emerging_industries.length
+    ? summary.emerging_industries.map(i => `
+      <div class="flex items-center justify-between gap-2 p-2.5 rounded-lg" style="background: var(--bg-subtle);">
+        <div class="min-w-0">
+          <div class="font-medium truncate">${AppUI.escapeHtml(i.name)}</div>
+          <div class="text-[11px]" style="color: var(--text-muted);">CAGR: ${AppUI.formatPct(i.cagr_pct)}</div>
+        </div>
+        <span class="badge ${AppUI.badgeClass(i.classification)} shrink-0">${AppUI.escapeHtml(i.classification)}</span>
+      </div>
+    `).join("")
+    : `<p class="text-xs" style="color: var(--text-muted);">No industry analyses computed yet.</p>`;
+
+  renderDashboardCharts();
+  if (window.lucide) window.lucide.createIcons();
+}
+
+window.addEventListener("ei-theme-changed", renderDashboardCharts);
+initDashboard().catch(err => {
+  document.getElementById("kpi-grid").innerHTML = `<div class="surface-card p-5 col-span-full text-sm text-red-500">Failed to load dashboard: ${AppUI.escapeHtml(err.message)}</div>`;
+});
+</script>
+{% endblock %}

@@ -1,0 +1,135 @@
+{% extends "layouts/base.html" %}
+{% block content %}
+<div class="space-y-6">
+  <!-- Login Card -->
+  <div id="admin-login-card" class="surface-card p-6 max-w-md mx-auto space-y-4">
+    <div>
+      <h2 class="font-bold text-lg">Administrator Sign In</h2>
+      <p class="text-xs" style="color: var(--text-muted);">Administrative operations (dataset uploads, ingestion runs, model training, audit logs) are protected by RBAC.</p>
+    </div>
+    <form id="admin-login-form" class="space-y-3">
+      <input id="admin-email" type="email" class="input-field w-full" placeholder="admin@example.com" required />
+      <input id="admin-password" type="password" class="input-field w-full" placeholder="Password" required />
+      <div id="admin-login-error" class="text-xs text-red-500 hidden"></div>
+      <button type="submit" class="btn-primary w-full">Sign In</button>
+    </form>
+  </div>
+
+  <!-- Protected Admin Workspace -->
+  <div id="admin-workspace" class="hidden space-y-6">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="surface-card p-5 space-y-3">
+        <h3 class="font-bold text-sm">Real World Bank API Sync</h3>
+        <p class="text-xs" style="color: var(--text-muted);">Triggers non-blocking background fetch of ILO labour indicators (2000–2025).</p>
+        <button id="btn-run-wb" class="btn-primary w-full">Run World Bank Sync</button>
+      </div>
+      <div class="surface-card p-5 space-y-3">
+        <h3 class="font-bold text-sm">Model Training & Backtesting</h3>
+        <p class="text-xs" style="color: var(--text-muted);">Re-trains baseline, statistical, and ML forecasters in the background.</p>
+        <button id="btn-train-models" class="btn-primary w-full">Train & Regenerate Forecasts</button>
+      </div>
+      <div class="surface-card p-5 space-y-3">
+        <h3 class="font-bold text-sm">Manual CSV / JSON / XLSX Upload</h3>
+        <form id="upload-form" class="space-y-2">
+          <input id="up-name" type="text" class="input-field w-full text-xs" placeholder="Dataset name" required />
+          <input id="up-file" type="file" accept=".csv,.json,.xlsx,.xls" class="text-xs w-full" required />
+          <button type="submit" class="btn-secondary w-full text-xs">Upload & Validate</button>
+        </form>
+      </div>
+    </div>
+
+    <div id="admin-status-msg" class="hidden surface-card p-3 text-xs border-l-4" style="border-left-color: var(--accent);"></div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+      <div class="surface-card p-5">
+        <h3 class="font-bold text-sm mb-3">Recent Ingestion Runs</h3>
+        <div id="admin-runs" class="space-y-2 text-xs"></div>
+      </div>
+      <div class="surface-card p-5">
+        <h3 class="font-bold text-sm mb-3">Background Tasks & Audit Logs</h3>
+        <div id="admin-logs" class="space-y-2 text-xs"></div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+let adminToken = localStorage.getItem("ei_admin_token");
+
+function showMsg(text) {
+  const box = document.getElementById("admin-status-msg");
+  box.classList.remove("hidden");
+  box.textContent = text;
+}
+
+async function loadAdminOverview() {
+  const data = await AppUI.apiGet("/api/v1/admin/overview");
+  document.getElementById("admin-login-card").classList.add("hidden");
+  document.getElementById("admin-workspace").classList.remove("hidden");
+
+  document.getElementById("admin-runs").innerHTML = data.ingestion_runs?.length
+    ? data.ingestion_runs.map(r => `
+      <div class="p-2.5 rounded-lg flex items-center justify-between" style="background: var(--bg-subtle);">
+        <span><strong>${AppUI.escapeHtml(r.source_code)}</strong> · +${r.records_inserted} ins / ${r.records_updated} upd</span>
+        <span class="badge ${AppUI.badgeClass(r.status)}">${AppUI.escapeHtml(r.status)}</span>
+      </div>
+    `).join("")
+    : `<p style="color:var(--text-muted)">No ingestion runs recorded yet.</p>`;
+
+  const tasksHtml = (data.tasks || []).map(t => `<div class="p-2 rounded-lg" style="background: var(--bg-subtle);"><strong>[Task: ${AppUI.escapeHtml(t.status)}]</strong> ${AppUI.escapeHtml(t.description)}</div>`).join("");
+  const auditHtml = (data.audit_logs || []).slice(0, 8).map(l => `<div class="p-2 rounded-lg border" style="border-color: var(--border);"><strong>${AppUI.escapeHtml(l.action)}</strong> · ${AppUI.escapeHtml(l.created_at.slice(0, 19))}</div>`).join("");
+  document.getElementById("admin-logs").innerHTML = tasksHtml + auditHtml || `<p style="color:var(--text-muted)">No tasks or audit logs yet.</p>`;
+}
+
+document.getElementById("admin-login-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const errEl = document.getElementById("admin-login-error");
+  errEl.classList.add("hidden");
+  try {
+    const res = await AppUI.apiPost("/api/v1/auth/login", {
+      email: document.getElementById("admin-email").value,
+      password: document.getElementById("admin-password").value,
+    });
+    if (res.user.role !== "admin") throw new Error("Account does not have administrator privileges.");
+    adminToken = res.access_token;
+    localStorage.setItem("ei_admin_token", adminToken);
+    await loadAdminOverview();
+  } catch (err) {
+    errEl.textContent = err.message;
+    errEl.classList.remove("hidden");
+  }
+});
+
+document.getElementById("btn-run-wb").addEventListener("click", async () => {
+  const res = await AppUI.apiPost("/api/v1/admin/ingestion/run", { source_code: "world_bank_v2" }, adminToken);
+  showMsg(`Queued World Bank sync task ${res.task_id}`);
+  loadAdminOverview();
+});
+
+document.getElementById("btn-train-models").addEventListener("click", async () => {
+  const res = await AppUI.apiPost("/api/v1/admin/models/train", { monthly_horizon: 36, annual_horizon: 5 }, adminToken);
+  showMsg(`Queued model training task ${res.task_id}`);
+  loadAdminOverview();
+});
+
+document.getElementById("upload-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const fd = new FormData();
+  fd.append("dataset_name", document.getElementById("up-name").value);
+  fd.append("file", document.getElementById("up-file").files[0]);
+  const res = await fetch("/api/v1/admin/datasets/upload", {
+    method: "POST",
+    credentials: "same-origin",
+    headers: adminToken ? { Authorization: `Bearer ${adminToken}` } : {},
+    body: fd,
+  });
+  const data = await res.json();
+  showMsg(res.ok ? `Uploaded: ${data.records_inserted} inserted, ${data.records_updated} updated.` : (data.error?.message || "Upload failed."));
+  loadAdminOverview();
+});
+
+if (adminToken) loadAdminOverview().catch(() => localStorage.removeItem("ei_admin_token"));
+</script>
+{% endblock %}

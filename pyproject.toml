@@ -1,0 +1,39 @@
+[project]
+name = "employment-intelligence"
+version = "1.0.0"
+description = "AI-Powered Future Employment and Industry Trend Prediction System"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+exclude = [
+    ".git",
+    ".venv",
+    "migrations/versions",
+    "notebooks",
+    "data",
+    "artifacts",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "W"]
+ignore = ["B008", "E501"]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+addopts = "-ra -q --strict-markers"
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = [
+    "unit: fast isolated unit tests",
+    "integration: database and API integration tests",
+    "ml: machine learning and forecasting tests",
+    "e2e: end-to-end pipeline workflow tests",
+]
+filterwarnings = [
+    "ignore::DeprecationWarning:statsmodels.*",
+    "ignore::UserWarning:statsmodels.*",
+]

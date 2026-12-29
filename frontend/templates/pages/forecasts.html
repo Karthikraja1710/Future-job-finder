@@ -1,0 +1,206 @@
+{% extends "layouts/base.html" %}
+{% block content %}
+<div class="space-y-6">
+  <!-- Controls -->
+  <div class="surface-card p-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
+    <div>
+      <label class="block text-xs font-semibold mb-1" style="color: var(--text-muted);">Occupation</label>
+      <select id="fc-occupation" class="input-field w-full"></select>
+    </div>
+    <div>
+      <label class="block text-xs font-semibold mb-1" style="color: var(--text-muted);">Compare With (Optional)</label>
+      <select id="fc-compare" class="input-field w-full"><option value="">None</option></select>
+    </div>
+    <div>
+      <label class="block text-xs font-semibold mb-1" style="color: var(--text-muted);">Location</label>
+      <select id="fc-location" class="input-field w-full"></select>
+    </div>
+    <div>
+      <label class="block text-xs font-semibold mb-1" style="color: var(--text-muted);">Forecast Horizon</label>
+      <select id="fc-horizon" class="input-field w-full">
+        <option value="12">1 Year (12 months)</option>
+        <option value="24">2 Years (24 months)</option>
+        <option value="36" selected>3 Years (36 months)</option>
+      </select>
+    </div>
+    <div>
+      <button id="fc-load-btn" class="btn-primary w-full"><i data-lucide="refresh-cw" class="w-4 h-4"></i> Update Forecast</button>
+    </div>
+  </div>
+
+  <!-- Summary Cards -->
+  <div id="fc-metrics-row" class="grid grid-cols-2 md:grid-cols-4 gap-4"></div>
+
+  <!-- Chart -->
+  <div class="surface-card p-5">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+      <div>
+        <h2 id="fc-chart-title" class="font-bold text-base">Historical vs Forecast Demand</h2>
+        <p id="fc-chart-sub" class="text-xs" style="color: var(--text-muted);">Solid line = observed history · Dashed line = forecast estimate · Shaded band = prediction interval</p>
+      </div>
+      <span id="fc-data-badge" class="badge badge-info">—</span>
+    </div>
+    <div id="fc-main-chart" style="height: 390px;"></div>
+  </div>
+
+  <!-- Model Metadata & Source Attribution -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+    <div class="surface-card p-5 space-y-2 text-sm">
+      <h3 class="font-bold text-base mb-2">Selected Model & Evaluation</h3>
+      <div id="fc-model-info" style="color: var(--text-secondary);">Select an occupation to inspect model performance.</div>
+    </div>
+    <div class="surface-card p-5 space-y-2 text-sm">
+      <h3 class="font-bold text-base mb-2">Source Attribution & Limitations</h3>
+      <div id="fc-source-info" style="color: var(--text-secondary);">—</div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+let lastFcData = null;
+let lastCompareData = null;
+
+function drawForecastChart() {
+  if (!lastFcData) return;
+  const traces = [];
+  const h = lastFcData.history || [];
+  const f = lastFcData.forecast || [];
+
+  if (h.length) {
+    traces.push({
+      x: h.map(p => p.date),
+      y: h.map(p => p.value),
+      mode: "lines",
+      name: `${lastFcData.occupation} (Historical)`,
+      line: { color: "#4f46e5", width: 2.5 },
+    });
+  }
+  if (f.length && h.length) {
+    traces.push(
+      { x: f.map(p => p.date), y: f.map(p => p.upper), mode: "lines", line: { width: 0 }, showlegend: false, hoverinfo: "skip" },
+      {
+        x: f.map(p => p.date),
+        y: f.map(p => p.lower),
+        mode: "lines",
+        fill: "tonexty",
+        fillcolor: "rgba(16,185,129,0.16)",
+        line: { width: 0 },
+        name: `${Math.round((lastFcData.interval_coverage || 0.8) * 100)}% Prediction Interval`,
+      },
+      {
+        x: [h[h.length - 1].date, ...f.map(p => p.date)],
+        y: [h[h.length - 1].value, ...f.map(p => p.predicted)],
+        mode: "lines",
+        name: `${lastFcData.occupation} (Forecast)`,
+        line: { color: "#10b981", width: 2.5, dash: "dash" },
+      }
+    );
+  }
+
+  if (lastCompareData && lastCompareData.history?.length) {
+    const ch = lastCompareData.history;
+    const cf = lastCompareData.forecast || [];
+    traces.push({
+      x: ch.map(p => p.date),
+      y: ch.map(p => p.value),
+      mode: "lines",
+      name: `${lastCompareData.occupation} (Historical)`,
+      line: { color: "#f59e0b", width: 2 },
+    });
+    if (cf.length) {
+      traces.push({
+        x: [ch[ch.length - 1].date, ...cf.map(p => p.date)],
+        y: [ch[ch.length - 1].value, ...cf.map(p => p.predicted)],
+        mode: "lines",
+        name: `${lastCompareData.occupation} (Forecast)`,
+        line: { color: "#d97706", width: 2, dash: "dash" },
+      });
+    }
+  }
+
+  Plotly.newPlot("fc-main-chart", traces, AppUI.plotlyLayout({
+    yaxis: { title: `${lastFcData.measurement_type || "Value"} (${lastFcData.measurement_unit || ""})` },
+  }), { responsive: true, displayModeBar: true });
+}
+
+async function loadForecast() {
+  const occId = document.getElementById("fc-occupation").value;
+  const cmpId = document.getElementById("fc-compare").value;
+  const locId = document.getElementById("fc-location").value;
+  const horizon = document.getElementById("fc-horizon").value;
+  if (!occId) return;
+
+  const q = `?horizon_months=${horizon}${locId ? `&location_id=${locId}` : ""}`;
+  lastFcData = await AppUI.apiGet(`/api/v1/occupations/${occId}/forecast${q}`);
+  lastCompareData = cmpId ? await AppUI.apiGet(`/api/v1/occupations/${cmpId}/forecast${q}`) : null;
+
+  document.getElementById("fc-chart-title").textContent = `${lastFcData.occupation} — ${lastFcData.location_name || ""}`;
+  const badge = document.getElementById("fc-data-badge");
+  const isSynth = lastFcData.source?.is_synthetic;
+  badge.className = isSynth ? "badge badge-synthetic" : "badge badge-real";
+  badge.textContent = isSynth ? "Synthetic Demo Data" : "Real Verified Data";
+
+  if (lastFcData.status !== "ok") {
+    document.getElementById("fc-metrics-row").innerHTML = `<div class="surface-card p-4 col-span-full text-sm">${AppUI.escapeHtml(lastFcData.message || "Insufficient data")}</div>`;
+    drawForecastChart();
+    return;
+  }
+
+  const m = lastFcData.model;
+  document.getElementById("fc-metrics-row").innerHTML = `
+    <div class="surface-card p-4"><div class="text-xs" style="color:var(--text-muted)">Projected Change</div><div class="text-2xl font-extrabold" style="color:${(lastFcData.expected_growth_pct ?? 0) >= 0 ? 'var(--emerald)' : 'var(--red)'}">${AppUI.formatPct(lastFcData.expected_growth_pct)}</div></div>
+    <div class="surface-card p-4"><div class="text-xs" style="color:var(--text-muted)">Selected Model</div><div class="text-lg font-bold">${AppUI.escapeHtml(m.name)}</div><div class="text-[11px]" style="color:var(--text-muted)">${AppUI.escapeHtml(m.family)}</div></div>
+    <div class="surface-card p-4"><div class="text-xs" style="color:var(--text-muted)">Validation RMSE</div><div class="text-2xl font-extrabold">${m.validation_metrics.rmse ?? "—"}</div></div>
+    <div class="surface-card p-4"><div class="text-xs" style="color:var(--text-muted)">Test sMAPE</div><div class="text-2xl font-extrabold">${m.test_metrics.smape !== null ? m.test_metrics.smape + "%" : "—"}</div></div>
+  `;
+
+  document.getElementById("fc-model-info").innerHTML = `
+    <p><strong>Selection Reason:</strong> ${AppUI.escapeHtml(m.selection_reason || "—")}</p>
+    <p><strong>Training Period:</strong> ${AppUI.escapeHtml(m.train_period || "—")}</p>
+    <p><strong>Test RMSE:</strong> ${m.test_metrics.rmse ?? "—"} · <strong>Empirical PI Coverage:</strong> ${m.test_metrics.interval_coverage !== null ? Math.round(m.test_metrics.interval_coverage * 100) + "%" : "—"}</p>
+    <p class="text-xs pt-1" style="color: var(--text-muted);">${AppUI.escapeHtml(m.limitations || "")}</p>
+  `;
+
+  document.getElementById("fc-source-info").innerHTML = `
+    <p><strong>Source:</strong> ${AppUI.escapeHtml(lastFcData.source?.name || "—")}</p>
+    <p><strong>License:</strong> ${AppUI.escapeHtml(lastFcData.source?.license || "—")}</p>
+    <p><strong>Generated:</strong> ${AppUI.escapeHtml((lastFcData.generated_at || "").slice(0, 19).replace("T", " "))} UTC</p>
+    <p class="text-xs pt-1" style="color: var(--amber);">Forecasts are estimates based on historical patterns, not guaranteed future employment outcomes.</p>
+  `;
+
+  drawForecastChart();
+}
+
+async function initForecastsPage() {
+  const [occs, locs] = await Promise.all([
+    AppUI.apiGet("/api/v1/occupations?page_size=100"),
+    AppUI.apiGet("/api/v1/locations"),
+  ]);
+  const occSel = document.getElementById("fc-occupation");
+  const cmpSel = document.getElementById("fc-compare");
+  occSel.innerHTML = occs.items.map(o => `<option value="${o.id}">${AppUI.escapeHtml(o.title)}</option>`).join("");
+  cmpSel.innerHTML += occs.items.map(o => `<option value="${o.id}">${AppUI.escapeHtml(o.title)}</option>`).join("");
+
+  const locSel = document.getElementById("fc-location");
+  const postingLocs = locs.items.filter(l => l.has_posting_data);
+  locSel.innerHTML = (postingLocs.length ? postingLocs : locs.items)
+    .map(l => `<option value="${l.id}" ${l.code === "IND" ? "selected" : ""}>${AppUI.escapeHtml(l.name)} (${l.level})</option>`)
+    .join("");
+
+  const params = new URLSearchParams(window.location.search);
+  if (params.get("occ")) occSel.value = params.get("occ");
+
+  document.getElementById("fc-load-btn").addEventListener("click", loadForecast);
+  occSel.addEventListener("change", loadForecast);
+  cmpSel.addEventListener("change", loadForecast);
+  locSel.addEventListener("change", loadForecast);
+  document.getElementById("fc-horizon").addEventListener("change", loadForecast);
+  await loadForecast();
+}
+
+window.addEventListener("ei-theme-changed", drawForecastChart);
+initForecastsPage();
+</script>
+{% endblock %}

@@ -1,0 +1,83 @@
+{% extends "layouts/base.html" %}
+{% block content %}
+<div class="space-y-6">
+  <!-- Methodology Cards -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+    <div class="surface-card p-5 space-y-1.5 text-sm">
+      <h3 class="font-bold">Forecasting Methodology</h3>
+      <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">Every series uses strict chronological Train/Validation/Test splitting, zero shuffling, rolling-origin backtesting, and baseline comparisons before selecting a winning model.</p>
+    </div>
+    <div class="surface-card p-5 space-y-1.5 text-sm">
+      <h3 class="font-bold">Measurement Separation</h3>
+      <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">Unemployment rates, employment-to-population ratios, job-posting counts, and skill demand shares are stored and queried separately — never combined as equivalent metrics.</p>
+    </div>
+    <div class="surface-card p-5 space-y-1.5 text-sm">
+      <h3 class="font-bold">Synthetic Data Disclosure</h3>
+      <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">Where real granular occupation job postings are unavailable without paid/licensed feeds, an explicitly flagged synthetic demo dataset (<code>is_synthetic=True</code>) validates the software end-to-end.</p>
+    </div>
+  </div>
+
+  <!-- Imported Datasets Registry -->
+  <div class="surface-card overflow-hidden">
+    <div class="px-5 py-4 border-b" style="border-color: var(--border);">
+      <h2 class="font-bold text-base">Imported Dataset Versions & Quality Scores</h2>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="data-table">
+        <thead>
+          <tr><th>Dataset</th><th>Source</th><th>Version</th><th>Period</th><th>Granularity</th><th>Records</th><th>Quality</th><th>Type</th></tr>
+        </thead>
+        <tbody id="src-datasets-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Verified Sources Directory -->
+  <div class="surface-card p-5 space-y-4">
+    <h2 class="font-bold text-base">Verified Source Directory & Licenses</h2>
+    <div id="src-directory" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+async function initSources() {
+  const [sources, datasets] = await Promise.all([
+    AppUI.apiGet("/api/v1/sources"),
+    AppUI.apiGet("/api/v1/datasets"),
+  ]);
+
+  document.getElementById("src-datasets-body").innerHTML = datasets.items?.length
+    ? datasets.items.map(ds => `
+      <tr>
+        <td class="font-semibold">${AppUI.escapeHtml(ds.dataset_name)}</td>
+        <td>${AppUI.escapeHtml(ds.source_name)}</td>
+        <td><code>${AppUI.escapeHtml(ds.version_tag)}</code></td>
+        <td>${AppUI.escapeHtml(ds.observation_start || "—")} → ${AppUI.escapeHtml(ds.observation_end || "—")}</td>
+        <td>${AppUI.escapeHtml(ds.data_granularity || "—")}</td>
+        <td>${AppUI.formatNumber(ds.record_count)}</td>
+        <td>${ds.quality_score !== null ? ds.quality_score + "/100" : "—"}</td>
+        <td><span class="badge ${ds.is_synthetic ? 'badge-synthetic' : 'badge-real'}">${ds.is_synthetic ? 'Synthetic' : 'Real'}</span></td>
+      </tr>
+    `).join("")
+    : `<tr><td colspan="8" class="text-center py-6 text-xs" style="color:var(--text-muted)">No datasets imported yet.</td></tr>`;
+
+  document.getElementById("src-directory").innerHTML = (sources.items || []).map(s => `
+    <div class="p-4 rounded-xl border space-y-2 text-xs" style="background: var(--bg-subtle); border-color: var(--border);">
+      <div class="flex items-start justify-between gap-2">
+        <strong class="text-sm">${AppUI.escapeHtml(s.name)}</strong>
+        <span class="badge ${s.is_synthetic ? 'badge-synthetic' : 'badge-real'} shrink-0">${s.is_synthetic ? 'Synthetic' : 'Real'}</span>
+      </div>
+      <p style="color: var(--text-secondary);">${AppUI.escapeHtml(s.description || "")}</p>
+      <div><strong>License:</strong> ${AppUI.escapeHtml(s.license || "—")} · <strong>Auth:</strong> ${s.auth_required ? "Required" : "None"}</div>
+      <div><strong>Coverage:</strong> ${AppUI.escapeHtml(s.geographic_coverage || "—")} (${AppUI.escapeHtml(s.granularity || "—")})</div>
+      ${s.source_url ? `<div><a href="${AppUI.escapeHtml(s.source_url)}" target="_blank" rel="noopener" class="underline" style="color:var(--accent)">${AppUI.escapeHtml(s.source_url)}</a></div>` : ""}
+      <div style="color: var(--amber);"><strong>Limitations:</strong> ${AppUI.escapeHtml(s.limitations || "—")}</div>
+    </div>
+  `).join("");
+}
+
+initSources();
+</script>
+{% endblock %}

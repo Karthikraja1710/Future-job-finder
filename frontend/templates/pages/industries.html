@@ -1,0 +1,168 @@
+{% extends "layouts/base.html" %}
+{% block content %}
+<div class="space-y-6">
+  <!-- Summary Cards -->
+  <div id="ind-regime-counts" class="grid grid-cols-2 md:grid-cols-5 gap-4"></div>
+
+  <!-- Industry Comparison Chart + Selected Trend -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+    <div class="surface-card p-5">
+      <h2 class="font-bold text-base mb-1">Historical vs Forecast Industry CAGR (%)</h2>
+      <p class="text-xs mb-2" style="color: var(--text-muted);">Compares annualized historical growth against projected model trajectory.</p>
+      <div id="ind-compare-chart" style="height: 310px;"></div>
+    </div>
+
+    <div class="surface-card p-5">
+      <div class="flex items-center justify-between gap-2 mb-2">
+        <div>
+          <h2 class="font-bold text-base">Industry Trajectory & Turning Windows</h2>
+          <p class="text-xs" style="color: var(--text-muted);">Persistent slope reversals marked as estimated windows, not exact peak dates.</p>
+        </div>
+        <select id="ind-select" class="input-field text-xs"></select>
+      </div>
+      <div id="ind-detail-chart" style="height: 295px;"></div>
+    </div>
+  </div>
+
+  <!-- Industry Table -->
+  <div class="surface-card overflow-hidden">
+    <div class="px-5 py-4 border-b flex items-center justify-between" style="border-color: var(--border);">
+      <h2 class="font-bold text-base">Industry Classification & Risk Profile</h2>
+      <span class="badge badge-info">Savitzky-Golay Turning-Point Analysis</span>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Industry</th>
+            <th>Sector</th>
+            <th>Classification</th>
+            <th>YoY Growth</th>
+            <th>Hist. CAGR</th>
+            <th>Forecast CAGR</th>
+            <th>Volatility</th>
+            <th>Uncertainty</th>
+            <th>Turning Pts</th>
+          </tr>
+        </thead>
+        <tbody id="ind-table-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Turning Points Table -->
+  <div class="surface-card p-5">
+    <h3 class="font-bold text-base mb-3">Detected Turning Points for Selected Industry</h3>
+    <div id="ind-turning-points" class="space-y-2 text-sm"></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+let allIndustries = [];
+
+async function loadIndustryDetail(indId) {
+  const [trends, fc, tps] = await Promise.all([
+    AppUI.apiGet(`/api/v1/industries/${indId}/trends`),
+    AppUI.apiGet(`/api/v1/industries/${indId}/forecast`),
+    AppUI.apiGet(`/api/v1/industries/${indId}/turning-points`),
+  ]);
+
+  const traces = [];
+  if (trends.history?.length) {
+    traces.push({
+      x: trends.history.map(p => p.date),
+      y: trends.history.map(p => p.value),
+      mode: "lines",
+      name: "Historical",
+      line: { color: "#4f46e5", width: 2.5 },
+    });
+  }
+  if (fc.forecast?.length && trends.history?.length) {
+    traces.push(
+      {
+        x: [trends.history[trends.history.length - 1].date, ...fc.forecast.map(p => p.date)],
+        y: [trends.history[trends.history.length - 1].value, ...fc.forecast.map(p => p.predicted)],
+        mode: "lines",
+        name: "Forecast",
+        line: { color: "#10b981", width: 2.5, dash: "dash" },
+      }
+    );
+  }
+
+  const shapes = (tps.items || []).map(tp => ({
+    type: "rect",
+    xref: "x",
+    yref: "paper",
+    x0: tp.window_start || tp.estimated_date,
+    x1: tp.window_end || tp.estimated_date,
+    y0: 0,
+    y1: 1,
+    fillcolor: tp.point_type === "observed_historical" ? "rgba(245,158,11,0.16)" : "rgba(239,68,68,0.12)",
+    line: { width: 1, color: tp.point_type === "observed_historical" ? "#d97706" : "#ef4444", dash: "dot" },
+  }));
+
+  Plotly.newPlot("ind-detail-chart", traces, AppUI.plotlyLayout({ shapes, yaxis: { title: trends.measurement_unit || "Volume" } }), { responsive: true, displayModeBar: false });
+
+  document.getElementById("ind-turning-points").innerHTML = tps.items?.length
+    ? tps.items.map(tp => `
+      <div class="p-3.5 rounded-xl border flex flex-col md:flex-row md:items-center justify-between gap-2" style="background: var(--bg-subtle); border-color: var(--border);">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="badge ${tp.point_type === 'observed_historical' ? 'badge-warning' : 'badge-danger'}">${tp.point_type === 'observed_historical' ? 'Observed Historical' : 'Forecast Window'}</span>
+            <strong>${AppUI.escapeHtml(tp.direction.replace('_', ' '))}</strong>
+            <span class="text-xs" style="color: var(--text-muted);">around ${AppUI.escapeHtml(tp.estimated_date)}</span>
+          </div>
+          <p class="text-xs mt-1" style="color: var(--text-secondary);">${AppUI.escapeHtml(tp.evidence_summary)}</p>
+        </div>
+        <div class="text-xs shrink-0 text-right">
+          <div>Window: <strong>${AppUI.escapeHtml(tp.window_start || '—')}</strong> to <strong>${AppUI.escapeHtml(tp.window_end || '—')}</strong></div>
+          <div style="color: var(--text-muted);">Confidence: ${Math.round(tp.confidence_score * 100)}% · ${AppUI.escapeHtml(tp.method)}</div>
+        </div>
+      </div>
+    `).join("")
+    : `<p class="text-xs" style="color: var(--text-muted);">No statistically persistent turning points detected for this series under current smoothing thresholds.</p>`;
+}
+
+async function initIndustries() {
+  const data = await AppUI.apiGet("/api/v1/industries");
+  allIndustries = data.items || [];
+
+  const counts = { emerging: 0, growing: 0, stable: 0, slowing: 0, declining: 0 };
+  allIndustries.forEach(i => { if (i.classification in counts) counts[i.classification]++; });
+  document.getElementById("ind-regime-counts").innerHTML = Object.entries(counts).map(([k, v]) => `
+    <div class="surface-card p-4">
+      <div class="text-xs capitalize" style="color: var(--text-muted);">${k}</div>
+      <div class="text-2xl font-extrabold">${v}</div>
+    </div>
+  `).join("");
+
+  document.getElementById("ind-table-body").innerHTML = allIndustries.map(i => `
+    <tr>
+      <td class="font-semibold">${AppUI.escapeHtml(i.name)} ${i.is_synthetic ? '<span class="badge badge-synthetic ml-1">Synth</span>' : ''}</td>
+      <td>${AppUI.escapeHtml(i.sector_group || "—")}</td>
+      <td><span class="badge ${AppUI.badgeClass(i.classification)}">${AppUI.escapeHtml(i.classification)}</span></td>
+      <td>${AppUI.formatPct(i.yoy_growth_pct)}</td>
+      <td>${AppUI.formatPct(i.cagr_pct)}</td>
+      <td>${AppUI.formatPct(i.forecast_cagr_pct)}</td>
+      <td>${i.volatility !== null ? i.volatility.toFixed(1) + "%" : "—"}</td>
+      <td><span class="badge ${AppUI.badgeClass(i.uncertainty_level)}">${AppUI.escapeHtml(i.uncertainty_level)}</span></td>
+      <td>${i.turning_points_count}</td>
+    </tr>
+  `).join("");
+
+  Plotly.newPlot("ind-compare-chart", [
+    { type: "bar", name: "Historical CAGR %", x: allIndustries.map(i => i.name.split("&")[0].trim()), y: allIndustries.map(i => i.cagr_pct ?? 0), marker: { color: "#4f46e5" } },
+    { type: "bar", name: "Forecast CAGR %", x: allIndustries.map(i => i.name.split("&")[0].trim()), y: allIndustries.map(i => i.forecast_cagr_pct ?? 0), marker: { color: "#10b981" } },
+  ], AppUI.plotlyLayout({ barmode: "group", margin: { l: 48, r: 16, t: 16, b: 85 } }), { responsive: true, displayModeBar: false });
+
+  const sel = document.getElementById("ind-select");
+  sel.innerHTML = allIndustries.map(i => `<option value="${i.id}">${AppUI.escapeHtml(i.name)}</option>`).join("");
+  sel.addEventListener("change", () => loadIndustryDetail(sel.value));
+  if (allIndustries.length) await loadIndustryDetail(allIndustries[0].id);
+}
+
+initIndustries();
+</script>
+{% endblock %}
